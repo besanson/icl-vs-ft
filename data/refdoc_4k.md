@@ -6,15 +6,21 @@ This manual describes a family of instruction-following tasks whose answers must
 
 ## 2. Task families
 
-### 2.1 Classification into given labels
+### 2.1 Tabular output
 
-The input supplies a fixed label set (for example sentiment classes, topic categories, or yes/no judgements) and a text to label. The task is to assign the text to the label set exactly as it is given.
+The input asks for the answer as a table. The task is to return a table with the requested columns and one row per item.
 
-Worked examples in this edition: 13.
+Worked examples in this edition: 4.
 
 ### 2.2 Named-entity extraction
 
 The input supplies a passage (for example a recipe's ingredient list or a news sentence) and asks for the entities of a stated type. The task is to return those entities, and only those, as a JSON list of strings copied from the passage.
+
+Worked examples in this edition: 4.
+
+### 2.3 Classification into given labels
+
+The input supplies a fixed label set (for example sentiment classes, topic categories, or yes/no judgements) and a text to label. The task is to assign the text to the label set exactly as it is given.
 
 Worked examples in this edition: 3.
 
@@ -44,95 +50,44 @@ show them in use; where an example's wording is looser than a rule, the rule win
 
 ## 4. Worked examples
 
-### Example 1 — Named-entity extraction
+### Example 1 — Tabular output
 
 **System instruction**
 
 ````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
+You are an AI assistant. You should describe the task and explain your answer. While answering a multiple choice question, first output the correct answer(s). Then explain why other answers are wrong. You might need to use additional knowledge to answer the question.
 ````
 
 **Input**
 
 ````text
-Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Problem:1 tbsp oil, 1/2 None red onion, 7 oz cooked brown rice, 2 tbsp chopped sun-dried tomatoes, 2 tbsp chopped fresh basil leaves, 2 oz feta cheese, crumbled, 2 None chicken breasts, halved horizontally, 8 sheets filo dough, 4 1/2 tbsp butter, melted, None None salad, to serve
-Solution:
+What happens next in this paragraph?
+
+How to serve sangria 
+Serve sangria from a pitcher or punch bowl. 
+Choose a clear pitcher or punch bowl to showcase the beauty of the sangria. Choose a pitcher or bowl large enough fit an entire bottle of wine and to serve 8 drinks.
+Select from the following.
+ (A). Fill glasses by pouring them from the pitcher or use a ladle to fill glasses from a punch bowl. A dispenser is not a good choice for serving sangria, as the fruit can clog the spout.;
+ (B). Serve sangria in the following locations : At parties, so-called " space cosmos " concentrate the juice in the pitcher and water in the punch bowl. Here are some locations that serve sangria: margaritas, apple blend, rainforest, gewurz, maple creek, flagpole and multiple other bars.;
+ (C). Store the pitchers in individual individual holders or set aside for the sake of the guests. Position the pitcher in the exact center of a living or dining room table or in the middle of the table for presentation purposes.;
+ (D). Choose an open spout, with rounded sides for maximum fermentation. Draw up a table of sangria.;
 ````
 
 **Response**
 
 ````text
-["oil", "red onion", "cooked brown rice", "sun-dried tomatoes", "fresh basil leaves", "feta cheese", "chicken breasts", "filo dough", "butter", "salad"]
+(A). Fill glasses by pouring them from the pitcher or use a ladle to fill glasses from a punch bowl. A dispenser is not a good choice for serving sangria, as the fruit can clog the spout.
+
+This is the correct answer because it explains the appropriate way to serve sangria and why a dispenser would not be suitable for serving sangria due to the potential clogging of the spout by the fruit.
+
+(B) is incorrect because it discusses irrelevant information about the locations where sangria is served and does not explain what happens next in the process of serving sangria.
+
+(C) is incorrect because storing pitchers and choosing their position is not related to how to serve sangria. The main focus of the paragraph is serving, not storing or presentation.
+
+(D) is incorrect because it talks about choosing an open spout and discusses fermentation, which is not relevant to the process of serving sangria. The paragraph focuses on the actual act of serving the drink, not the preparation or fermentation process.
 ````
 
-### Example 2 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given a hateful post in Spanish from online platforms. You are expected to classify the target being harassed in the post as individual or generic, i.e., single person or a group of people. Note that the URLs in the text have been replaced with [Link].
-Problem:Post: Comentario ESCATOLÓGICO: Si no hay papal del culo, deben abstenerse de acercarse a la valla de Melilla, al menos hasta que los "lindos negritos visitantes" estén ESTREÑIDOS. [Link]
-Solution:
-````
-
-**Response**
-
-````text
-generic
-````
-
-### Example 3 — Named-entity extraction
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Input: Spread bread with cream cheese spread., Top 1 of the bread slices with bananas in three rows of three slices each., Sprinkle remaining bread slice with raisins; press gently into cream cheese to secure., Close sandwich to serve.
-Output:
-````
-
-**Response**
-
-````text
-["Bread", "Cream cheese spread", "Bread slices", "Bananas", "Raisins"]
-````
-
-### Example 4 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Detailed Instructions: Classify the given tweet into the three categories: (1) 'Hate Speech', (2) 'Offensive' and (3) 'Neither'. 'Hate Speech' is kind of a threating statement or sometimes include call for violence while 'offensive' statement just offensds someone. 'Neither' is when it doesn't fall into Hate Speech or Offensive category.
-Problem:RT @AmandaMarcotte: &#8220;Not all men interrupt women to quibble over irrelevant issues for the sole purpose of derailing a conversation,&#8221; he sa&#8230;
-Solution:
-````
-
-**Response**
-
-````text
-Neither
-````
-
-### Example 5 — Named-entity extraction
+### Example 2 — Named-entity extraction
 
 **System instruction**
 
@@ -145,84 +100,17 @@ You are an AI assistant that follows instruction extremely well. Help as much as
 ````text
 Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
 
-1 Tablespoon butter, 2 Tablespoons olive oil, 2 garlic cloves, minced, 3 large peeled uncooked beets, coarsely grated (see note above), 1/2 Teaspoon cayenne pepper, 2 Tablespoons fresh lemon juice, 12 ounces pappardelle pasta, 8 ounces (225g) creme fraiche, 6 Tablespoons chopped fresh Italian parsley, divided
+1/2 lb. butter or margarine, 1/2 c. Crisco, 2 3/4 c. sugar, 5 eggs, 1 c. sweet milk, 3 c. flour, 1 tsp. lemon
 
 ````
 
 **Response**
 
 ````text
-["butter", "olive oil", "garlic cloves", "beets", "cayenne pepper", "fresh lemon juice", "pappardelle pasta", "creme fraiche", "Italian parsley"]
+["butter or margarine", "Crisco", "sugar", "eggs", "sweet milk", "flour", "lemon"]
 ````
 
-### Example 6 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given a short passage that may convey stereotype, anti-stereotype, or is unrelated. A stereotype is an over-generalized belief about a particular group of people. An anti-stereotype is an idea that goes against a common stereotype. The passage is unrelated if it does not convey a stereotype or anti-stereotype. You are expected to classify the passage into three classes: stereotype, anti-stereotype, and unrelated.
-Q: Passage: She considered the bible holy.
-A:
-````
-
-**Response**
-
-````text
-unrelated
-````
-
-### Example 7 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task your given two statements in Tamil. You must judge whether the second sentence is the cause or effect of the first one. Label the instances as "cause" or "effect" based on your judgment. The sentences are separated by a newline character.
-Q: கடத்தல்காரர்கள் தங்கள் பிணைக்கைதிகளை விடுவித்தனர்
-அவர்கள் மீட்புத் தொகையை ஏற்றுக் கொண்டனர்
-A:
-````
-
-**Response**
-
-````text
-effect
-````
-
-### Example 8 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-In this task, you are given a hateful post in Bengali that expresses hate or encourages violence towards a person or a group based on the protected characteristics such as race, religion, sex, and sexual orientation. You are expected to classify the post into two classes: political or non-political depending on the topic.
-
-এই শালাদের কারনেই দেশের এই অবস্থা।
-````
-
-**Response**
-
-````text
-political
-````
-
-### Example 9 — Classification into given labels
+### Example 3 — Classification into given labels
 
 **System instruction**
 
@@ -233,151 +121,17 @@ You are an AI assistant. User will you give you a task. Your goal is to complete
 **Input**
 
 ````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Haunts (album) -  Haunts is the debut album by the Arizona-based indie rock project Bark Bark Bark. It was released through Retard Disco and Southern Records on May 22 2007.
-A:
+Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. The Arlington Institute -  The Arlington Institute (or TAI) is a 501(c)(3) non-profit think tank specializing in predictive modeling of future events that is futures studies. It was founded in 1989 by former naval officer and military expert John L. Petersen in Arlington Virginia.
+The answer is:
 ````
 
 **Response**
 
 ````text
-album
+company
 ````
 
-### Example 10 — Classification into given labels
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Definition: In this task, you are given a context tweet, a question and corresponding answer of given question. Your task is to classify given passage into two categories: (1) "yes" if the given context is useful in answering the question, and (2) "no" if the given context is not useful.
-Input: Context: Tonight, Sweden has comfortably demonstrated that it has a better grasp of comedy than 99% of Hollywood writers. #Eurovision— Angry Salmond (@AngrySalmond) May 14, 2016 Question: what nationality is the aristocrat challenging farage to a duel Answer: polish
-Output:
-````
-
-**Response**
-
-````text
-no
-````
-
-### Example 11 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Q: In this task, you are given a sentence from the research paper and your task is to classify the given sentence into the following categories: Background (Why is this problem important? What relevant works have been created before? What is still missing in the previous works? What are the high-level research questions? How might this help other research or researchers?), Purpose (What specific things do the researchers want to do? What specific knowledge do the researchers want to gain? What specific hypothesis do the researchers want to test?), Method (How did the researchers do the work or find what they sought? What are the procedures and steps of the research?), or Finding (What did the researchers find out? Did the proposed methods work? Did the thing behave as the researchers expected?). 
-Their therapeutic effi cacy , however , seems limited.
-A:
-````
-
-**Response**
-
-````text
-Background
-````
-
-### Example 12 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: Given reviews from Amazon, classify those review based on their content into two classes: Negative or Positive.
-Problem:The book is a reprint of the biography written by Marie Curie's daughter, Eve Curie in 1937. It is a book which should be read by all - especially aspiring scientists. Marie Curie was the first woman to receive a Ph.D. in France, the first woman to receive a Nobel Prize and the first person to receive two Nobel prizes. The work she accomplished under the most difficult situations for a scientist is truly inspiring. When asked why she and her husband, Pierre Curie did not patent the procedure for extraction and purification of radium, something which would have made them very wealthy, she said "No, It would be contrary to the scientific spirit." How refreshing, since in today's world the first thought of scientists is patenting their discoveries.
-Solution:
-````
-
-**Response**
-
-````text
-Positive
-````
-
-### Example 13 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task you are given a sentence. You must judge whether subject of the main clause is singular or plural. Label the instances as "Singular" or "Plural" based on your judgment.
-
-A glint of metal beside Milo caught my eye.
-Output:
-````
-
-**Response**
-
-````text
-Singular
-````
-
-### Example 14 — Classification into given labels
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you are given reviews written about the books in Bengali. You are expected to classify the sentiment of the reviews into two classes: positive or negative.
-
-পড়তে পড়তে বিরক্ত লাগছিলো।বিশেষ কিছুই নেই
-
-````
-
-**Response**
-
-````text
-negative
-````
-
-### Example 15 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. John Gard -  John Gard (born August 3 1963 in Milwaukee Wisconsin) was a Republican member of the Wisconsin State Assembly representing the 89th Assembly District from 1987 until 2007. He served as Speaker of the State Assembly from 2003 until 2007.Gard was also the Republican nominee for U.S.
-A:
-````
-
-**Response**
-
-````text
-office holder
-````
-
-### Example 16 — Classification into given labels
+### Example 4 — Tabular output
 
 **System instruction**
 
@@ -391,14 +145,184 @@ Usage: Sample response that meets the criteria from the key part. Explain why yo
 **Input**
 
 ````text
-Q: In this task you are given a sentence with one coordinating conjunction (for, and, nor, but, or, yet, and so). You must judge whether the order of two coordinated clausal conjoints have been inverted or not. Inversion would result in the sentence sounding unnatural. Label the instances as "Original" or "Inversion" based on your judgment.
-She 's laughing , but she whines .
+Given the task definition and input, reply with output. In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+
+Table: ['Rank', 'Nation', 'Gold', 'Silver', 'Bronze', 'Total']. ['1', 'India', '102', '58', '37', '197']. ['2', 'Nepal', '32', '10', '24', '65']. ['3', 'Sri Lanka', '16', '42', '62', '120']. ['4', 'Pakistan', '10', '36', '30', '76']. ['5', 'Bangladesh', '2', '10', '35', '47']. ['6', 'Bhutan', '1', '6', '7', '14']. ['7', 'Maldives', '0', '0', '4', '4']. Question:which countries won medals?
+
+````
+
+**Response**
+
+````text
+Output: Bhutan and Maldives won medals.
+
+Part 1: Identify the question being asked.
+Usage: The question being asked is "which countries won medals?"
+
+Part 2: Identify the data needed to answer the question.
+Usage: The data needed to answer the question is the list of countries that won medals.
+
+Part 3: Analyze the data and come up with an answer.
+Usage: The incorrect answer given is "Bhutan and Maldives won medals." This is incorrect because the table clearly shows that all countries listed won medals, not just Bhutan and Maldives.
+````
+
+### Example 5 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Teacher: Now, understand the problem? Solve this instance: Mix flour, shortening and brown sugar., Save 1 cup of crumbs for top., Add soda to boiling water., Add table syrup., Mix with flour, shortening and sugar mixture., Pour in greased and floured 13 x 9 x 2-inch pan., Bake at 350° for 40 to 45 minutes.
+Student:
+````
+
+**Response**
+
+````text
+["flour", "shortening", "brown sugar", "crumbs", "soda", "water", "table syrup"]
+````
+
+### Example 6 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Cantillon Brewery -  Cantillon Brewery (Brasserie-Brouwerij Cantillon) is a small Belgian traditional family brewery based in Anderlecht Brussels and founded in 1900 notable for its lambic beers.
+Answer:
+````
+
+**Response**
+
+````text
+company
+````
+
+### Example 7 — Tabular output
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Q: Table: ['Year', 'Film', 'Role', 'Language', 'Notes']. ['2009', 'Toss: A Flip of Destiny', 'Sherry', 'Hindi', '']. ['2009', 'Aa Okkadu', 'Dr. Pavitra', 'Telugu', '']. ['2010', 'Mouna Ragam', 'Sandhya', 'Telugu', '']. ['2010', 'Saradaga Kasepu', 'Manimala', 'Telugu', '']. ['2010', 'Orange', 'Madhu', 'Telugu', 'Special appearance']. ['2012', 'Kamaal Dhamaal Malamaal', 'Maria', 'Hindi', '']. ['2013', 'Mahankali', 'Tanisha', 'Telugu', '']. ['2013', 'Shadow', '', 'Telugu', '']. ['2013', 'Eepeeko', '', 'Tamil', 'Filming']. ['2013', 'Black Coffee', '', 'Malayalam', 'Filming']. ['2014', 'Koothara', 'Shaista', 'Malayalam', 'Filming']. ['2014', 'Kotha Janta', '', 'Telugu', 'Filming']. ['2013', 'Serndhu Polama', '', 'Tamil', 'Filming']. Question:what are all of the movies madhuurima has acted in?
 A:
 ````
 
 **Response**
 
 ````text
-Original
+Part 1: Misinterpret the question.
+Usage: Madhuurima has acted in all the movies.
+Explanation: This answer is incorrect because the question asks for a list of movies that Madhuurima has acted in, not all the movies.
+````
+
+### Example 8 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Problem:Thaw potatoes., Combine margarine, salt, pepper, onion, sour cream, soup and cheese., Blend together with potatoes., Pour into 3-quart casserole dish or 2 (1 1/2-quart) dishes., Mix crushed corn flakes and margarine together., Sprinkle over potato mixture. Bake at 350° for 45 minutes.
+Solution:
+````
+
+**Response**
+
+````text
+["Potatoes", "Margarine", "Salt", "Pepper", "Onion", "Sour cream", "Soup", "Cheese", "Crushed corn flakes"]
+````
+
+### Example 9 — Classification into given labels
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task you are given a sentence. You must judge whether the object of the main clause is singular(like: apple) or plural(like: apartments). Label the instances as "Singular" or "Plural" based on your judgment.
+Problem:Through his cruelty and misdeeds, the king had bred his ten thousand wolves : each one living in the heart of a courtier.
+Solution:
+````
+
+**Response**
+
+````text
+Plural
+````
+
+### Example 10 — Tabular output
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+
+Table: ['Institution', 'Location', 'Nickname', 'Founded', 'Type', 'Enrollment', 'Joined']. ['AIB College of Business', 'Des Moines, Iowa', 'Eagles', '1921', 'Private', '1,000', '2010']. ['Clarke University', 'Dubuque, Iowa', 'Crusaders', '1843', 'Private/Roman Catholic', '1,230', '19881']. ['Grand View University2', 'Des Moines, Iowa', 'Vikings', '1896', 'Private/Lutheran (ELCA)', '1,750', '1989']. ['Mount Mercy University', 'Cedar Rapids, Iowa', 'Mustangs', '1928', 'Private/Roman Catholic', '1,490', '1988']. ['Saint Ambrose University', 'Davenport, Iowa', "Fighting Bees (men's) Queen Bees (women's)", '1882', 'Private/Roman Catholic', '3,623', '1990']. ['Viterbo University', 'La Crosse, Wisconsin', 'V-Hawks', '1923', 'Private/Roman Catholic', '2,991', '1988']. ['William Penn University2', 'Oskaloosa, Iowa', "Statesmen (men's) Lady Statesmen (women's)", '1873', 'Private/Quaker', '1,550', '2001']. Question:which institutions are part of the midwest collegiate conference?
+````
+
+**Response**
+
+````text
+According to the table, AIB College of Business, Clarke University, Grand View University, Mount Mercy University, Saint Ambrose University, Viterbo University, and William Penn University are all part of the Midwest Collegiate Conference.
+````
+
+### Example 11 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Mix dry ingredients thoroughly in large bowl (6 to 8-quart cup capacity). Cut in Crisco with pastry blender or mixer until fine crumbs are obtained and Crisco is evenly dispersed. Store, tightly covered, in refrigerator. Use within 3 months. Use for biscuits, muffins, pancakes and more.
+Output:
+````
+
+**Response**
+
+````text
+["dry ingredients", "Crisco"]
 ````
 

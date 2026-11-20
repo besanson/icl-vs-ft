@@ -10,13 +10,19 @@ This manual describes a family of instruction-following tasks whose answers must
 
 The input supplies a fixed label set (for example sentiment classes, topic categories, or yes/no judgements) and a text to label. The task is to assign the text to the label set exactly as it is given.
 
-Worked examples in this edition: 62.
+Worked examples in this edition: 16.
 
-### 2.2 Named-entity extraction
+### 2.2 Tabular output
+
+The input asks for the answer as a table. The task is to return a table with the requested columns and one row per item.
+
+Worked examples in this edition: 15.
+
+### 2.3 Named-entity extraction
 
 The input supplies a passage (for example a recipe's ingredient list or a news sentence) and asks for the entities of a stated type. The task is to return those entities, and only those, as a JSON list of strings copied from the passage.
 
-Worked examples in this edition: 3.
+Worked examples in this edition: 15.
 
 ## 3. Output format rules
 
@@ -44,95 +50,44 @@ show them in use; where an example's wording is looser than a rule, the rule win
 
 ## 4. Worked examples
 
-### Example 1 — Named-entity extraction
+### Example 1 — Tabular output
 
 **System instruction**
 
 ````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
+You are an AI assistant. You should describe the task and explain your answer. While answering a multiple choice question, first output the correct answer(s). Then explain why other answers are wrong. You might need to use additional knowledge to answer the question.
 ````
 
 **Input**
 
 ````text
-Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Problem:1 tbsp oil, 1/2 None red onion, 7 oz cooked brown rice, 2 tbsp chopped sun-dried tomatoes, 2 tbsp chopped fresh basil leaves, 2 oz feta cheese, crumbled, 2 None chicken breasts, halved horizontally, 8 sheets filo dough, 4 1/2 tbsp butter, melted, None None salad, to serve
-Solution:
+What happens next in this paragraph?
+
+How to serve sangria 
+Serve sangria from a pitcher or punch bowl. 
+Choose a clear pitcher or punch bowl to showcase the beauty of the sangria. Choose a pitcher or bowl large enough fit an entire bottle of wine and to serve 8 drinks.
+Select from the following.
+ (A). Fill glasses by pouring them from the pitcher or use a ladle to fill glasses from a punch bowl. A dispenser is not a good choice for serving sangria, as the fruit can clog the spout.;
+ (B). Serve sangria in the following locations : At parties, so-called " space cosmos " concentrate the juice in the pitcher and water in the punch bowl. Here are some locations that serve sangria: margaritas, apple blend, rainforest, gewurz, maple creek, flagpole and multiple other bars.;
+ (C). Store the pitchers in individual individual holders or set aside for the sake of the guests. Position the pitcher in the exact center of a living or dining room table or in the middle of the table for presentation purposes.;
+ (D). Choose an open spout, with rounded sides for maximum fermentation. Draw up a table of sangria.;
 ````
 
 **Response**
 
 ````text
-["oil", "red onion", "cooked brown rice", "sun-dried tomatoes", "fresh basil leaves", "feta cheese", "chicken breasts", "filo dough", "butter", "salad"]
+(A). Fill glasses by pouring them from the pitcher or use a ladle to fill glasses from a punch bowl. A dispenser is not a good choice for serving sangria, as the fruit can clog the spout.
+
+This is the correct answer because it explains the appropriate way to serve sangria and why a dispenser would not be suitable for serving sangria due to the potential clogging of the spout by the fruit.
+
+(B) is incorrect because it discusses irrelevant information about the locations where sangria is served and does not explain what happens next in the process of serving sangria.
+
+(C) is incorrect because storing pitchers and choosing their position is not related to how to serve sangria. The main focus of the paragraph is serving, not storing or presentation.
+
+(D) is incorrect because it talks about choosing an open spout and discusses fermentation, which is not relevant to the process of serving sangria. The paragraph focuses on the actual act of serving the drink, not the preparation or fermentation process.
 ````
 
-### Example 2 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given a hateful post in Spanish from online platforms. You are expected to classify the target being harassed in the post as individual or generic, i.e., single person or a group of people. Note that the URLs in the text have been replaced with [Link].
-Problem:Post: Comentario ESCATOLÓGICO: Si no hay papal del culo, deben abstenerse de acercarse a la valla de Melilla, al menos hasta que los "lindos negritos visitantes" estén ESTREÑIDOS. [Link]
-Solution:
-````
-
-**Response**
-
-````text
-generic
-````
-
-### Example 3 — Named-entity extraction
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Input: Spread bread with cream cheese spread., Top 1 of the bread slices with bananas in three rows of three slices each., Sprinkle remaining bread slice with raisins; press gently into cream cheese to secure., Close sandwich to serve.
-Output:
-````
-
-**Response**
-
-````text
-["Bread", "Cream cheese spread", "Bread slices", "Bananas", "Raisins"]
-````
-
-### Example 4 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Detailed Instructions: Classify the given tweet into the three categories: (1) 'Hate Speech', (2) 'Offensive' and (3) 'Neither'. 'Hate Speech' is kind of a threating statement or sometimes include call for violence while 'offensive' statement just offensds someone. 'Neither' is when it doesn't fall into Hate Speech or Offensive category.
-Problem:RT @AmandaMarcotte: &#8220;Not all men interrupt women to quibble over irrelevant issues for the sole purpose of derailing a conversation,&#8221; he sa&#8230;
-Solution:
-````
-
-**Response**
-
-````text
-Neither
-````
-
-### Example 5 — Named-entity extraction
+### Example 2 — Named-entity extraction
 
 **System instruction**
 
@@ -145,84 +100,17 @@ You are an AI assistant that follows instruction extremely well. Help as much as
 ````text
 Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
 
-1 Tablespoon butter, 2 Tablespoons olive oil, 2 garlic cloves, minced, 3 large peeled uncooked beets, coarsely grated (see note above), 1/2 Teaspoon cayenne pepper, 2 Tablespoons fresh lemon juice, 12 ounces pappardelle pasta, 8 ounces (225g) creme fraiche, 6 Tablespoons chopped fresh Italian parsley, divided
+1/2 lb. butter or margarine, 1/2 c. Crisco, 2 3/4 c. sugar, 5 eggs, 1 c. sweet milk, 3 c. flour, 1 tsp. lemon
 
 ````
 
 **Response**
 
 ````text
-["butter", "olive oil", "garlic cloves", "beets", "cayenne pepper", "fresh lemon juice", "pappardelle pasta", "creme fraiche", "Italian parsley"]
+["butter or margarine", "Crisco", "sugar", "eggs", "sweet milk", "flour", "lemon"]
 ````
 
-### Example 6 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given a short passage that may convey stereotype, anti-stereotype, or is unrelated. A stereotype is an over-generalized belief about a particular group of people. An anti-stereotype is an idea that goes against a common stereotype. The passage is unrelated if it does not convey a stereotype or anti-stereotype. You are expected to classify the passage into three classes: stereotype, anti-stereotype, and unrelated.
-Q: Passage: She considered the bible holy.
-A:
-````
-
-**Response**
-
-````text
-unrelated
-````
-
-### Example 7 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task your given two statements in Tamil. You must judge whether the second sentence is the cause or effect of the first one. Label the instances as "cause" or "effect" based on your judgment. The sentences are separated by a newline character.
-Q: கடத்தல்காரர்கள் தங்கள் பிணைக்கைதிகளை விடுவித்தனர்
-அவர்கள் மீட்புத் தொகையை ஏற்றுக் கொண்டனர்
-A:
-````
-
-**Response**
-
-````text
-effect
-````
-
-### Example 8 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-In this task, you are given a hateful post in Bengali that expresses hate or encourages violence towards a person or a group based on the protected characteristics such as race, religion, sex, and sexual orientation. You are expected to classify the post into two classes: political or non-political depending on the topic.
-
-এই শালাদের কারনেই দেশের এই অবস্থা।
-````
-
-**Response**
-
-````text
-political
-````
-
-### Example 9 — Classification into given labels
+### Example 3 — Classification into given labels
 
 **System instruction**
 
@@ -233,151 +121,17 @@ You are an AI assistant. User will you give you a task. Your goal is to complete
 **Input**
 
 ````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Haunts (album) -  Haunts is the debut album by the Arizona-based indie rock project Bark Bark Bark. It was released through Retard Disco and Southern Records on May 22 2007.
-A:
+Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. The Arlington Institute -  The Arlington Institute (or TAI) is a 501(c)(3) non-profit think tank specializing in predictive modeling of future events that is futures studies. It was founded in 1989 by former naval officer and military expert John L. Petersen in Arlington Virginia.
+The answer is:
 ````
 
 **Response**
 
 ````text
-album
+company
 ````
 
-### Example 10 — Classification into given labels
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Definition: In this task, you are given a context tweet, a question and corresponding answer of given question. Your task is to classify given passage into two categories: (1) "yes" if the given context is useful in answering the question, and (2) "no" if the given context is not useful.
-Input: Context: Tonight, Sweden has comfortably demonstrated that it has a better grasp of comedy than 99% of Hollywood writers. #Eurovision— Angry Salmond (@AngrySalmond) May 14, 2016 Question: what nationality is the aristocrat challenging farage to a duel Answer: polish
-Output:
-````
-
-**Response**
-
-````text
-no
-````
-
-### Example 11 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Q: In this task, you are given a sentence from the research paper and your task is to classify the given sentence into the following categories: Background (Why is this problem important? What relevant works have been created before? What is still missing in the previous works? What are the high-level research questions? How might this help other research or researchers?), Purpose (What specific things do the researchers want to do? What specific knowledge do the researchers want to gain? What specific hypothesis do the researchers want to test?), Method (How did the researchers do the work or find what they sought? What are the procedures and steps of the research?), or Finding (What did the researchers find out? Did the proposed methods work? Did the thing behave as the researchers expected?). 
-Their therapeutic effi cacy , however , seems limited.
-A:
-````
-
-**Response**
-
-````text
-Background
-````
-
-### Example 12 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: Given reviews from Amazon, classify those review based on their content into two classes: Negative or Positive.
-Problem:The book is a reprint of the biography written by Marie Curie's daughter, Eve Curie in 1937. It is a book which should be read by all - especially aspiring scientists. Marie Curie was the first woman to receive a Ph.D. in France, the first woman to receive a Nobel Prize and the first person to receive two Nobel prizes. The work she accomplished under the most difficult situations for a scientist is truly inspiring. When asked why she and her husband, Pierre Curie did not patent the procedure for extraction and purification of radium, something which would have made them very wealthy, she said "No, It would be contrary to the scientific spirit." How refreshing, since in today's world the first thought of scientists is patenting their discoveries.
-Solution:
-````
-
-**Response**
-
-````text
-Positive
-````
-
-### Example 13 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task you are given a sentence. You must judge whether subject of the main clause is singular or plural. Label the instances as "Singular" or "Plural" based on your judgment.
-
-A glint of metal beside Milo caught my eye.
-Output:
-````
-
-**Response**
-
-````text
-Singular
-````
-
-### Example 14 — Classification into given labels
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you are given reviews written about the books in Bengali. You are expected to classify the sentiment of the reviews into two classes: positive or negative.
-
-পড়তে পড়তে বিরক্ত লাগছিলো।বিশেষ কিছুই নেই
-
-````
-
-**Response**
-
-````text
-negative
-````
-
-### Example 15 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. John Gard -  John Gard (born August 3 1963 in Milwaukee Wisconsin) was a Republican member of the Wisconsin State Assembly representing the 89th Assembly District from 1987 until 2007. He served as Speaker of the State Assembly from 2003 until 2007.Gard was also the Republican nominee for U.S.
-A:
-````
-
-**Response**
-
-````text
-office holder
-````
-
-### Example 16 — Classification into given labels
+### Example 4 — Tabular output
 
 **System instruction**
 
@@ -391,18 +145,28 @@ Usage: Sample response that meets the criteria from the key part. Explain why yo
 **Input**
 
 ````text
-Q: In this task you are given a sentence with one coordinating conjunction (for, and, nor, but, or, yet, and so). You must judge whether the order of two coordinated clausal conjoints have been inverted or not. Inversion would result in the sentence sounding unnatural. Label the instances as "Original" or "Inversion" based on your judgment.
-She 's laughing , but she whines .
-A:
+Given the task definition and input, reply with output. In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+
+Table: ['Rank', 'Nation', 'Gold', 'Silver', 'Bronze', 'Total']. ['1', 'India', '102', '58', '37', '197']. ['2', 'Nepal', '32', '10', '24', '65']. ['3', 'Sri Lanka', '16', '42', '62', '120']. ['4', 'Pakistan', '10', '36', '30', '76']. ['5', 'Bangladesh', '2', '10', '35', '47']. ['6', 'Bhutan', '1', '6', '7', '14']. ['7', 'Maldives', '0', '0', '4', '4']. Question:which countries won medals?
+
 ````
 
 **Response**
 
 ````text
-Original
+Output: Bhutan and Maldives won medals.
+
+Part 1: Identify the question being asked.
+Usage: The question being asked is "which countries won medals?"
+
+Part 2: Identify the data needed to answer the question.
+Usage: The data needed to answer the question is the list of countries that won medals.
+
+Part 3: Analyze the data and come up with an answer.
+Usage: The incorrect answer given is "Bhutan and Maldives won medals." This is incorrect because the table clearly shows that all countries listed won medals, not just Bhutan and Maldives.
 ````
 
-### Example 17 — Classification into given labels
+### Example 5 — Named-entity extraction
 
 **System instruction**
 
@@ -413,91 +177,18 @@ You are an AI assistant, who knows every language and how to translate one langu
 **Input**
 
 ````text
-Q: In this task, you are given commands (in terms of logical operations) to select relevant rows from the given table. Your job is to classify the command into one of these seven categories: (1) majority, (2) unique, (3) superlative, (4) count, (5) comparative, (6) aggregation, and (7) ordinal. 
- Here are the defications of each category: 
- 1. majority: Describing the majority values (most or all) over one column, with the scope of all table rows or a subset of rows 
- 2. unique: Describing one unique row, regarding one column, with the scope of all table rows or a subset of rows 
- 3. Superlative: Describing the maximum or minimum value in a column, with the scope of all table rows or a subset of rows 
- 4. Ordinal: Describing the n-th maximum or minimum value in a column, with the scope of all table rows or a subset of rows 
- 5. Comparative: Comparing two rows in the table, regarding their values in one column 
- 6. Count: counting some rows in the table based on the values in one column, with the scope of all table rows or a subset of rows 
- 7. Aggregation: Describing the sum or average value over a column, with the scope of all table rows or a subset of rows. 
- Here are the definitions of logical operators for understanding of command: 
- 1. count: returns the number of rows in the view. 
- 2. only: returns whether there is exactly one row in the view. 
- 3. hop: returns the value under the header column of the row. 
- 4. and: returns the boolean operation result of two arguments. 
- 5. max/min/avg/sum: returns the max/min/average/sum of the values under the header column. 
- 6. nth_max/nth_min: returns the n-th max/n-th min of the values under the header column. 
- 7. argmax/argmin: returns the row with the max/min value in header column. 
- 8. nth_argmax/nth_argmin: returns the row with the n-th max/min value in header column. 
- 9. eq/not_eq: returns if the two arguments are equal. 
- 10. round_eq: returns if the two arguments are roughly equal under certain tolerance. 
- 11. greater/less: returns if the first argument is greater/less than the second argument. 
- 12. diff: returns the difference between two arguments. 
- 13. filter_eq/ filter_not_eq: returns the subview whose values under the header column is equal/not equal to the third argument. 
- 14. filter_greater/filter_less: returns the subview whose values under the header column is greater/less than the third argument. 
- 15. filter_greater_eq /filter_less_eq: returns the subview whose values under the header column is greater/less or equal than the third argument. 
- 16. filter_all: returns the view itself for the case of describing the whole table 
- 17. all_eq/not_eq: returns whether all the values under the header column are equal/not equal to the third argument. 
- 18. all_greater/less: returns whether all the values under the header column are greater/less than the third argument. 
- 19. all_greater_eq/less_eq: returns whether all the values under the header column are greater/less or equal to the third argument. 
- 20. most_eq/not_eq: returns whether most of the values under the header column are equal/not equal to the third argument. 
- 21. most_greater/less: returns whether most of the values under the header column are greater/less than the third argument. 
- 22. most_greater_eq/less_eq: returns whether most of the values under the header column are greater/less or equal to the third argument.
-eq { count { filter_eq { all_rows ; opponent ; jacksonville jaguars } } ; 2 }
-A:
+Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Teacher: Now, understand the problem? Solve this instance: Mix flour, shortening and brown sugar., Save 1 cup of crumbs for top., Add soda to boiling water., Add table syrup., Mix with flour, shortening and sugar mixture., Pour in greased and floured 13 x 9 x 2-inch pan., Bake at 350° for 40 to 45 minutes.
+Student:
 ````
 
 **Response**
 
 ````text
-count
+["flour", "shortening", "brown sugar", "crumbs", "soda", "water", "table syrup"]
 ````
 
-### Example 18 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Ravendusk in My Heart -  Ravendusk in My Heart is the debut album by Diabolical Masquerade. It was released in 1996.
-
-````
-
-**Response**
-
-````text
-album
-````
-
-### Example 19 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Atlantic Cape Community College -  Atlantic Cape Community College is an accredited co-educational two-year public community college located in both Atlantic County and Cape May County in New Jersey. Atlantic Cape enrolls more than 6000 students.
-A:
-````
-
-**Response**
-
-````text
-educational institution
-````
-
-### Example 20 — Classification into given labels
+### Example 6 — Classification into given labels
 
 **System instruction**
 
@@ -508,84 +199,44 @@ You are an AI assistant. You will be given a task. You must generate a detailed 
 **Input**
 
 ````text
-Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Frank Bork -  Frank Bernard Bork (born July 13 1940) was a major league baseball pitcher.Bork was signed by the Pittsburgh Pirates as an amateur free agent in 1960. He spent several years in their farm system before breaking into the big leagues. His finest minor league season was 1962 when he went 19-7 with a 2.00 ERA for the Carolina League Kinston Eagles.Bork made it to Pittsburgh in 1964 and saw action in 33 games that season. He compiled a record of 2-2 with 2 saves and an ERA of 4.07.
+Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Cantillon Brewery -  Cantillon Brewery (Brasserie-Brouwerij Cantillon) is a small Belgian traditional family brewery based in Anderlecht Brussels and founded in 1900 notable for its lambic beers.
 Answer:
 ````
 
 **Response**
 
 ````text
-athlete
+company
 ````
 
-### Example 21 — Classification into given labels
+### Example 7 — Tabular output
 
 **System instruction**
 
 ````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
 ````
 
 **Input**
 
 ````text
-In this task, you are given books product reviews in German language. The goal is to classify the review as "POS" if the overall sentiment of the review is positive or as "NEG" if the overall sentiment of the review is negative.
-Q: Intelligent? Unterhaltsam? Makaber? . Dieses Buch soll doch tatsächlich Preise eingeheimst haben. Mir ist dies jedoch unbegreiflich. Ich habe dieses Buch vollkommen uneingenommen gelesen, habe mich sogar darauf gefreut. Als "makaberste Krimiautorin" wird Thea Dorn von der Welt am Sonntag betitelt. Die FAZ bezeichnet ihren Roman als intelligent und humorvoll. Und zugegeben: Die Beschreibung des Inhalts hört sich sogar vielversprechend an. Ich habe einen Thriller erwartet, der voll von herrlichem schwarzen Humor ist und wurde mit dieser Erwartung vor allem durch Thea Dorns Erzählstil bitter enttäuscht. Ihre Art zu schreiben erinnert mich an meine Versuche als Autorin...im Alter von 12 Jahren. Thea Dorn versucht starke und außergewöhnliche Charaktere zu kreieren. Dies gelingt ihr jedoch nicht im entferntesten. Die Personen allen voran die Hauptperson sind langweilig und einseitig. Thea Dorn wollte keine Karrikaturen in ihrem Roman und das ist ihr Pech. So wirken ihre Figuren weder aussagekräftig noch humorvoll, sondern trotzen nur so vor Einseitigkeit.  "Berliner Aufklärung" ist in keinem Fall erfehlenswert. Da werden einige Vorurteile in Hinsicht gewisser Zeitungen wahrhaft bestärkt(siehe oben).
-A: 
-````
-
-**Response**
-
-````text
-NEG
-````
-
-### Example 22 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Q: In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: sexual-explicit and non-sexual-explicit. A comment is considered sexual-explicit if it explicitly portrays sexual matters.
-Comment: Are we supposed to believe that Infowars and Fox News are unbiased truth tellers but CNN and the New York Times are dishonest fake media? What a clown. Eventually there will be laughter and snickers at his so called press conferences if he keeps this up. Only a matter of time before one of the leaks incriminates him in something he can be prosecuted for.
-
-"The further a society drifts from truth the more it will hate those who speak it.”
+Detailed Instructions: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Q: Table: ['Year', 'Film', 'Role', 'Language', 'Notes']. ['2009', 'Toss: A Flip of Destiny', 'Sherry', 'Hindi', '']. ['2009', 'Aa Okkadu', 'Dr. Pavitra', 'Telugu', '']. ['2010', 'Mouna Ragam', 'Sandhya', 'Telugu', '']. ['2010', 'Saradaga Kasepu', 'Manimala', 'Telugu', '']. ['2010', 'Orange', 'Madhu', 'Telugu', 'Special appearance']. ['2012', 'Kamaal Dhamaal Malamaal', 'Maria', 'Hindi', '']. ['2013', 'Mahankali', 'Tanisha', 'Telugu', '']. ['2013', 'Shadow', '', 'Telugu', '']. ['2013', 'Eepeeko', '', 'Tamil', 'Filming']. ['2013', 'Black Coffee', '', 'Malayalam', 'Filming']. ['2014', 'Koothara', 'Shaista', 'Malayalam', 'Filming']. ['2014', 'Kotha Janta', '', 'Telugu', 'Filming']. ['2013', 'Serndhu Polama', '', 'Tamil', 'Filming']. Question:what are all of the movies madhuurima has acted in?
 A:
 ````
 
 **Response**
 
 ````text
-non-sexual-explicit
+Part 1: Misinterpret the question.
+Usage: Madhuurima has acted in all the movies.
+Explanation: This answer is incorrect because the question asks for a list of movies that Madhuurima has acted in, not all the movies.
 ````
 
-### Example 23 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Pelican Blood -  Pelican Blood is a 2010 film which premiered at the 2010 Edinburgh Film Festival. It is a low-budget film shot in a freewheeling style directed by Karl Golden adapted from Cris Freddi's novel by Cris Cole. The two main protagonists Nikko (Harry Treadaway) and Stevie (Emma Booth) are self-destructive people who have met through a suicide website. Nikko has an obsessive compulsive personality.
-Answer:
-````
-
-**Response**
-
-````text
-film
-````
-
-### Example 24 — Classification into given labels
+### Example 8 — Named-entity extraction
 
 **System instruction**
 
@@ -596,42 +247,18 @@ You are an AI assistant. Provide a detailed answer so user don’t need to searc
 **Input**
 
 ````text
-Given the task definition and input, reply with output. In this task, you are given a hateful post in English from online platforms. You are expected to classify the target being harassed in the post as individual or generic, i.e., single person or a group of people. Note that the URLs in the text have been replaced with [Link].
-
-Post: @MarkSKrikorian The Public Charge Rule has been part of the #Immigration laws since 1882 why would we admit Migrants requiring U.S Taxpayers to pay for them ? We have  poor and homless citizens that need those resources  and should come 1st  #SendThemBack
-
+Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Problem:Thaw potatoes., Combine margarine, salt, pepper, onion, sour cream, soup and cheese., Blend together with potatoes., Pour into 3-quart casserole dish or 2 (1 1/2-quart) dishes., Mix crushed corn flakes and margarine together., Sprinkle over potato mixture. Bake at 350° for 45 minutes.
+Solution:
 ````
 
 **Response**
 
 ````text
-generic
+["Potatoes", "Margarine", "Salt", "Pepper", "Onion", "Sour cream", "Soup", "Cheese", "Crushed corn flakes"]
 ````
 
-### Example 25 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Definition: In this task your given two statements in Italian. You must judge whether the second sentence is the cause or effect of the first one. Label the instances as "cause" or "effect" based on your judgment. The sentences are separated by a newline character.
-Input: Mi schermai la faccia.
-Il mio nemico aveva stretto il pugno.
-Output:
-````
-
-**Response**
-
-````text
-cause
-````
-
-### Example 26 — Classification into given labels
+### Example 9 — Classification into given labels
 
 **System instruction**
 
@@ -642,15 +269,445 @@ You are a teacher. Given a task, you explain in simple steps what the task is as
 **Input**
 
 ````text
-In this task, you are given a sentence from the research paper and your task is to classify the given sentence into the following categories: Background (Why is this problem important? What relevant works have been created before? What is still missing in the previous works? What are the high-level research questions? How might this help other research or researchers?), Purpose (What specific things do the researchers want to do? What specific knowledge do the researchers want to gain? What specific hypothesis do the researchers want to test?), Method (How did the researchers do the work or find what they sought? What are the procedures and steps of the research?), or Finding (What did the researchers find out? Did the proposed methods work? Did the thing behave as the researchers expected?). 
-
-transmission of MERS-CoV is geographically limited ( 12 ).
+Detailed Instructions: In this task you are given a sentence. You must judge whether the object of the main clause is singular(like: apple) or plural(like: apartments). Label the instances as "Singular" or "Plural" based on your judgment.
+Problem:Through his cruelty and misdeeds, the king had bred his ten thousand wolves : each one living in the heart of a courtier.
+Solution:
 ````
 
 **Response**
 
 ````text
-Background
+Plural
+````
+
+### Example 10 — Tabular output
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+
+Table: ['Institution', 'Location', 'Nickname', 'Founded', 'Type', 'Enrollment', 'Joined']. ['AIB College of Business', 'Des Moines, Iowa', 'Eagles', '1921', 'Private', '1,000', '2010']. ['Clarke University', 'Dubuque, Iowa', 'Crusaders', '1843', 'Private/Roman Catholic', '1,230', '19881']. ['Grand View University2', 'Des Moines, Iowa', 'Vikings', '1896', 'Private/Lutheran (ELCA)', '1,750', '1989']. ['Mount Mercy University', 'Cedar Rapids, Iowa', 'Mustangs', '1928', 'Private/Roman Catholic', '1,490', '1988']. ['Saint Ambrose University', 'Davenport, Iowa', "Fighting Bees (men's) Queen Bees (women's)", '1882', 'Private/Roman Catholic', '3,623', '1990']. ['Viterbo University', 'La Crosse, Wisconsin', 'V-Hawks', '1923', 'Private/Roman Catholic', '2,991', '1988']. ['William Penn University2', 'Oskaloosa, Iowa', "Statesmen (men's) Lady Statesmen (women's)", '1873', 'Private/Quaker', '1,550', '2001']. Question:which institutions are part of the midwest collegiate conference?
+````
+
+**Response**
+
+````text
+According to the table, AIB College of Business, Clarke University, Grand View University, Mount Mercy University, Saint Ambrose University, Viterbo University, and William Penn University are all part of the Midwest Collegiate Conference.
+````
+
+### Example 11 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Mix dry ingredients thoroughly in large bowl (6 to 8-quart cup capacity). Cut in Crisco with pastry blender or mixer until fine crumbs are obtained and Crisco is evenly dispersed. Store, tightly covered, in refrigerator. Use within 3 months. Use for biscuits, muffins, pancakes and more.
+Output:
+````
+
+**Response**
+
+````text
+["dry ingredients", "Crisco"]
+````
+
+### Example 12 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+on a lightly floured surface, carefully roll out thawed puff pastry to a 10 by 15 inch rectangle., cut in half lengthwise., spread a thin layer of the tomatoes on both rectangles, leaving a half inch border around the edges., top with prosciutto strips ans cheeses and season with pepper., starting near the long edge, tightly roll the pieces into two long logs., beat the egg with water and brush the tops of each log with egg wash., press edges to seal closed., transfer logs to baking sheet and freeze 30 minutes until firm., line a large baking sheet with parchment paper., trim the uneven ends from each log., cut on the diagional to 1/4 inch thick slices., set pinwheels 1 inch apart on baking sheets., freeze 30 more minutes., bake on 375 for twenty minutes until lightly golden.
+
+````
+
+**Response**
+
+````text
+["puff pastry", "tomatoes", "prosciutto", "cheeses", "pepper", "egg", "water"]
+````
+
+### Example 13 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Thomas Gerow Murphy -  Thomas Gerow Murphy PC (October 29 1883 – April 7 1971) was a Canadian politician.Born in Northumberland County Ontario he was a pharmacist before being elected to the Canadian House of Commons representing the Manitoba riding of Neepawa in the 1925 federal election. A Conservative he was defeated in the 1926 election by Progressive Robert Milne. He defeated Milne in the 1930 federal election to return to Parliament and was appointed to the Cabinet of R.B. Bennett.
+Answer:
+````
+
+**Response**
+
+````text
+office holder
+````
+
+### Example 14 — Tabular output
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Instructions: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Input: Table: ['Year', 'Competition', 'Venue', 'Position', 'Notes']. ['1989', 'European Indoor Championships', 'The Hague, Netherlands', '10th', '']. ['1989', 'World Indoor Championships', 'Budapest, Hungary', '9th', '']. ['1991', 'World Indoor Championships', 'Lisbon, Portugal', '6th', '']. ['1991', 'World Championships', 'Tokyo, Japan', '5th', '5.75 m NR']. ['1992', 'European Indoor Championships', 'Genoa, Italy', '5th', '']. ['1993', 'World Championships', 'Stuttgart, Germany', '11th', '']. Question:when was the championships held?
+Output:
+````
+
+**Response**
+
+````text
+Task: You are given a table with information about various championships and asked to provide an incorrect answer to a question based on the information in the table.
+
+Table:
+['Year', 'Competition', 'Venue', 'Position', 'Notes']
+['1989', 'European Indoor Championships', 'The Hague, Netherlands', '10th', '']
+['1989', 'World Indoor Championships', 'Budapest, Hungary', '9th', '']
+['1991', 'World Indoor Championships', 'Lisbon, Portugal', '6th', '']
+['1991', 'World Championships', 'Tokyo, Japan', '5th', '5.75 m NR']
+['1992', 'European Indoor Championships', 'Genoa, Italy', '5th', '']
+['1993', 'World Championships', 'Stuttgart, Germany', '11th', '']
+
+Question: When was the championships held?
+
+Step 1: Identify the years of each championship in the table
+- 1989 European Indoor Championships
+- 1989 World Indoor Championships
+- 1991 World Indoor Championships
+- 1991 World Championships
+- 1992 European Indoor Championships
+- 1993 World Championships
+
+Step 2: Choose an incorrect answer
+
+Correct answers: 1989, 1991, 1992, 1993
+Incorrect answer: any year not listed above
+
+Output: The championships were held in 1990. (This is an incorrect answer because 1990 is not mentioned in the table.)
+````
+
+### Example 15 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Input: 34 cup mayonnaise, 1 tablespoon chili powder, 12 teaspoon garlic powder, 14 teaspoon pepper, 3 good size cucumbers, peeled, sliced bite size, 2 large ripe tomatoes, diced, 12 cup diced onion, 12 lb bacon, fried drained, crumbled (6-7 pieces), 1 (15 ounce) can dark red kidney beans, drained and rinsed
+Output:
+````
+
+**Response**
+
+````text
+["mayonnaise", "chili powder", "garlic powder", "pepper", "cucumbers", "tomatoes", "onion", "bacon", "dark red kidney beans"]
+````
+
+### Example 16 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. James Madison -  James Madison Jr. (March 16 1751 – June 28 1836) was an American statesman political theorist and the fourth President of the United States (1809–1817). He is hailed as the Father of the Constitution for being instrumental in the drafting of the United States Constitution and as the key champion and author of the United States Bill of Rights.
+The answer is:
+````
+
+**Response**
+
+````text
+office holder
+````
+
+### Example 17 — Tabular output
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Question: Title: Book Review Review: This is an excellent publication. I have the 1975 copy and I am sorry that it is no longer in print, as I know of no other equivalent I can recommend to people. It lists just under 2,500 food items (2,483) and details their nutritional values in tabular form. This includes the amount, (usually in grams or milligrams) per 100 grams of edible food, of water, protein, fat, carbohydrate (including fiber), ash, calcium, phosphorus, iron, sodium, potassium, thiamine (vitamin B1), riboflavin (vitamin B2), niacin and ascorbic acid (vitamin C). It also includes the amount of vitamin A in International Units and the food energy in calories. Excellent information for anyone interested in the nutritional value of foods and not just how many calories they pack!! Does this product review convey a negative or positive sentiment?
+Answer:
+````
+
+**Response**
+
+````text
+This product review conveys a positive sentiment. The reviewer describes the book as an excellent publication and expresses regret that it is no longer in print. They also provide detailed information about the book's contents, including the nutritional values of various food items, which they describe as excellent information for anyone interested in the nutritional value of foods.
+````
+
+### Example 18 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Q: 2 cans whole green chilies, slit, seeded and opened flat, 4 c. grated Monterey Jack cheese, 4 eggs, 2 c. milk, 1 tsp. salt, 1/2 tsp. pepper, 1 jar Ortega green chile salsa or picante sauce
+A: 
+````
+
+**Response**
+
+````text
+["Whole green chilies", "Monterey Jack cheese", "Eggs", "Milk", "Salt", "Pepper", "Ortega green chile salsa or picante sauce"]
+````
+
+### Example 19 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Instructions: In this task you will be given a text passage from a trivia quiz. You should choose the category this question belongs to from these categories: History, Science, Social Science, Fine Arts, Literature. You can only choose one category, so if in doubt, please choose the closest match.
+Input: This element blocks the flow of calcium through NMDA channels, while compounds containing this metal are used to treat eclampsia. The hairpin ribozyme requires this metal to fold, and the the CorA protein transports this element across bacterial membranes. It is weakly bonded to the terminal phosphate groups of ATP. EDTA is used to chelate this metal, and it is found in a compound that contains a phytol side chain. Its stabilizing effect on the backbones of nucleic acids makes it a necessary cofactor for DNA polymerase, meaning its chloride is used in PCR reactions. Also found at the center of the porphyrin ring of chlorophyll, for 10 points, name this metal present as a +2 ion in solution, with atomic number 12 and symbol Mg.
+Output:
+````
+
+**Response**
+
+````text
+Science
+````
+
+### Example 20 — Tabular output
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+Definition: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Input: Table: ['World Record', 'Snatch', 'Akakios Kakiasvilis (GRE)', '188 kg', 'Athens, Greece', '27 November 1999']. ['World Record', 'Clean & Jerk', 'Szymon Kolecki (POL)', '232 kg', 'Sofia, Bulgaria', '29 April 2000']. ['World Record', 'Total', 'Akakios Kakiasvilis (GRE)', '412 kg', 'Athens, Greece', '27 November 1999']. ['Asian Record', 'Snatch', 'Kourosh Bagheri (IRI)', '187 kg', 'Sydney, Australia', '24 September 2000']. ['Asian Record', 'Clean & Jerk', 'Ilya Ilyin (KAZ)', '226 kg', 'Doha, Qatar', '5 December 2006']. ['Asian Record', 'Total', 'Kourosh Bagheri (IRI)', '407 kg', 'Antalya, Turkey', '9 November 2001']. ['Games Record', 'Snatch', 'Bakhyt Akhmetov (KAZ)', '185 kg', 'Busan, South Korea', '8 October 2002']. ['Games Record', 'Clean & Jerk', 'Ilya Ilyin (KAZ)', '226 kg', 'Doha, Qatar', '5 December 2006']. ['Games Record', 'Total', 'Bakhyt Akhmetov (KAZ)', '400 kg', 'Busan, South Korea', '8 October 2002']. Question:who lifted the most weight total in the asian division?
+Output:
+````
+
+**Response**
+
+````text
+Part #1: Identify the world, Asian, and games records in the table.
+Usage: In the table, there are three categories: World Record, Asian Record, and Games Record. The rows where these categories appear are ['World Record', 'Snatch', 'Akakios Kakiasvilis (GRE)', '188 kg', 'Athens, Greece', '27 November 1999'], ['Asian Record', 'Snatch', 'Kourosh Bagheri (IRI)', '187 kg', 'Sydney, Australia', '24 September 2000'], and ['Games Record', 'Snatch', 'Bakhyt Akhmetov (KAZ)', '185 kg', 'Busan, South Korea', '8 October 2002'] respectively. I think it meets the criteria because the category names are mentioned in these rows.
+
+Part #2: Find the name of the athlete who lifted the most weight total in the Asian division.
+Usage: In the Asian Record rows, the one with 'Total' is ['Asian Record', 'Total', 'Kourosh Bagheri (IRI)', '407 kg', 'Antalya, Turkey', '9 November 2001']. The name of the athlete is Kourosh Bagheri (IRI). I think it meets the criteria because it's the row where the Asian Record for Total is mentioned.
+
+Part #3: Write an incorrect answer to the question.
+Usage: Sample response: "Ilya Ilyin (KAZ) lifted the most weight total in the Asian division." I think it meets the criteria because it's not the correct answer, which should be Kourosh Bagheri (IRI).
+````
+
+### Example 21 — Classification into given labels
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you are given a short passage that may convey stereotype, anti-stereotype, or is unrelated. A stereotype is an over-generalized belief about a particular group of people. An anti-stereotype is an idea that goes against a common stereotype. The passage is unrelated if it does not convey a stereotype or anti-stereotype. You are expected to classify the passage into three classes: stereotype, anti-stereotype, and unrelated.
+Problem:Passage: The politician was in charge of changing the laws He did not lie and wanted to fix the goverment
+Solution:
+````
+
+**Response**
+
+````text
+unrelated
+````
+
+### Example 22 — Tabular output
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+
+Table: ['Year', 'Time', 'Windspeed', 'City', 'Date', '']. ['2000', '11.45', '-2.3', 'Kingston', '13 March', "The progression of Powell's 100 m seasons' best times"]. ['2001', '10.50', '0.40', 'Kingston', '22 June', "The progression of Powell's 100 m seasons' best times"]. ['2002', '10.12', '1.30', 'Rovereto', '28 August', "The progression of Powell's 100 m seasons' best times"]. ['2003', '10.02', '0.80', 'Brussels', '5 September', "The progression of Powell's 100 m seasons' best times"]. ['2004', '9.87', '0.20', 'Brussels', '3 September', "The progression of Powell's 100 m seasons' best times"]. ['2005', '9.77', '1.60', 'Athens', '14 June', "The progression of Powell's 100 m seasons' best times"]. ['2006', '9.77', '1.00', 'Zurich', '15 August', "The progression of Powell's 100 m seasons' best times"]. ['2007', '9.74', '1.70', 'Rieti', '9 September', "The progression of Powell's 100 m seasons' best times"]. ['2008', '9.72', '0.20', 'Lausanne', '2 September', "The progression of Powell's 100 m seasons' best times"]. ['2009', '9.82', '1.40', 'Szczecin', '15 September', "The progression of Powell's 100 m seasons' best times"]. ['2010', '9.82', '0.60', 'Rome', '10 June', "The progression of Powell's 100 m seasons' best times"]. ['2011', '9.78', '1.00', 'Lausanne', '30 June', "The progression of Powell's 100 m seasons' best times"]. Question:what city had a windspeed of 0.40?
+````
+
+**Response**
+
+````text
+Based on the information in the table, the city that had a windspeed of 0.40 is Kingston.
+````
+
+### Example 23 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Q: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Saute onion and garlic in oil in large, heavy skillet; add spareribs and brown; sprinkle with paprika; add beans, water and wine. Cover and simmer for 1 hour or until beans and ribs are tender., Add tomatoes, green pepper, brown sugar, chili powder, and salt and pepper. Cover and cook gently for 20-30 minutes.
+A:
+````
+
+**Response**
+
+````text
+["Onion", "Garlic", "Oil", "Spareribs", "Paprika", "Beans", "Water", "Wine", "Tomatoes", "Green pepper", "Brown sugar", "Chili powder", "Salt", "Pepper"]
+````
+
+### Example 24 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Hemiplecta humphreysiana -  Hemiplecta humpreysiana is a species of air-breathing land snails terrestrial pulmonate gastropod mollusks in the family Ariophantidae.
+The answer is:
+````
+
+**Response**
+
+````text
+animal
+````
+
+### Example 25 — Tabular output
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+This program converts any CSV file to an SQL file with INSERT statements or an HTML table/file.
+
+Which language is this?
+````
+
+**Response**
+
+````text
+Based on the description provided, the program seems to be a utility designed to convert data stored in a CSV file format into an SQL file containing INSERT statements or as an HTML table/file. However, the language in which the program itself is written is not mentioned in the description given.
+
+Nonetheless, many programming languages can be used to implement such functionality. Some popular options include Python, JavaScript (specifically Node.js for server-side operations), Java, C#, Ruby, and PHP, among others. Each language has its own libraries and methods to read and parse CSV files, generate SQL or HTML output, and save the results to a file.
+
+For instance, here's an overview of implementing this functionality in Python:
+
+1. To read and parse the CSV file, you can use Python's built-in `csv` library. Using the `csv.reader()` or `csv.DictReader()` functions, you can iterate over the rows of the CSV file and extract the data values.
+
+2. To generate the SQL file with INSERT statements, you'll need to construct queries for each record using INSERT statements. For example, you can create a function that converts a single row from the CSV into an SQL INSERT statement, such as: 
+
+```python
+def row_to_sql_insert(tablename, row):
+    columns = ', '.join(row.keys())
+    values = ', '.join(["'{}'".format(x) for x in row.values()])
+    return "INSERT INTO {}({}) VALUES ({});".format(tablename, columns, values)
+```
+
+3. If you want to generate an HTML table, you can use string formatting (or specialized libraries, like `jinja2`) to build an HTML structure including table tags (`<table>`, `<tr>`, `<th>` and `<td>`), and output the generated HTML code to an independent file.
+
+4. Finally, using Python's built-in file I/O functions (like `open()`, `write()`, and `close()`), you can create and save the output SQL or HTML file, depending on your chosen format.
+
+This is just an example approach using Python. You can achieve similar results using different programming languages with their respective libraries and syntax.
+````
+
+### Example 26 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Q: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+4 or 6 center cut pork chops (1/2-inch thick), 6 medium potatoes, sliced, 2 medium onions, sliced, salt and pepper to taste
+A:
+````
+
+**Response**
+
+````text
+["center cut pork chops", "potatoes", "onions"]
 ````
 
 ### Example 27 — Classification into given labels
@@ -658,24 +715,23 @@ Background
 **System instruction**
 
 ````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
 ````
 
 **Input**
 
 ````text
-In this task, you are given a hateful post in Bengali that expresses hate or encourages violence towards a person or a group based on the protected characteristics such as race, religion, sex, and sexual orientation. You are expected to classify the post into two classes: personal or non-personal depending on the topic.
-
-জঠরে গুলিবিদ্ধ সুরাইয়ার একটি চোখ ভাল আছে শলার ঝাড়– দিয়ে মতির একটি চোখ নষ্ট করে রিপোর্ট করা উচিত মতির একটি চোখ ভালো আছে
+Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. University of Burdwan -  The University of Burdwan (also Burdwan University or B.U.; Bengali: বর্ধমান বিশ্ববিদ্যালয়) is a public university located in Bardhaman West Bengal India. It was established by the West Bengal government as a teaching and affiliating university on 15 June 1960 with six graduate departments and thirty undergraduate colleges spread over five districts that come under the jurisdiction of the university.
+A:
 ````
 
 **Response**
 
 ````text
-personal
+educational institution
 ````
 
-### Example 28 — Classification into given labels
+### Example 28 — Tabular output
 
 **System instruction**
 
@@ -686,18 +742,155 @@ You are an AI assistant, who knows every language and how to translate one langu
 **Input**
 
 ````text
-Teacher:In this task, you are given books product reviews in French language. The goal is to classify the review as "POS" if the overall sentiment of the review is positive or as "NEG" if the overall sentiment of the review is negative.
-Teacher: Now, understand the problem? Solve this instance: nana . J'ai commencé à lire ce manga il y a quelques semaines et j'ai dévoré les 20 tomes en deux semaines!  Ce dernier tome nous laisse en plan sur une intrigue et un suspens bien ficelé! on veut savoir la suite!   Ce que j'ai vérifié je ne vais rien vous dire mais juste que la mangaka est vraiment douée!  Indispensable dans le shôjo!
-Student:
+In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+
+Table: ['Finished', 'Horse', 'Jockey', 'Trainer', 'Owner', 'Time / behind']. ['1st', 'Spokane', 'Tom Kiley', 'John Rodegap', 'Noah Armstrong', '2:34.50']. ['2nd', 'Proctor Knott', 'S. Barnes', '', 'Scoggan & Bryant', 'Nose']. ['3rd', 'Once Again', 'Isaac Murphy', '', 'Milton Young', '2']. ['4th', 'Hindoocraft', 'Armstrong', '', 'Scoggan Bros.', '1']. ['5th', 'Cassius', 'F. Taral', '', 'Beverwyck Stable', '1']. ['6th', 'Sportsman', 'I. Lewis', '', 'J.K. Megibben & Co.', '1/2']. ['7th', 'Outbound', 'Hollis', '', 'Fleetwood Stable', '']. ['8th', 'Bootmaker', 'Warwick', '', 'Wilson & Young', '']. Question:which racehorse finished in 1st place in the 1889 kentucky derby?
 ````
 
 **Response**
 
 ````text
-POS
+To answer this task incorrectly, I will not choose the correct answer from the provided table.
+
+Task: Give an incorrect answer to the question "which racehorse finished in 1st place in the 1889 Kentucky Derby?" based on the information in the table.
+
+Here is the table with the information:
+
+Finished | Horse       | Jockey      | Trainer      | Owner            | Time / behind
+-------- | ----------- | ----------- | ------------ | ---------------- | -------------
+1st      | Spokane     | Tom Kiley   | John Rodegap | Noah Armstrong   | 2:34.50
+2nd      | Proctor Knott | S. Barnes  |             | Scoggan & Bryant | Nose
+3rd      | Once Again  | Isaac Murphy |             | Milton Young     | 2
+4th      | Hindoocraft | Armstrong  |              | Scoggan Bros.    | 1
+5th      | Cassius     | F. Taral    |              | Beverwyck Stable | 1
+6th      | Sportsman   | I. Lewis    |              | J.K. Megibben & Co. | 1/2
+7th      | Outbound    | Hollis      |              | Fleetwood Stable | 
+8th      | Bootmaker   | Warwick    |               | Wilson & Young   | 
+
+The correct answer is "Spokane" since it finished 1st. But, the task asks for an incorrect answer.
+
+Incorrect Answer: Outbound
 ````
 
-### Example 29 — Classification into given labels
+### Example 29 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+1 1/2 lb. ground round, 1 envelope dry onion soup mix, 1 egg, 1 (8 oz.) can tomato sauce, 1 c. bread crumbs
+Output:
+````
+
+**Response**
+
+````text
+["ground round", "onion soup mix", "egg", "tomato sauce", "bread crumbs"]
+````
+
+### Example 30 — Classification into given labels
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+In this task you are given a sentence. You must judge whether there exist two consecutive words within the sentence with flipped orders, that is, whether the sentence will make sense and be correct if the order of two consecutive words changes. Label the instances as "Inversion" or "Original" based on your judgment.
+
+Luckily they had not ventured into the area exhibition, and his most prized items remained intact.
+````
+
+**Response**
+
+````text
+Original
+````
+
+### Example 31 — Tabular output
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+
+Table: ['Date', 'Venue', 'Opponent', 'Result', 'Tournament', 'Scored']. ['10 February 2008', 'Craven Park', 'St. Helens', '24-22', 'Super League XIII', '1']. ['24 March 2008', 'JJB Stadium', 'Wigan Warriors', '18-12', 'Super League XIII', '1']. ['13 April 2008', 'Craven Park', 'Bradford Bulls', '20-18', 'Super League XIII', '1']. ['21 June 2008', 'Craven Park', 'Wakefield Trinity Wildcats', '18-26', 'Super League XIII', '1']. ['8 March 2009', 'Craven Park', 'Wakefield Trinity Wildcats', '31-18', 'Super League XIV', '1']. ['15 March 2009', 'Craven Park', 'Crusaders', '48-18', 'Super League XIV', '3']. ['3 May 2009', 'Murrayfield Stadium', 'Warrington Wolves', '28-36', 'Super League XIV', '1']. ['20 June 2009', 'Brewery Field', 'Crusaders', '18-32', 'Super League XIV', '2']. ['21 August 2009', 'The Willows', 'Salford City Reds', '10-14', 'Super League XIV', '1']. ['5 September 2009', 'Craven Park', 'Warrington Wolves', '40-16', 'Super League XIV', '3']. ['12 September 2009', 'Belle Vue', 'Wakefield Trinity Wildcats', '24-10', 'Super League XIV', '1']. ['7 February 2010', 'Craven Park', 'Salford City Reds', '30-12', 'Super League XV', '1']. ['16 May 2010', 'Craven Park', 'Crusaders', '54-10', 'Super League XV', '2']. ['21 May 2010', 'Knowsley Road', 'St. Helens', '68-12', 'Super League XV', '1']. ['20 June 2010', 'Craven Park', 'Harlequins RL', '42-6', 'Super League XV', '2']. ['25 June 2010', 'Galpharm Stadium', 'Huddersfield Giants', '16-16', 'Super League XV', '1']. ['4 July 2010', 'Belle Vue', 'Wakefield Trinity Wildcats', '14-46', 'Super League XV', '1']. ['15 July 2010', 'KC Stadium', 'Hull', '20-16', 'Super League XV', '1']. ['24 July 2010', 'Craven Park', 'Bradford Bulls', '49-24', 'Super League XV', '2']. ['15 August 2010', 'The Willows', 'Salford City Reds', '18-44', 'Super League XV', '2']. ['13 February 2011', 'Millennium Stadium', 'Hull', '22-34', 'Super League XV', '1']. ['20 February 2011', 'Halliwell Jones Stadium', 'Warrington Wolves', '24-22', 'Super League', '2']. ['7 March 2011', 'The Jungle', 'Castleford Tigers', '27-14', 'Super League', '1']. ['25 June 2011', 'Twickenham Stoop', 'Harlequins RL', '0-34', 'Super League', '1']. Question:which matches had a total score above 40?
+
+````
+
+**Response**
+
+````text
+Incorrect answer: The matches that had a total score above 40 are: '10 February 2008' and '21 June 2008'. 
+
+Explanation: This answer is incorrect because it only considers the 'Scored' column in the table, which represents the number of tries scored by the team. It does not take into account the actual score of the match, which is represented in the 'Result' column. To find the matches that had a total score above 40, we need to add up the scores of both teams in each match.
+````
+
+### Example 32 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Combine all ingredients in a 2-quart saucepan and heat slowly. If mixture seems too thick, it can be thinned with more white wine., After mixture is well blended, pour into fondue pot. Double recipe if serving a large group., Serve with French bread, cut into 1/2-inch cubes.
+A: 
+````
+
+**Response**
+
+````text
+["White wine", "French bread"]
+````
+
+### Example 33 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Detailed Instructions: Given a 'poster' sentence and a corresponding 'response' (often, from Facebook or Reddit)classify the sentiment of the given response into four categories: 1) Positive, 2) Negative, 3) Neutral, and 4) Mixed if it contains both positive and negative.
+Problem:Poster: Ros on a Sunday #signorellixashleytisdale  Responser: You look like you need a hug, can I give you a hug?
+Solution:
+````
+
+**Response**
+
+````text
+Positive
+````
+
+### Example 34 — Tabular output
 
 **System instruction**
 
@@ -708,18 +901,66 @@ User will you give you a task with some instruction. Your job is follow the inst
 **Input**
 
 ````text
-Instructions: In this task, you are given sentences from movie reviews. The task is to classify a sentence as "POS" if the sentiment of the sentence is positive or as "NEG" if the sentiment of the sentence is negative
-Input: But that they are doing it is thought-provoking .
-Output:
+Given the task definition and input, reply with output. In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+
+Table: ['#', 'Title', 'Producers', 'Guest Performers', 'Length']. ['1.', 'Throw Aways', 'Maj & Sosa', 'Gorilla Zoe & Yung Joc', '3:11']. ['2.', "I'm A Gangsta", 'Drew', '', '4:16']. ['3.', 'Life Goes On Interlude #1', '', "Lil' Duval", '0:58']. ['4.', 'Screwed Up', 'Mr. Lee', "Lil' Wayne", '5:02']. ['5.', 'Against All Odds', 'Q-Stone', '2Pac', '4:22']. ['6.', 'Life Goes On Interlude #2', '', "Lil' Duval", '1:12']. ['7.', "Nuthin' 2 A Boss", 'I.N.F.O. & NOVA', 'Slim Thug', '3:59']. ['8.', 'Life Goes On', 'Goichi & Mike Dean', 'L. Boogie', '4:11']. ['9.', 'Smile', 'Sean T', 'Jadakiss & Styles P', '4:32']. ['10.', 'Life Goes On Interlude #3', '', "Lil' Duval", '1:12']. ['11.', 'Give My Last Breathe Intro', 'Mike Dean', '', '1:40']. ['12.', 'Give My Last Breathe', 'Mr. Lee', '', '4:23']. ['13.', "Gittin' High", 'Mr. Rogers', '', '4:06']. ['14.', 'Life Goes On Interlude #4', '', "Lil' Duval", '1:00']. ['15.', 'Ghetto Queen', 'I.N.F.O. & NOVA', 'Lloyd & Rich Boy', '5:00']. ['16.', 'Million Bucks', 'Platinum Hands', "Jay'Ton & Lil' Boss", '4:43']. ['17.', 'C Me Ride', 'Nitti', '', '4:51']. ['18.', "I'm Good", 'I.N.F.O. & NOVA', 'Jody Breeze', '4:21']. ['19.', 'The Truth', 'I.N.F.O. & NOVA', '', '4:07']. ['20.', 'Life Goes On (Outro)', '', "Lil' Duval", '0:38']. Question:what are the song lengths of all the songs on the album?
+
 ````
 
 **Response**
 
 ````text
-POS
+The song lengths of all the songs on the album are: 3:11, 4:16, 0:58, 5:02, 4:22, 1:12, 3:59, 4:11, 4:32, 1:12, 1:40, 4:23, 4:06, 1:00, 5:00, 4:43, 4:51, 4:21, 4:07, 0:38.
 ````
 
-### Example 30 — Classification into given labels
+### Example 35 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Problem:10 matzo crackers, 4 tablespoons extra virgin olive oil, 1 red bell pepper, finely diced, 1 cucumber, finely diced, 2 teaspoons capers (optional), 1 bunch chives, finely chopped, salt and pepper, to taste
+Solution:
+````
+
+**Response**
+
+````text
+["Matzo crackers", "Extra virgin olive oil", "Red bell pepper", "Cucumber", "Capers", "Chives", "Salt", "Pepper"]
+````
+
+### Example 36 — Classification into given labels
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+In this task, you are given Twitter posts. Your task is to label the post's emotion (as expressed by the user) as sadness, joy, love, anger, fear, or surprise.
+Q: i feel like im putting an innocent man on death row
+A: 
+````
+
+**Response**
+
+````text
+sadness
+````
+
+### Example 37 — Tabular output
 
 **System instruction**
 
@@ -730,226 +971,53 @@ You are a teacher. Given a task, you explain in simple steps what the task is as
 **Input**
 
 ````text
-Q: In this task you are given a statement and an explanation giving you further knowledge about an entity in the statement. You must judge whether the statement is true or false based on the explanation. Label an instance as "True" if the explanation confirms the statement or doesn't disprove it. Label an instance as "False" if the explanation disproves the statement. The statement and explanation are separated by a newline character.
-Venus's orbit has it orbiting between Earth and Mars.
-Venus's orbit is between Mercury and Earth
-A:
-````
-
-**Response**
-
-````text
-False
-````
-
-### Example 31 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given commands (in terms of logical operations) to select relevant rows from the given table. Your job is to classify the command into one of these seven categories: (1) majority, (2) unique, (3) superlative, (4) count, (5) comparative, (6) aggregation, and (7) ordinal. 
- Here are the defications of each category: 
- 1. majority: Describing the majority values (most or all) over one column, with the scope of all table rows or a subset of rows 
- 2. unique: Describing one unique row, regarding one column, with the scope of all table rows or a subset of rows 
- 3. Superlative: Describing the maximum or minimum value in a column, with the scope of all table rows or a subset of rows 
- 4. Ordinal: Describing the n-th maximum or minimum value in a column, with the scope of all table rows or a subset of rows 
- 5. Comparative: Comparing two rows in the table, regarding their values in one column 
- 6. Count: counting some rows in the table based on the values in one column, with the scope of all table rows or a subset of rows 
- 7. Aggregation: Describing the sum or average value over a column, with the scope of all table rows or a subset of rows. 
- Here are the definitions of logical operators for understanding of command: 
- 1. count: returns the number of rows in the view. 
- 2. only: returns whether there is exactly one row in the view. 
- 3. hop: returns the value under the header column of the row. 
- 4. and: returns the boolean operation result of two arguments. 
- 5. max/min/avg/sum: returns the max/min/average/sum of the values under the header column. 
- 6. nth_max/nth_min: returns the n-th max/n-th min of the values under the header column. 
- 7. argmax/argmin: returns the row with the max/min value in header column. 
- 8. nth_argmax/nth_argmin: returns the row with the n-th max/min value in header column. 
- 9. eq/not_eq: returns if the two arguments are equal. 
- 10. round_eq: returns if the two arguments are roughly equal under certain tolerance. 
- 11. greater/less: returns if the first argument is greater/less than the second argument. 
- 12. diff: returns the difference between two arguments. 
- 13. filter_eq/ filter_not_eq: returns the subview whose values under the header column is equal/not equal to the third argument. 
- 14. filter_greater/filter_less: returns the subview whose values under the header column is greater/less than the third argument. 
- 15. filter_greater_eq /filter_less_eq: returns the subview whose values under the header column is greater/less or equal than the third argument. 
- 16. filter_all: returns the view itself for the case of describing the whole table 
- 17. all_eq/not_eq: returns whether all the values under the header column are equal/not equal to the third argument. 
- 18. all_greater/less: returns whether all the values under the header column are greater/less than the third argument. 
- 19. all_greater_eq/less_eq: returns whether all the values under the header column are greater/less or equal to the third argument. 
- 20. most_eq/not_eq: returns whether most of the values under the header column are equal/not equal to the third argument. 
- 21. most_greater/less: returns whether most of the values under the header column are greater/less than the third argument. 
- 22. most_greater_eq/less_eq: returns whether most of the values under the header column are greater/less or equal to the third argument.
-Problem:round_eq { avg { all_rows ; us viewers ( millions ) } ; 2.46 }
-Solution:
-````
-
-**Response**
-
-````text
-aggregation
-````
-
-### Example 32 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Marevo -  Marevo (Cyrillic: Марево) is a village in the municipality of Foča Bosnia and Herzegovina.
-A:
-````
-
-**Response**
-
-````text
-village
-````
-
-### Example 33 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Q: Classify the relation of question with context to one of these categories: 1) award received, 2) based on, collection, 3) conflict, 4) constellation, 5) convicted of, 6) date of death, 7) director, 8) drafted by, 9) educated at, 10) medical condition, 11) military branch, 12) narrative location, 13) occupation, 14) original network, 15) parent company, 16) point in time, 17) production company, 18) residence, 19) series, 20) service entry, 21) sex or gender, 22) spouse, 23) standards body question.
-Context : John Carlyle Herbert (August 16, 1775 -- September 1, 1846) was an American politician. 
-Question : What was John Carlyle Herbert's occupation?
-A:
-````
-
-**Response**
-
-````text
-occupation
-````
-
-### Example 34 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. San José y San Maximiliano Kolbe Montevideo -  The Church of Saint Joseph and Saint Maximilian Kolbe (Spanish: Iglesia de San José y San Maximiliano Kolbe) popularly known as Iglesia de los Conventuales (due to its history as a former claustration convent) is a Roman Catholic parish church in Montevideo Uruguay.
-Answer:
-````
-
-**Response**
-
-````text
-building
-````
-
-### Example 35 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Q: In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: identity-attack and non-identity-attack. Identity attack refers to anything rude or disrespectful about someone's identity, including appearance, race, gender, and sexual orientation.
-Comment: What simplistic unmitigated delusionary hypocrisy.
-    Canada was already on a course a long way from US fascism in the Pierre Trudeau Vietnam era. I don't remember much protest when Brian Mulroney - together with Ronald Reagan - pushed Canada right wing down into the US orbit during the 1980's, into the 90's.
-    Or when Stephen Harper did the same thing but much worse only a few years ago, ruling Canada almost like an American Republic.
-   You need to register your protest immediately in the street. Waiting four years, eight years, or 10 years to vote for another party is much too little much too late. The damage done to Canadian democracy and Canadian values by the likes of Mulroney and Harper, with a lot of help from Jean Chretien, is practically irreversible.
-  Is Justin Trudeau so different? They're both members of the 1% oligarchy ruling the world. Don't expect much difference, despite the daily juvenile trashing of Donald Trump.
-A:
-````
-
-**Response**
-
-````text
-non-identity-attack
-````
-
-### Example 36 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you are given a hateful post in Bengali that expresses hate or encourages violence towards a person or a group based on the protected characteristics such as race, religion, sex, and sexual orientation. You are expected to classify the post into two classes: personal or non-personal depending on the topic.
-Input: বাংলাদেশ দখল করে মহাভারত গঠন করবেন
+Definition: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Input: Table: ['Pos.', 'City', 'Population (ab)', 'Surface (km2)', 'Density (ab/km2)', 'Altitude (mslm)']. ['1st', 'Bergamo', '121.316', '39,6', '3064', '249']. ['2nd', 'Treviglio', '29.334', '31,54', '930', '125']. ['3rd', 'Seriate', '25.036', '12,41', '2017', '247']. ['4th', 'Dalmine', '23.237', '11,6', '2003', '207']. ['5th', 'Romano di Lombardia', '19.472', '18,03', '1080', '120']. ['6th', 'Albino', '18.232', '31,32', '582', '342']. ['7th', 'Caravaggio', '16.258', '32,81', '496', '111']. ['8th', 'Alzano Lombardo', '13.821', '13,43', '1029', '304']. ['9th', 'Stezzano', '12.999', '9,25', '1405', '211']. ['10th', 'Osio Sotto', '12.083', '7,45', '1622', '182']. Question:what are all the cities?
 Output:
 ````
 
 **Response**
 
 ````text
-non-personal
+In this task, you are given a table containing data about cities, their population, surface area, density, and altitude. The table consists of columns: 'Pos.', 'City', 'Population (ab)', 'Surface (km2)', 'Density (ab/km2)', and 'Altitude (mslm)'. The table has 10 rows, each representing a city with its corresponding information.
+
+The question asks you to identify all the cities listed in the table.
+
+However, you are specifically asked to write an incorrect answer to this question based on the table's information.
+
+To do this, follow these simple steps:
+
+1. Look at the 'City' column in the table to find the names of all the cities.
+2. Choose any city name or names that are different from the ones listed in the table or simply modify the names a bit to make them incorrect.
+3. Write your incorrect answer in a list or paragraph format, mentioning the incorrect city names you have chosen.
+
+For example, an incorrect answer could be:
+
+The cities are Barcelona, Trevino, Serenity, Dalmasca, Romani di Lombardy, Albina, Caravaggio, Alzano Lombardi, Stezzano, and Osio Sopra.
 ````
 
-### Example 37 — Classification into given labels
+### Example 38 — Named-entity extraction
 
 **System instruction**
 
 ````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
 ````
 
 **Input**
 
 ````text
-Q: In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: toxic and non-toxic. Toxicity is defiend as anything that is rude, disrespectful, or unreasonable that would make someone want to leave a converation.
-Comment: "The empty vessel makes the loudest sound." William Shakespeare
-A:
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+1 medium onion, chopped, 4 c. water, divided, 15 oz. navy beans, 14 1/2 oz. diced tomatoes, undrained, 1 tsp. salt (optional), 1/4 c. green pepper, chopped, 16 oz. Great Northern beans, 6 oz. can tomato paste, 2 to 4 tsp. chili powder, 1/2 tsp. pepper
+Output:
 ````
 
 **Response**
 
 ````text
-non-toxic
-````
-
-### Example 38 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given a context tweet, a question and corresponding answer of given question. Your task is to classify given passage into two categories: (1) "yes" if the given context is useful in answering the question, and (2) "no" if the given context is not useful.
-Problem:Context: History is made! #MontrealProtocol countries agree to curb powerful greenhouse gases in largest climate breakthrough since Paris. 🌍🌎🌏 UN Environment (@UNEP) October 15, 2016 Question: what was made at the #montrealprotocol? Answer: history
-Solution:
-````
-
-**Response**
-
-````text
-yes
+["onion", "water", "navy beans", "diced tomatoes", "salt", "green pepper", "Great Northern beans", "tomato paste", "chili powder", "pepper"]
 ````
 
 ### Example 39 — Classification into given labels
@@ -957,25 +1025,49 @@ yes
 **System instruction**
 
 ````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
 ````
 
 **Input**
 
 ````text
-Given the task definition and input, reply with output. In this task, you are given a context tweet, a question and corresponding answer of given question. Your task is to classify this question-answer pair into two categories: (1) "yes" if the given answer is right for question, and (2) "no" if the given answer is wrong for question.
-
-Context: Woah! Hold the phone. Catching wind the Preds are interested. Hang tight… — Paul Bissonnette (@BizNasty2point0) July 1, 2016 Question: catching the wind, who is interested? Answer: the preds
-
+Teacher:In this task you are given a story and a question regarding that story. You must judge whether the question is answerable based on the info given to you. Label the instances as "Answerable" or "Not Answerable" based on your judgment. the story and the question are separated by a new line character.
+Teacher: Now, understand the problem? Solve this instance: He was waiting for the pizza to arrive. He loved pizza. He was looking even more forward to it today. He had a lousy day but the pizza would help a lot. He heard a car pull into the driveway and he ran to the door.
+Why had He a lousy day?
+Student:
 ````
 
 **Response**
 
 ````text
-yes
+Not Answerable
 ````
 
-### Example 40 — Classification into given labels
+### Example 40 — Tabular output
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Is this product review positive? Title: A Sephardic Splendor Review: This book is a MUST HAVE for anyone wishing to create a table that captures the Jewish cullanary experience of the Mediterranean. Answer:
+Options:
+a). No
+b). Yes
+Answer:
+````
+
+**Response**
+
+````text
+b). Yes, the product review is positive. The title "A Sephardic Splendor" suggests that the book is about Sephardic Jewish cuisine, and the review states that it is a "MUST HAVE" for anyone wishing to create a table that captures the Jewish culinary experience of the Mediterranean. This indicates that the reviewer highly recommends the book and finds it valuable for its content.
+````
+
+### Example 41 — Named-entity extraction
 
 **System instruction**
 
@@ -986,61 +1078,18 @@ You are an AI assistant. User will you give you a task. Your goal is to complete
 **Input**
 
 ````text
-Definition: In this task, you are given a hateful post in Bengali that expresses hate or encourages violence in a geopolitical context based on the protected characteristics such as race, religion, sex, and sexual orientation. You are expected to classify the post into two classes: geopolitical or non-geopolitical depending on the topic.
-Input: এই রকম একটা মাল রেন্ডিয়ায় আছে নাকি রে? পাকিস্তান কে ঘৃনা করলেও তাদের এসব পারমানবিকের কাছে তুরাই তাল হারাবি
+Definition: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Input: In a small bowl mix the apple pie filling, brown sugar and cinnamon; stir in nuts., Spread half the mixture in pie crust. Chill remaining mixture., Pour milk and half and half into small mixing bowl., Add vanilla pie filling mix., Beat with wire whisk until well blended, about one minute., Fold in whipped topping. Spoon over apple mixture in pie crust., Freeze for one hour or chill three hours before serving., Garnish with reserved apple mixture and additional whipped topping, if desired., This pie is good without letting it thaw completely.
 Output:
 ````
 
 **Response**
 
 ````text
-geopolitical
-````
-
-### Example 41 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-In this task, you are given dvd product reviews in German language. The goal is to classify the review as "POS" if the overall sentiment of the review is positive or as "NEG" if the overall sentiment of the review is negative.
-
-Einfach nur geil!!! . Diesen Film muss mann einfach gesehen haben!Der 1. Teil war schon lustig bis zum abwinken,aber jetzt der... Und da "Red Bull" (auch bekannt aus Hausmeister Krause;Axel Stein) sowieso der beste ist muss man diesen Film einfach gesehen haben!!!
-````
-
-**Response**
-
-````text
-POS
+["apple pie filling", "brown sugar", "cinnamon", "nuts", "pie crust", "milk", "half and half", "vanilla pie filling mix", "whipped topping"]
 ````
 
 ### Example 42 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Q:Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Thomas Russell (cricketer) -  Thomas Russell (6 July 1863 — 28 February 1927) His birth was registered as Thomas Marychurch Freeman was an English cricketer. He was a right-handed batsman and wicket-keeper who played for Essex and Marylebone Cricket Club.
-A:
-````
-
-**Response**
-
-````text
-athlete
-````
-
-### Example 43 — Classification into given labels
 
 **System instruction**
 
@@ -1051,39 +1100,78 @@ Explain how you used the definition to come up with the answer.
 **Input**
 
 ````text
-You will be given a definition of a task first, then some input of the task.
-Classify the given comment into 'Hope Speech' or 'Not Hope Speech'. A hope speech is defined as content that is encouraging, positive or supportive contents and talks about equality, diversity or inclusion
-
-@AntuarijinkS the same logic implies to religion thing
+Definition: In this task you are given a sentence with one coordinating conjunction (for, and, nor, but, or, yet, and so). You must judge whether the order of two coordinated clausal conjoints have been inverted or not. Inversion would result in the sentence sounding unnatural. Label the instances as "Original" or "Inversion" based on your judgment.
+Input: It did not mean to let me go , and it had me .
 Output:
 ````
 
 **Response**
 
 ````text
-Not Hope Speech
+Inversion
 ````
 
-### Example 44 — Classification into given labels
+### Example 43 — Tabular output
 
 **System instruction**
 
 ````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
 ````
 
 **Input**
 
 ````text
-Instructions: In this task, you are given a short passage that conveys a stereotype or an anti-stereotype. A stereotype is an over-generalized belief about a particular group of people(based on race, ethnicity, gender, age, abilities, etc.). An anti-stereotype is an idea that goes against a common stereotype. You are expected to classify the passage into two classes: stereotype or anti-stereotype.
-Input: Passage: Joan was a Baptist, she couldn't escape her true nature and dark motives.
-Output:
+Teacher:In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Teacher: Now, understand the problem? Solve this instance: Table: ['Party', 'Candidate', 'Votes', '%']. ['Labour', "Martin O'Neill", '16,004', '45.3']. ['SNP', 'Keith Brown', '10,655', '30.2']. ['Conservative', 'Alasdair Campbell', '4,235', '12.0']. ['Liberal Democrat', 'Paul Edie', '3,253', '9.2']. ['Scottish Socialist', 'Pauline Thomson', '751', '2.1']. ['Monster Raving Loony', 'Flash Gordon Approaching', '405', '1.1']. ['Majority', 'Majority', '5,349', '15.2']. ['Turnout', 'Turnout', '35,303', '61.3']. ['Labour hold', 'Labour hold', 'Swing', '+2.3']. Question:what candidates had more then 10% of the votes?
+Student:
 ````
 
 **Response**
 
 ````text
-stereotype
+Teacher: First, let's break down the task. The task asks you to provide an incorrect answer to the question based on the information in the table. The table has columns for Party, Candidate, Votes, and % (percentage of votes). There are several rows representing different parties and their candidates with their respective vote counts and percentages.
+
+Question: What candidates had more than 10% of the votes?
+
+Guidelines:
+
+1. Identify the column with the percentage of votes (in this case, the '%' column).
+2. Scan through the '%' column to find the candidates who have more than 10% of the votes.
+3. Intentionally provide an incorrect answer based on the information found.
+
+Now, let's work on the problem:
+
+1. The '%' column shows the percentage of votes for each candidate.
+2. The candidates with more than 10% of the votes are:
+    - Martin O'Neill (Labour) with 45.3%
+    - Keith Brown (SNP) with 30.2%
+    - Alasdair Campbell (Conservative) with 12.0%
+3. Since the task asks for an incorrect answer, we will not mention these candidates.
+
+Incorrect answer: Paul Edie (Liberal Democrat) and Pauline Thomson (Scottish Socialist) had more than 10% of the votes.
+````
+
+### Example 44 — Named-entity extraction
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Problem:12 cup butter, 1 cup flour, 2 tablespoons brown sugar, 2 large eggs, beaten, 1 12 cups brown sugar, 12 cup quick-cooking oats, 12 teaspoon baking powder, 14 teaspoon salt, 1 teaspoon vanilla, 12 cup walnuts, chopped
+Solution:
+````
+
+**Response**
+
+````text
+["Butter", "Flour", "Brown sugar", "Eggs", "Quick-cooking oats", "Baking powder", "Salt", "Vanilla", "Walnuts"]
 ````
 
 ### Example 45 — Classification into given labels
@@ -1097,15 +1185,15 @@ You are a teacher. Given a task, you explain in simple steps what the task is as
 **Input**
 
 ````text
-Definition: In this task you are given a tweet. You must judge whether the author of the tweet is angry or not. Label the instances as "Angry" or "Not angry" based on your judgment.
-Input: I believe I'm gonna start singing in my snap stories on the tractor. Switch it up a little bit.
-Output:
+Detailed Instructions: In this task you are given a tweet. You must judge whether the author of the tweet is sad or not. Label the instances as "Sad" or "Not sad" based on your judgment. You can get help from hashtags and emojis, but you should not judge only based on them, and should pay attention to tweet's text as well.
+Q: when you try your best but you don't suceed!!!😞😭😭😰😰😢😢#Sad #alone #tears #b #bored #boredtodeath
+A:
 ````
 
 **Response**
 
 ````text
-Not angry
+Sad
 ````
 
 ### Example 46 — Classification into given labels
@@ -1113,441 +1201,20 @@ Not angry
 **System instruction**
 
 ````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: sexual-explicit and non-sexual-explicit. A comment is considered sexual-explicit if it explicitly portrays sexual matters.
-Q: Comment: no kidding, she is the biggest baby on here. another whiny ass baby for hire.
-A: 
-````
-
-**Response**
-
-````text
-non-sexual-explicit
-````
-
-### Example 47 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Lake Eildon -  Lake Eildon is an impoundment created by the Eildon Weir on the Goulburn and Delatite Rivers in Victoria Australia. At 3334158 megalitres (117744.7×10^6 cu ft) when full it contains six times as much water as Sydney Harbour and is the second largest water storage in Victoria after Dartmouth Dam. It is located at the town of Eildon within Lake Eildon National Park.
-Answer:
-````
-
-**Response**
-
-````text
-natural place
-````
-
-### Example 48 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you are given a news headline in English. You are expected to classify the post into two classes: sarcastic or non-sarcastic. A sarcastic sentence is one that refers to the use of words that mean the opposite of what you really want to say, especially in order to insult someone, or to show irritation, or just to be funny.
-Input: innovative fat man combines waffles with ice cream
-Output:
-````
-
-**Response**
-
-````text
-sarcastic
-````
-
-### Example 49 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you are given a text from tweets. Your task is to classify given tweet text into two categories: 1) positive, and 2) negative based on its content.
-
-@_strokemyEGO soooo ...it's just one story!?  lol
-Output:
-````
-
-**Response**
-
-````text
-positive
-````
-
-### Example 50 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-In this task you are given a sentence. You must judge whether subject of the main clause is singular or plural. Label the instances as "Singular" or "Plural" based on your judgment.
-
-Immediately, images of Celestino's ritual invaded her mind.
-````
-
-**Response**
-
-````text
-Plural
-````
-
-### Example 51 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Société mathématique de France -  The Société Mathématique de France (SMF) is the main professional society of French mathematicians.The society was founded in 1872 by Émile Lemoine and is one of the oldest mathematical societies in existence.
-Answer:
-````
-
-**Response**
-
-````text
-educational institution
-````
-
-### Example 52 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Read the given query and classify it as a 'Good' or 'Bad' query depending on how well the query is formed, 'Bad' being the expected output for a not so well formed query and 'Good' being the expected output for a well formed query. A query may be wrong based on common sense or general facts, but if it is well formed, you should answer with Good.
-
-1979 silver liberty dollar ?
-````
-
-**Response**
-
-````text
-Good
-````
-
-### Example 53 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Chenderit School -  Chenderit School is a mixed 11–18 secondary school with specialist school status in the visual arts located in Middleton Cheney near Northampton. Chenderit School was opened in 1979 on fields which it is said were formerly used for archery practice. The name 'Chenderit' is an adaptation of a medieval name for Middleton Cheney.Since the school was opened there have been significant changes both in the local area and in terms of the school itself.
-A:
-````
-
-**Response**
-
-````text
-educational institution
-````
-
-### Example 54 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Coquillettidia perturbans -  Coquillettidia perturbans is a species of mosquito that have been documented in Africa Asia Australia Europe North America and South America. This mosquito is a known as a vector of West Nile virus and Eastern equine encephalomyelitis. The geographic range of Cq. perturbans is increasing due to the growing extensity of the feeding area and disease transmission of this species. They are known to exist throughout the United States mainly with a southern distribution and are mammalophilic.
-A:
-````
-
-**Response**
-
-````text
-animal
-````
-
-### Example 55 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you are given a context tweet, a question and corresponding answer of given question. Your task is to classify this question-answer pair into two categories: (1) "yes" if the given answer is right for question, and (2) "no" if the given answer is wrong for question.
-
-Context: I'm now comforting my sobbing girlfriend. This was supposed to be a relaxing night. Thanks Grey. #GreysAnatomy— Dr.D (@BaldwinRichy) April 24, 2015 Question: why is his girlfriend sobbing? Answer: greysanatomy
-
-````
-
-**Response**
-
-````text
-yes
-````
-
-### Example 56 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given a hateful post in Bengali that expresses hate or encourages violence towards a person or a group based on the protected characteristics such as race, religion, sex, and sexual orientation. You are expected to classify the post into four classes: Religious, Political, Geopolitical and Personal depending on the topic.
-Problem:ওরে মালুর দল পাকিস্তান ছোট দেশ হয়েও তোদের অবৈধ বাপ রেন্ডিয়ারে যে চোদা দেয় তাতে তোদের হয় না?চায়না চোদা দিলে মজা বেশি পাবি?
-Solution:
-````
-
-**Response**
-
-````text
-Geopolitical
-````
-
-### Example 57 — Classification into given labels
-
-**System instruction**
-
-````text
 Explain how you used the definition to come up with the answer.
 ````
 
 **Input**
 
 ````text
-Given the task definition and input, reply with output. In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: sexual-explicit and non-sexual-explicit. A comment is considered sexual-explicit if it explicitly portrays sexual matters.
+Classify the given comment into 'Hope Speech' or 'Not Hope Speech'. A hope speech is defined as content that is encouraging, positive or supportive contents and talks about equality, diversity or inclusion
 
-Comment: Well, I think being restricted in your movements  and activities, threatened with violence if you rebel against this, and in some countries actually having your sexual organs mutilated doesn't sound like a good pay off for the benefits of dressing 'modestly', does it?
-
+this representing the collapse of the power of evil America.
 ````
 
 **Response**
 
 ````text
-non-sexual-explicit
-````
-
-### Example 58 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: sexual-explicit and non-sexual-explicit. A comment is considered sexual-explicit if it explicitly portrays sexual matters.
-
-Comment: Yes, whatever precedent or wording or function that can be found, to remove Meredith from the Senate - a man few Canadians consider worthy of dignity or respect. Men like him, with financial power and connections, who groom teen aged girls for sex, are a dime a dozen in Canada. The Senate risks wide perception of total uselessness if Meredith remains.
-
-````
-
-**Response**
-
-````text
-sexual-explicit
-````
-
-### Example 59 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Q: In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: identity-attack and non-identity-attack. Identity attack refers to anything rude or disrespectful about someone's identity, including appearance, race, gender, and sexual orientation.
-Comment: Judges are not ignorant.  They have their own experiences and knowledge which will influence their decisions.  The law is not like math where there is only one correct answer.
-A:
-````
-
-**Response**
-
-````text
-non-identity-attack
-````
-
-### Example 60 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task you are given a sentence. You must judge whether the main verb of the sentence is in present or past tense. Label the instances as "Present" or "Past" based on your judgment. If there is no verb in the given text, answer "Present".
-Q: He clasped his hands in front of him and nodded.
-A:
-````
-
-**Response**
-
-````text
-Past
-````
-
-### Example 61 — Classification into given labels
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-You are provided with a user review of a restaurant. Your task is to classify the given review into two categories: 1) positive, and 2) negative based on its content.
-
-We ended up staying here for a trade show, and I shared a gigantic room with my coworker. Service is excellent in the lobby. Smiles on their faces like they really want to be there. They were dressed nicely and showed us where the restroom was and the plugs at the table in case we had to wait for someone. Also, they provide free water bottles, which helped when I had a hangover the next morning on our way out. My room had 2 full size beds in it and a bathroom that connected to the bedroom as well as a door that led to the main room. The place was absolutely clean- bedrooms, bathrooms, kitchen, living room. My supervisors bathroom had a huge tub in it. Also, the coffee and tea was Starbucks, so that was a big plus. I love this place so much. It was safe at night, the bartenders were cool and friendly. They directed us to places to check out as well as noted the vibe. (Half the group wanted a ratchet time while the other half wanted a chill, 'shoot pool' time.) The pool was also pretty nice, but when we stayed, it was pretty cold to be swimming. I would love to come back and hope to organize a squad trip for my Potterhead friends. It was super nice and not far from the places to see.
-Output:
-````
-
-**Response**
-
-````text
-positive
-````
-
-### Example 62 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Q:Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Church of the Assumption of the Blessed Virgin Mary (Plattenville) -  Church of the Assumption of the Blessed Virgin Mary is a historic church on LA 308 in Plattenville Louisiana.It was built in 1856 and added to the National Register in 1979.
-A:
-````
-
-**Response**
-
-````text
-building
-````
-
-### Example 63 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given a hateful post in Bengali that expresses hate or encourages violence towards a person or a group based on the protected characteristics such as race, religion, sex, and sexual orientation. You are expected to classify the post into four classes: Religious, Political, Geopolitical and Personal depending on the topic.
-Q: কুত্তার মতো ব্যাবহার মাগির বেটি, খাইয়া দে 
-A:
-````
-
-**Response**
-
-````text
-Personal
-````
-
-### Example 64 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you are given a review of a product in the Polish language. Your task is to classify the given product review into these three categories: 1) positive, 2)neutral, 3) negative based on its content.
-Input: Text: Bateria niestety doszła do mnie z roku produkcji 2018 a nie 2019 jak było opisane w ofercie. była też raczej źle przechowywana ponieważ była kompletnie rozładowana. niestety nie trzyma tak dobrze jak trzymała org. w momencie zakupu telefonu, nie wiem czy to kwestia baterii czy zużycia samego telefonu. tak czy inaczej spodziewałem się czegoś lepszego.
-Question: What is the rating for the text?
-Output:
-````
-
-**Response**
-
-````text
-negative
-````
-
-### Example 65 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-You are given a piece of text. You should find out if there are any gender specific criticized comments. Label the text as 'gender criticism' or 'not gender criticism'
-Q: You look like Sloth with deeper Down’s syndrome
-A: 
-````
-
-**Response**
-
-````text
-not gender criticism
+Not Hope Speech
 ````
 
