@@ -10,19 +10,19 @@ This manual describes a family of instruction-following tasks whose answers must
 
 The input supplies a fixed label set (for example sentiment classes, topic categories, or yes/no judgements) and a text to label. The task is to assign the text to the label set exactly as it is given.
 
-Worked examples in this edition: 106.
+Worked examples in this edition: 115.
 
 ### 2.2 Named-entity extraction
 
 The input supplies a passage (for example a recipe's ingredient list or a news sentence) and asks for the entities of a stated type. The task is to return those entities, and only those, as a JSON list of strings copied from the passage.
 
-Worked examples in this edition: 105.
+Worked examples in this edition: 114.
 
 ### 2.3 Tabular output
 
 The input asks for the answer as a table. The task is to return a table with the requested columns and one row per item.
 
-Worked examples in this edition: 18.
+Worked examples in this edition: 16.
 
 ## 3. Output format rules
 
@@ -55,87 +55,6 @@ show them in use; where an example's wording is looser than a rule, the rule win
 **System instruction**
 
 ````text
-You are an AI assistant. You should describe the task and explain your answer. While answering a multiple choice question, first output the correct answer(s). Then explain why other answers are wrong. You might need to use additional knowledge to answer the question.
-````
-
-**Input**
-
-````text
-What happens next in this paragraph?
-
-How to serve sangria 
-Serve sangria from a pitcher or punch bowl. 
-Choose a clear pitcher or punch bowl to showcase the beauty of the sangria. Choose a pitcher or bowl large enough fit an entire bottle of wine and to serve 8 drinks.
-Select from the following.
- (A). Fill glasses by pouring them from the pitcher or use a ladle to fill glasses from a punch bowl. A dispenser is not a good choice for serving sangria, as the fruit can clog the spout.;
- (B). Serve sangria in the following locations : At parties, so-called " space cosmos " concentrate the juice in the pitcher and water in the punch bowl. Here are some locations that serve sangria: margaritas, apple blend, rainforest, gewurz, maple creek, flagpole and multiple other bars.;
- (C). Store the pitchers in individual individual holders or set aside for the sake of the guests. Position the pitcher in the exact center of a living or dining room table or in the middle of the table for presentation purposes.;
- (D). Choose an open spout, with rounded sides for maximum fermentation. Draw up a table of sangria.;
-````
-
-**Response**
-
-````text
-(A). Fill glasses by pouring them from the pitcher or use a ladle to fill glasses from a punch bowl. A dispenser is not a good choice for serving sangria, as the fruit can clog the spout.
-
-This is the correct answer because it explains the appropriate way to serve sangria and why a dispenser would not be suitable for serving sangria due to the potential clogging of the spout by the fruit.
-
-(B) is incorrect because it discusses irrelevant information about the locations where sangria is served and does not explain what happens next in the process of serving sangria.
-
-(C) is incorrect because storing pitchers and choosing their position is not related to how to serve sangria. The main focus of the paragraph is serving, not storing or presentation.
-
-(D) is incorrect because it talks about choosing an open spout and discusses fermentation, which is not relevant to the process of serving sangria. The paragraph focuses on the actual act of serving the drink, not the preparation or fermentation process.
-````
-
-### Example 2 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-1/2 lb. butter or margarine, 1/2 c. Crisco, 2 3/4 c. sugar, 5 eggs, 1 c. sweet milk, 3 c. flour, 1 tsp. lemon
-
-````
-
-**Response**
-
-````text
-["butter or margarine", "Crisco", "sugar", "eggs", "sweet milk", "flour", "lemon"]
-````
-
-### Example 3 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. The Arlington Institute -  The Arlington Institute (or TAI) is a 501(c)(3) non-profit think tank specializing in predictive modeling of future events that is futures studies. It was founded in 1989 by former naval officer and military expert John L. Petersen in Arlington Virginia.
-The answer is:
-````
-
-**Response**
-
-````text
-company
-````
-
-### Example 4 — Tabular output
-
-**System instruction**
-
-````text
 Given a definition of a task and a sample input, break the definition into small parts.
 Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
 Part  # : a key part of the definition.
@@ -145,28 +64,25 @@ Usage: Sample response that meets the criteria from the key part. Explain why yo
 **Input**
 
 ````text
-Given the task definition and input, reply with output. In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
-
-Table: ['Rank', 'Nation', 'Gold', 'Silver', 'Bronze', 'Total']. ['1', 'India', '102', '58', '37', '197']. ['2', 'Nepal', '32', '10', '24', '65']. ['3', 'Sri Lanka', '16', '42', '62', '120']. ['4', 'Pakistan', '10', '36', '30', '76']. ['5', 'Bangladesh', '2', '10', '35', '47']. ['6', 'Bhutan', '1', '6', '7', '14']. ['7', 'Maldives', '0', '0', '4', '4']. Question:which countries won medals?
-
+Definition: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Input: Table: ['World Record', 'Snatch', 'Akakios Kakiasvilis (GRE)', '188 kg', 'Athens, Greece', '27 November 1999']. ['World Record', 'Clean & Jerk', 'Szymon Kolecki (POL)', '232 kg', 'Sofia, Bulgaria', '29 April 2000']. ['World Record', 'Total', 'Akakios Kakiasvilis (GRE)', '412 kg', 'Athens, Greece', '27 November 1999']. ['Asian Record', 'Snatch', 'Kourosh Bagheri (IRI)', '187 kg', 'Sydney, Australia', '24 September 2000']. ['Asian Record', 'Clean & Jerk', 'Ilya Ilyin (KAZ)', '226 kg', 'Doha, Qatar', '5 December 2006']. ['Asian Record', 'Total', 'Kourosh Bagheri (IRI)', '407 kg', 'Antalya, Turkey', '9 November 2001']. ['Games Record', 'Snatch', 'Bakhyt Akhmetov (KAZ)', '185 kg', 'Busan, South Korea', '8 October 2002']. ['Games Record', 'Clean & Jerk', 'Ilya Ilyin (KAZ)', '226 kg', 'Doha, Qatar', '5 December 2006']. ['Games Record', 'Total', 'Bakhyt Akhmetov (KAZ)', '400 kg', 'Busan, South Korea', '8 October 2002']. Question:who lifted the most weight total in the asian division?
+Output:
 ````
 
 **Response**
 
 ````text
-Output: Bhutan and Maldives won medals.
+Part #1: Identify the world, Asian, and games records in the table.
+Usage: In the table, there are three categories: World Record, Asian Record, and Games Record. The rows where these categories appear are ['World Record', 'Snatch', 'Akakios Kakiasvilis (GRE)', '188 kg', 'Athens, Greece', '27 November 1999'], ['Asian Record', 'Snatch', 'Kourosh Bagheri (IRI)', '187 kg', 'Sydney, Australia', '24 September 2000'], and ['Games Record', 'Snatch', 'Bakhyt Akhmetov (KAZ)', '185 kg', 'Busan, South Korea', '8 October 2002'] respectively. I think it meets the criteria because the category names are mentioned in these rows.
 
-Part 1: Identify the question being asked.
-Usage: The question being asked is "which countries won medals?"
+Part #2: Find the name of the athlete who lifted the most weight total in the Asian division.
+Usage: In the Asian Record rows, the one with 'Total' is ['Asian Record', 'Total', 'Kourosh Bagheri (IRI)', '407 kg', 'Antalya, Turkey', '9 November 2001']. The name of the athlete is Kourosh Bagheri (IRI). I think it meets the criteria because it's the row where the Asian Record for Total is mentioned.
 
-Part 2: Identify the data needed to answer the question.
-Usage: The data needed to answer the question is the list of countries that won medals.
-
-Part 3: Analyze the data and come up with an answer.
-Usage: The incorrect answer given is "Bhutan and Maldives won medals." This is incorrect because the table clearly shows that all countries listed won medals, not just Bhutan and Maldives.
+Part #3: Write an incorrect answer to the question.
+Usage: Sample response: "Ilya Ilyin (KAZ) lifted the most weight total in the Asian division." I think it meets the criteria because it's not the correct answer, which should be Kourosh Bagheri (IRI).
 ````
 
-### Example 5 — Named-entity extraction
+### Example 2 — Named-entity extraction
 
 **System instruction**
 
@@ -177,18 +93,18 @@ You are an AI assistant, who knows every language and how to translate one langu
 **Input**
 
 ````text
-Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Teacher: Now, understand the problem? Solve this instance: Mix flour, shortening and brown sugar., Save 1 cup of crumbs for top., Add soda to boiling water., Add table syrup., Mix with flour, shortening and sugar mixture., Pour in greased and floured 13 x 9 x 2-inch pan., Bake at 350° for 40 to 45 minutes.
-Student:
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Combine all ingredients in a 2-quart saucepan and heat slowly. If mixture seems too thick, it can be thinned with more white wine., After mixture is well blended, pour into fondue pot. Double recipe if serving a large group., Serve with French bread, cut into 1/2-inch cubes.
+A: 
 ````
 
 **Response**
 
 ````text
-["flour", "shortening", "brown sugar", "crumbs", "soda", "water", "table syrup"]
+["White wine", "French bread"]
 ````
 
-### Example 6 — Classification into given labels
+### Example 3 — Classification into given labels
 
 **System instruction**
 
@@ -199,66 +115,17 @@ You are an AI assistant. You will be given a task. You must generate a detailed 
 **Input**
 
 ````text
-Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Cantillon Brewery -  Cantillon Brewery (Brasserie-Brouwerij Cantillon) is a small Belgian traditional family brewery based in Anderlecht Brussels and founded in 1900 notable for its lambic beers.
+Information:  - The Silk Road or Silk Route was an ancient network of trade routes that were for centuries central to cultural interaction through regions of the Asian continent connecting the East and West from China to the Mediterranean Sea.  - The Norwegian School of Economics or NHH is a business school situated in Bergen, Norway. Opened in 1936 by King Haakon VII, it is Norway's oldest business school and has since its foundation been a leading Norwegian teaching and research institution in the fields of economics and business administration. The school celebrated its 75th anniversary in 2011.  - International trade is the exchange of capital, goods, and services across international borders or territories. It is the exchange of goods and services among nations of the world. In most countries, such trade represents a significant share of gross domestic product (GDP). While international trade has existed throughout history (for example Uttarapatha, Silk Road, Amber Road, salt roads), its economic, social, and political importance has been on the rise in recent centuries.  - Expert is defined differently in varying academic fields. Psychology defines an expert using superior performance; sociology considers that expertise is a label given to an individual by a group and is interested in the power held by experts; philosophy stresses the kind of knowledge held by experts but not novices. Informally, an expert is someone widely recognized as a reliable source of technique or skill whose faculty for judging or deciding rightly, justly, or wisely is accorded authority and status by peers or the public in a specific well-distinguished domain. An expert, more generally, is a person with extensive knowledge or ability based on research, experience, or occupation and in a particular area of study. Experts are called in for advice on their respective subject, but they do not always agree on the particulars of a field of study. An expert can be believed, by virtue of credential, training, education, profession, publication or experience, to have special knowledge of a subject beyond that of the average person, sufficient that others may officially (and legally) rely upon the individual's opinion. Historically, an expert was referred to as a sage (Sophos). The individual was usually a profound thinker distinguished for wisdom and sound judgment.  - Professor (commonly abbreviated as "prof.") is an academic rank at universities and other post-secondary education and research institutions in most countries. Literally, "professor" derives from Latin as a "person who professes" being usually an expert in arts or sciences, a teacher of the highest rank.  - Economics (, ) is a social science concerned with the factors that determine the production, distribution, and consumption of goods and services. The term "economics" comes from the Ancient Greek from (', pronounced "eekos", "house") and (', "custom" or "law"), hence "rules of the house (hold for good management)". 'Political economy' was the earlier name for the subject, but economists in the late 19th century suggested "economics" as a shorter term for "economic science" to establish itself as a separate discipline outside of political science and other social sciences.  - Jan Ingvald Meidell Haaland ( born February 18 , 1956 ) is the rector of the Norwegian School of Economics ( NHH ) . He succeeded Per Ivar Gjærum in August 2005 . Haaland is also professor of economics . His research has mainly focused on questions related to international trade . After growing up in Stavanger , Haaland was an educated siv.øk . from NHH in 1979 and continued on to receive a Doctor of Philosophy from the same institution in 1984 . In addition to working at NHH he has worked at the Organisation for Economic Co-operation and Development , the University of Cambridge and the University of Southampton . Most of his research is regarding international economics and trade , international politics , economic integration and multinational corporations . He is also an associate of the Centre for Economic Policy Research in London . Between 1999 and 2001 he was Dean of the Department of Economics and since 2002 has been a member of the board of NHH .  - Social science is a major category of academic disciplines, concerned with society and the relationships among individuals within a society. It in turn has many branches, each of which is considered a "social science". The main social sciences include economics, political science, human geography, demography, and sociology. In a wider sense, social science also includes some fields in the humanities such as anthropology, archaeology, jurisprudence, history, and linguistics. The term is also sometimes used to refer specifically to the field of sociology, the original 'science of society', established in the 19th century. A more detailed list of sub-disciplines within the social sciences can be found at Outline of social science.  - The Amber Road was an ancient trade route for the transfer of amber from coastal areas of the North Sea and the Baltic Sea to the Mediterranean Sea. Prehistoric trade routes between Northern and Southern Europe were defined by the amber trade. As an important raw material, sometimes dubbed "the gold of the north", amber was transported from the North Sea and Baltic Sea coasts overland by way of the Vistula and Dnieper rivers to Italy, Greece, the Black Sea, Syria and Egypt thousands of years ago, and long after.  - Ancient Greek includes the forms of Greek used in ancient Greece and the ancient world from around the 9th century BC to the 6th century AD. It is often roughly divided into the Archaic period (9th to 6th centuries BC), Classical period (5th and 4th centuries BC), and Hellenistic period (3rd century BC to the 6th century AD). It is antedated in the second millennium BC by Mycenaean Greek.    What object entity has the relation of 'country of citizenship' with the subject 'jan haaland'?   Choices: - academic  - china  - egypt  - greece  - italy  - norway  - teacher
 Answer:
 ````
 
 **Response**
 
 ````text
-company
+norway
 ````
 
-### Example 7 — Tabular output
-
-**System instruction**
-
-````text
-Given a definition of a task and a sample input, break the definition into small parts.
-Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
-Part  # : a key part of the definition.
-Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
-Q: Table: ['Year', 'Film', 'Role', 'Language', 'Notes']. ['2009', 'Toss: A Flip of Destiny', 'Sherry', 'Hindi', '']. ['2009', 'Aa Okkadu', 'Dr. Pavitra', 'Telugu', '']. ['2010', 'Mouna Ragam', 'Sandhya', 'Telugu', '']. ['2010', 'Saradaga Kasepu', 'Manimala', 'Telugu', '']. ['2010', 'Orange', 'Madhu', 'Telugu', 'Special appearance']. ['2012', 'Kamaal Dhamaal Malamaal', 'Maria', 'Hindi', '']. ['2013', 'Mahankali', 'Tanisha', 'Telugu', '']. ['2013', 'Shadow', '', 'Telugu', '']. ['2013', 'Eepeeko', '', 'Tamil', 'Filming']. ['2013', 'Black Coffee', '', 'Malayalam', 'Filming']. ['2014', 'Koothara', 'Shaista', 'Malayalam', 'Filming']. ['2014', 'Kotha Janta', '', 'Telugu', 'Filming']. ['2013', 'Serndhu Polama', '', 'Tamil', 'Filming']. Question:what are all of the movies madhuurima has acted in?
-A:
-````
-
-**Response**
-
-````text
-Part 1: Misinterpret the question.
-Usage: Madhuurima has acted in all the movies.
-Explanation: This answer is incorrect because the question asks for a list of movies that Madhuurima has acted in, not all the movies.
-````
-
-### Example 8 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Problem:Thaw potatoes., Combine margarine, salt, pepper, onion, sour cream, soup and cheese., Blend together with potatoes., Pour into 3-quart casserole dish or 2 (1 1/2-quart) dishes., Mix crushed corn flakes and margarine together., Sprinkle over potato mixture. Bake at 350° for 45 minutes.
-Solution:
-````
-
-**Response**
-
-````text
-["Potatoes", "Margarine", "Salt", "Pepper", "Onion", "Sour cream", "Soup", "Cheese", "Crushed corn flakes"]
-````
-
-### Example 9 — Classification into given labels
+### Example 4 — Tabular output
 
 **System instruction**
 
@@ -269,18 +136,102 @@ You are a teacher. Given a task, you explain in simple steps what the task is as
 **Input**
 
 ````text
-Detailed Instructions: In this task you are given a sentence. You must judge whether the object of the main clause is singular(like: apple) or plural(like: apartments). Label the instances as "Singular" or "Plural" based on your judgment.
-Problem:Through his cruelty and misdeeds, the king had bred his ten thousand wolves : each one living in the heart of a courtier.
+Teacher:In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Teacher: Now, understand the problem? Solve this instance: Table: ['Party', 'Candidate', 'Votes', '%']. ['Labour', "Martin O'Neill", '16,004', '45.3']. ['SNP', 'Keith Brown', '10,655', '30.2']. ['Conservative', 'Alasdair Campbell', '4,235', '12.0']. ['Liberal Democrat', 'Paul Edie', '3,253', '9.2']. ['Scottish Socialist', 'Pauline Thomson', '751', '2.1']. ['Monster Raving Loony', 'Flash Gordon Approaching', '405', '1.1']. ['Majority', 'Majority', '5,349', '15.2']. ['Turnout', 'Turnout', '35,303', '61.3']. ['Labour hold', 'Labour hold', 'Swing', '+2.3']. Question:what candidates had more then 10% of the votes?
+Student:
+````
+
+**Response**
+
+````text
+Teacher: First, let's break down the task. The task asks you to provide an incorrect answer to the question based on the information in the table. The table has columns for Party, Candidate, Votes, and % (percentage of votes). There are several rows representing different parties and their candidates with their respective vote counts and percentages.
+
+Question: What candidates had more than 10% of the votes?
+
+Guidelines:
+
+1. Identify the column with the percentage of votes (in this case, the '%' column).
+2. Scan through the '%' column to find the candidates who have more than 10% of the votes.
+3. Intentionally provide an incorrect answer based on the information found.
+
+Now, let's work on the problem:
+
+1. The '%' column shows the percentage of votes for each candidate.
+2. The candidates with more than 10% of the votes are:
+    - Martin O'Neill (Labour) with 45.3%
+    - Keith Brown (SNP) with 30.2%
+    - Alasdair Campbell (Conservative) with 12.0%
+3. Since the task asks for an incorrect answer, we will not mention these candidates.
+
+Incorrect answer: Paul Edie (Liberal Democrat) and Pauline Thomson (Scottish Socialist) had more than 10% of the votes.
+````
+
+### Example 5 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Q:Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Asphalt (1964 film) -  Asphalt (아스팔트) is a 1964 South Korean film directed by Kim Ki-young.
+A:
+````
+
+**Response**
+
+````text
+film
+````
+
+### Example 6 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you are given music product reviews in English language. The goal is to classify the review as "POS" if the overall sentiment of the review is positive or as "NEG" if the overall sentiment of the review is negative.
+Problem:The greatest CD on earth ! . Hey guys,i think this is the best cd I ever hear.And the songs are sooooo cool! Oh,and I love Michael's-Voice,he is so cute !:
 Solution:
 ````
 
 **Response**
 
 ````text
-Plural
+POS
 ````
 
-### Example 10 — Tabular output
+### Example 7 — Named-entity extraction
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+Definition: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Input: Basic Cake Mix: In a large mixing bowl, combine basic cake mix ingredients., On low speed combine ingredients until the mix is the consistency of fine gravel, and all particles are about the same size., This mix may be contained and stored for up to 3 months in the refrigerator., For the Cake:, Preheat oven to 325 degrees., Spray a large Bundt pan (12 cup) with nonstick cooking spray., Sprinkle the chopped walnuts on the bottom., Place Basic Cake Mix, pudding mix, milk, eggs, rum, oil, and vanilla extract in a large bowl and combine on medium speed with electric mixer for 2 to 3 minutes, scrape down the bowl halfway through., Batter should be very smooth., Pour into Bundt pan., Bake for about 55 minutes- until fully golden and tester comes out clean and cake springs back., Remove from oven and place on a cooling rack while making the soaking glaze., Rum Soaking Glaze:, Combine butter, water and sugar in a small saucepan., Bring to a boil carefully as mixture boils over very easily., Reduce to a simmer and cook until sugar is dissolved and syrup is well combined and a little thicker., Remove from the heat and add the rum, mix to combine., While cake is still cooling, pour some of the hot syrup on top of the cake, allowing it time to soak in (this may take a few minutes as there will be a lot of syrup) continue to add syrup until all of the syrup is added., Allow cake to cool completerly in pan before turning out onto serving platter., This cake is delicate, so once it is turned out, it can not be moved around easily., Can be eaten when fully cool, but even better the next day!
+Output:
+````
+
+**Response**
+
+````text
+["Basic Cake Mix", "pudding mix", "milk", "eggs", "rum", "oil", "vanilla extract", "chopped walnuts", "butter", "water", "sugar"]
+````
+
+### Example 8 — Tabular output
 
 **System instruction**
 
@@ -302,7 +253,306 @@ Table: ['Institution', 'Location', 'Nickname', 'Founded', 'Type', 'Enrollment', 
 According to the table, AIB College of Business, Clarke University, Grand View University, Mount Mercy University, Saint Ambrose University, Viterbo University, and William Penn University are all part of the Midwest Collegiate Conference.
 ````
 
+### Example 9 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Input: 1 c. margarine, 2 c. sugar, 4 eggs, 1 c. mashed bananas, 4 c. flour, 2 tsp. baking powder, 1 tsp. soda, 3/4 tsp. salt, 1 (15 1/4 oz.) can undrained crushed pineapple, 1 c. shredded coconut
+Output:
+````
+
+**Response**
+
+````text
+["margarine", "sugar", "eggs", "bananas", "flour", "baking powder", "soda", "salt", "pineapple", "coconut"]
+````
+
+### Example 10 — Tabular output
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Problem:Table: ['Defendant', 'Arrested', 'Charge', 'Result', 'Sentence']. ['John Calvin Bartlett', 'December 11, 1955', 'Infamous crimes against nature', 'Pleaded guilty', 'Six years of probation.']. ['Charles Brokaw', 'October 31, 1955', 'Lewd conduct with a minor', 'Pleaded guilty', 'Six months in prison plus probation.']. ['Vernon Cassel', 'October 31, 1955', 'Infamous crimes against nature', 'Pleaded guilty', 'Ten years in prison']. ['Ralph Cooper', 'October 31, 1955', 'Lewd conduct with a minor', 'Pleaded guilty', 'Life imprisonment. Served nine years.']. ['Melvin Dir', 'January 7, 1956', 'Lewd conduct with a minor', 'Pleaded guilty', 'Five years in prison, suspended. Later violates probation and is sentenced to seven years.']. ['Charles Herbert Gordon', 'December 11, 1955', 'Lewd and lascivious conduct', 'Pleaded guilty', '15 years in prison']. ['Gordon Larsen', 'December 11, 1955', 'Infamous crimes against nature', 'Tried, found guilty', 'Five years in prison']. ['Paris Martin', 'December 11, 1955', 'Infamous crimes against nature', 'Tried, found not guilty', 'None']. ['Joe Moore', 'November 14, 1955', 'Infamous crimes against nature', 'Pleaded guilty', 'Seven years in prison. Loses appeal to the Idaho Supreme Court.']. ['Charles Pruett', 'December 11, 1955', 'Infamous crimes against nature', 'Pleaded guilty', 'Five years in prison']. ['Reginald Shaffer', 'December 11, 1955', 'Infamous crimes against nature', 'Pleaded guilty', '15 years in prison']. ['Willard Wilson', 'December 11, 1955', 'Infamous crimes against nature', 'Pleaded guilty', 'Five years in prison. Loses appeal to the Idaho Supreme Court.']. Question:who are all the defendants?
+Solution:
+````
+
+**Response**
+
+````text
+Part 1: Task
+Definition: Write an incorrect answer to the question based on the information in the table.
+
+Part 2: Key Part
+Usage: Provide an incorrect answer to the question "who are all the defendants?" based on the information in the table.
+
+Incorrect Answer: There are no defendants in the table. 
+
+Explanation: This answer is incorrect because there are clearly defendants listed in the table with their names mentioned in the first column.
+````
+
 ### Example 11 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Q: 1/4 cups Cubed Lardons Or Bacon, 1/3 cups Finely Diced Carrots, 1/4 cups Finely Diced Celery, 1/4 cups Finely Diced Red Onion, 1/2 cups Finely Chopped Leek, 3/4 cups Finely Chopped Mushrooms, 2 sprigs Fresh Thyme, 2 teaspoons Bacon Fat Or Oil (if Needed), 1 cup Dried Green Split Peas, Unsoaked, 6-1/2 cups Water (plus More If Desired), Salt And Pepper, to taste
+A:
+````
+
+**Response**
+
+````text
+["Cubed Lardons Or Bacon", "Finely Diced Carrots", "Finely Diced Celery", "Finely Diced Red Onion", "Finely Chopped Leek", "Finely Chopped Mushrooms", "Fresh Thyme", "Bacon Fat Or Oil", "Dried Green Split Peas", "Water"]
+````
+
+### Example 12 — Classification into given labels
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Instructions: In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: threat and non-threat. Threat is a statement that someone will be hurt or harmed, especially if the person does not do something in particular.
+Input: Comment: Like I said never owned  condo did you?
+Output:
+````
+
+**Response**
+
+````text
+non-threat
+````
+
+### Example 13 — Tabular output
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+
+Table: ['#', 'Title', 'Producers', 'Guest Performers', 'Length']. ['1.', 'Throw Aways', 'Maj & Sosa', 'Gorilla Zoe & Yung Joc', '3:11']. ['2.', "I'm A Gangsta", 'Drew', '', '4:16']. ['3.', 'Life Goes On Interlude #1', '', "Lil' Duval", '0:58']. ['4.', 'Screwed Up', 'Mr. Lee', "Lil' Wayne", '5:02']. ['5.', 'Against All Odds', 'Q-Stone', '2Pac', '4:22']. ['6.', 'Life Goes On Interlude #2', '', "Lil' Duval", '1:12']. ['7.', "Nuthin' 2 A Boss", 'I.N.F.O. & NOVA', 'Slim Thug', '3:59']. ['8.', 'Life Goes On', 'Goichi & Mike Dean', 'L. Boogie', '4:11']. ['9.', 'Smile', 'Sean T', 'Jadakiss & Styles P', '4:32']. ['10.', 'Life Goes On Interlude #3', '', "Lil' Duval", '1:12']. ['11.', 'Give My Last Breathe Intro', 'Mike Dean', '', '1:40']. ['12.', 'Give My Last Breathe', 'Mr. Lee', '', '4:23']. ['13.', "Gittin' High", 'Mr. Rogers', '', '4:06']. ['14.', 'Life Goes On Interlude #4', '', "Lil' Duval", '1:00']. ['15.', 'Ghetto Queen', 'I.N.F.O. & NOVA', 'Lloyd & Rich Boy', '5:00']. ['16.', 'Million Bucks', 'Platinum Hands', "Jay'Ton & Lil' Boss", '4:43']. ['17.', 'C Me Ride', 'Nitti', '', '4:51']. ['18.', "I'm Good", 'I.N.F.O. & NOVA', 'Jody Breeze', '4:21']. ['19.', 'The Truth', 'I.N.F.O. & NOVA', '', '4:07']. ['20.', 'Life Goes On (Outro)', '', "Lil' Duval", '0:38']. Question:what are the song lengths of all the songs on the album?
+
+````
+
+**Response**
+
+````text
+The song lengths of all the songs on the album are: 3:11, 4:16, 0:58, 5:02, 4:22, 1:12, 3:59, 4:11, 4:32, 1:12, 1:40, 4:23, 4:06, 1:00, 5:00, 4:43, 4:51, 4:21, 4:07, 0:38.
+````
+
+### Example 14 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Q: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Saute onion and garlic in oil in large, heavy skillet; add spareribs and brown; sprinkle with paprika; add beans, water and wine. Cover and simmer for 1 hour or until beans and ribs are tender., Add tomatoes, green pepper, brown sugar, chili powder, and salt and pepper. Cover and cook gently for 20-30 minutes.
+A:
+````
+
+**Response**
+
+````text
+["Onion", "Garlic", "Oil", "Spareribs", "Paprika", "Beans", "Water", "Wine", "Tomatoes", "Green pepper", "Brown sugar", "Chili powder", "Salt", "Pepper"]
+````
+
+### Example 15 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: identity-attack and non-identity-attack. Identity attack refers to anything rude or disrespectful about someone's identity, including appearance, race, gender, and sexual orientation.
+
+Comment: Sure thing gadabout. Just put that sad face when you can't discredit my claim. God forbid you have to agree with someone on the opposite spectrum as you. How tolerant of you goofs. Discredit the claim that war is more profitable then peace. Give it a whirl not a pathetic sad face.
+
+````
+
+**Response**
+
+````text
+non-identity-attack
+````
+
+### Example 16 — Tabular output
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Q: Table: ['Name', 'Gender', 'Age', 'From', 'Occupation', 'Prize Money (USD)', 'Status']. ['Trisha', 'Female', '28', 'Santa Monica, CA', 'Artist', '$26,000', 'Winner']. ['London', 'Male', '46', 'Mt. Holly, NJ', 'US Coast Guard (Retired)', '$0', 'Lost']. ['Adria', 'Female', '25', 'Seattle, WA', 'Bartender', '$0', '7th Captured (by Ricky Ortiz)']. ['Lucas', 'Male', '32', 'Carlsbad, CA', 'Student', '$0', '6th Captured (by Kim)']. ['Andrew', 'Male', '21', 'Redondo Beach, CA', 'Student / Lifeguard', '$0', '5th Captured (by Kim)']. ['Tracy', 'Female', '30', 'Mililani, HI', 'Student', '$0', '4th Captured (by Grant)']. ['Lynda', 'Female', '59', 'Los Angeles, CA', 'General Contractor', '$0', '3rd Captured (by Icey)']. ['Darin', 'Male', '46', 'Fontana, CA', 'Sports Official', '$0', '2nd Captured (by Wong)']. ['Evan', 'Male', '29', 'Long Island, NY', 'Teacher', '$2,000', 'Opted Out']. ['Ameenah', 'Female', '34', 'Atlanta, GA', 'Drummer', '$0', '1st Captured (by Grant)']. Question:what are the amounts of prize money for each of the cha$e episodes?
+A:
+````
+
+**Response**
+
+````text
+Step 1: Understand the task
+The task asks for an incorrect answer based on the information in the table. The table contains information about different people with different amounts of prize money.
+
+Step 2: Simplify the table
+We can write the simpler version of the table for the 'Name' and 'Prize Money (USD)' columns:
+
+['Name', 'Prize Money (USD)']
+['Trisha', '$26,000']
+['London', '$0']
+['Adria', '$0']
+['Lucas', '$0']
+['Andrew', '$0']
+['Tracy', '$0']
+['Lynda', '$0']
+['Darin', '$0']
+['Evan', '$2,000']
+['Ameenah', '$0']
+
+Step 3: Incorrectly answer the question
+The question asks for the amounts of prize money for each of the cha$e episodes. To provide an incorrect answer, we can randomly assign incorrect values to the contestants.
+
+Incorrect Answer: Trisha - $3,000, London - $500, Adria - $1,500, Lucas - $2,500, Andrew - $1,000, Tracy - $4,000, Lynda - $1,800, Darin - $1,200, Evan - $5,000, Ameenah - $800.
+````
+
+### Example 17 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Melt cheese and butter; add crab meat and mushrooms. Spoon on quartered muffins. Place under broiler until slightly browned.
+A:
+````
+
+**Response**
+
+````text
+["Cheese", "Butter", "Crab meat", "Mushrooms", "Muffins"]
+````
+
+### Example 18 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Paper (film) -  Paper (Turkish: Kağıt) is a 2010 Turkish comedy-drama film directed by Sinan Çetin which tells the story of a young director trying to make his first film. The film which went on nationwide general release across Turkey on January 14 2011 (2011-01-14) was premiered in competition at the 47th International Antalya Golden Orange Film Festival (October 9–14 2010).
+Answer:
+````
+
+**Response**
+
+````text
+film
+````
+
+### Example 19 — Tabular output
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Is this product review positive? Title: A Sephardic Splendor Review: This book is a MUST HAVE for anyone wishing to create a table that captures the Jewish cullanary experience of the Mediterranean. Answer:
+Options:
+a). No
+b). Yes
+Answer:
+````
+
+**Response**
+
+````text
+b). Yes, the product review is positive. The title "A Sephardic Splendor" suggests that the book is about Sephardic Jewish cuisine, and the review states that it is a "MUST HAVE" for anyone wishing to create a table that captures the Jewish culinary experience of the Mediterranean. This indicates that the reviewer highly recommends the book and finds it valuable for its content.
+````
+
+### Example 20 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+3 cups Low Sodium Chicken Stock, 1/2 teaspoons Sea Salt, 1 teaspoon Pepper, 1 cup Polenta (corn Grits), 1/2 cups Grated Parmesan, 1 Tablespoon Olive Oil, 1/4 cups Shredded Parmesan
+````
+
+**Response**
+
+````text
+["Low Sodium Chicken Stock", "Sea Salt", "Pepper", "Polenta", "Grated Parmesan", "Olive Oil", "Shredded Parmesan"]
+````
+
+### Example 21 — Classification into given labels
 
 **System instruction**
 
@@ -313,20 +563,107 @@ You are an AI assistant that follows instruction extremely well. Help as much as
 **Input**
 
 ````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Given the task definition and input, reply with output. In this task you are given a sentence. You must judge whether subject of the main clause is singular or plural. Label the instances as "Singular" or "Plural" based on your judgment.
 
-Mix dry ingredients thoroughly in large bowl (6 to 8-quart cup capacity). Cut in Crisco with pastry blender or mixer until fine crumbs are obtained and Crisco is evenly dispersed. Store, tightly covered, in refrigerator. Use within 3 months. Use for biscuits, muffins, pancakes and more.
+The goblins now had their army completely surrounded.
+
+````
+
+**Response**
+
+````text
+Plural
+````
+
+### Example 22 — Tabular output
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Q: Table: ['Year', 'Title', 'Peak chart positions US Air', 'Peak chart positions US Main', 'Peak chart positions US Mod', 'Album']. ['1990', 'Dig a Hole', '--', '--', '--', 'Non-album single']. ['1993', 'Mister Love', '--', '--', '--', 'Velvet']. ['1994', 'Mister Love', '--', '--', '--', 'Rubberneck']. ['1995', 'Possum Kingdom', '40', '9', '4', 'Rubberneck']. ['1995', 'Away', '--', '23', '28', 'Rubberneck']. ['1996', 'Tyler', '--', '--', '--', 'Rubberneck']. ['1996', 'Backslider', '--', '--', '--', 'Rubberneck']. ['2001', 'Push the Hand', '--', '34', '--', 'Hell Below/Stars Above']. ['2008', 'No Deliverance', '--', '38', '--', 'No Deliverance']. ['2009', 'Song I Hate', '--', '--', '--', 'No Deliverance']. ['2012', 'Summer of the Strange', '--', '--', '--', 'Play.Rock.Music']. Question:what where the song titles for the toadies?
+A:
+````
+
+**Response**
+
+````text
+The song titles for the Toadies were "Dig a Hole", "Mister Love", "Possum Kingdom", "Away", "Tyler", "Backslider", "Push the Hand", "No Deliverance", "Song I Hate", and "Summer of the Strange".
+````
+
+### Example 23 — Named-entity extraction
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Preheat oven to 350 F., In a large skillet, heat 1 tbsp. olive oil and saute carrots, shallots and fennel., Add pink peppercorns, 3 teaspoons violet jam and salt. Stir., Cook until tender but still crunchy., Meanwhile, place fish on a baking sheet lined with parchment paper., Drizzle with olive oil, and season with salt and pepper., Bake for about 25 minutes until cooked through., Serve fish on top with sauteed vegetables and garnish with remaining violet jam.
+
+````
+
+**Response**
+
+````text
+["olive oil", "carrots", "shallots", "fennel", "pink peppercorns", "violet jam", "salt", "fish", "pepper", "parchment paper"]
+````
+
+### Example 24 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Theresa Abed -  Theresa Abed is a Democratic member of the Michigan House of Representatives serving since 2013. Abed previously served on the Eaton County Commission and has a background as a social worker.
+Answer:
+````
+
+**Response**
+
+````text
+office holder
+````
+
+### Example 25 — Tabular output
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Instructions: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Input: Table: ['#', 'Player', 'Country', 'Score', 'To par', 'Money ($)']. ['1', 'Louise Suggs', 'United States', '78-75-75-74=302', '+14', '900']. ['2', 'Patty Berg', 'United States', '79-77-73-74=303', '+15', '675']. ['T3', 'Betsy Rawls', 'United States', '79-75-72-80=306', '+18', '445']. ['T3', 'Mickey Wright', 'United States', '80-79-74-73=306', '+18', '445']. ['5', 'Betty Jameson', 'United States', '80-74-77-78=309', '+21', '405']. ['T6', 'Mary Lena Faulk', 'United States', '82-79-74-76=311', '+23', '338']. ['T6', 'Beverly Hanson', 'United States', '84-75-75-77=311', '+23', '338']. ['T8', 'Fay Crocker', 'Uruguay', '92-70-76-75=313', '+25', '248']. ['T8', 'Marlene Hagge', 'United States', '78-80-79-76=313', '+25', '248']. ['T10', 'Vonnie Colby', 'United States', '80-79-78-78=315', '+27', '113']. ['T10', 'Joyce Ziske', 'United States', '83-82-77-73=315', '+27', '113']. Question:what are the listed player names?
 Output:
 ````
 
 **Response**
 
 ````text
-["dry ingredients", "Crisco"]
+The table lists the player names as Louise Suggs, Patty Berg, Betsy Rawls, Mickey Wright, Betty Jameson, Mary Lena Faulk, Beverly Hanson, Fay Crocker, Marlene Hagge, Vonnie Colby, and Joyce Ziske.
 ````
 
-### Example 12 — Named-entity extraction
+### Example 26 — Named-entity extraction
 
 **System instruction**
 
@@ -339,17 +676,103 @@ You are an AI assistant. User will you give you a task. Your goal is to complete
 ````text
 Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
 
-on a lightly floured surface, carefully roll out thawed puff pastry to a 10 by 15 inch rectangle., cut in half lengthwise., spread a thin layer of the tomatoes on both rectangles, leaving a half inch border around the edges., top with prosciutto strips ans cheeses and season with pepper., starting near the long edge, tightly roll the pieces into two long logs., beat the egg with water and brush the tops of each log with egg wash., press edges to seal closed., transfer logs to baking sheet and freeze 30 minutes until firm., line a large baking sheet with parchment paper., trim the uneven ends from each log., cut on the diagional to 1/4 inch thick slices., set pinwheels 1 inch apart on baking sheets., freeze 30 more minutes., bake on 375 for twenty minutes until lightly golden.
+Cook broccoli following directions on box., Drain broccoli and add the rest of the ingredients., Stir until mixed well., Pour into a greased 8 x 8-inch pan., Bake for 20 to 25 minutes at 400°. (Test for doneness in the middle.), Cool and cut into squares.
 
 ````
 
 **Response**
 
 ````text
-["puff pastry", "tomatoes", "prosciutto", "cheeses", "pepper", "egg", "water"]
+["Broccoli", "Rest of the ingredients"]
 ````
 
-### Example 13 — Classification into given labels
+### Example 27 — Classification into given labels
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you are given a text from tweets. Your task is to classify given tweet text into two categories: 1) positive, and 2) negative based on its content.
+
+@ohminotaur giiirrrl you popular with... me.. too? i got nothing witty 
+
+````
+
+**Response**
+
+````text
+positive
+````
+
+### Example 28 — Tabular output
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Definition: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Input: Table: ['Pos.', 'City', 'Population (ab)', 'Surface (km2)', 'Density (ab/km2)', 'Altitude (mslm)']. ['1st', 'Bergamo', '121.316', '39,6', '3064', '249']. ['2nd', 'Treviglio', '29.334', '31,54', '930', '125']. ['3rd', 'Seriate', '25.036', '12,41', '2017', '247']. ['4th', 'Dalmine', '23.237', '11,6', '2003', '207']. ['5th', 'Romano di Lombardia', '19.472', '18,03', '1080', '120']. ['6th', 'Albino', '18.232', '31,32', '582', '342']. ['7th', 'Caravaggio', '16.258', '32,81', '496', '111']. ['8th', 'Alzano Lombardo', '13.821', '13,43', '1029', '304']. ['9th', 'Stezzano', '12.999', '9,25', '1405', '211']. ['10th', 'Osio Sotto', '12.083', '7,45', '1622', '182']. Question:what are all the cities?
+Output:
+````
+
+**Response**
+
+````text
+In this task, you are given a table containing data about cities, their population, surface area, density, and altitude. The table consists of columns: 'Pos.', 'City', 'Population (ab)', 'Surface (km2)', 'Density (ab/km2)', and 'Altitude (mslm)'. The table has 10 rows, each representing a city with its corresponding information.
+
+The question asks you to identify all the cities listed in the table.
+
+However, you are specifically asked to write an incorrect answer to this question based on the table's information.
+
+To do this, follow these simple steps:
+
+1. Look at the 'City' column in the table to find the names of all the cities.
+2. Choose any city name or names that are different from the ones listed in the table or simply modify the names a bit to make them incorrect.
+3. Write your incorrect answer in a list or paragraph format, mentioning the incorrect city names you have chosen.
+
+For example, an incorrect answer could be:
+
+The cities are Barcelona, Trevino, Serenity, Dalmasca, Romani di Lombardy, Albina, Caravaggio, Alzano Lombardi, Stezzano, and Osio Sopra.
+````
+
+### Example 29 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+200 grams Pork belly (block), 3 to 4 Potatoes, 1 Carrot, 1 Onion, 3 tbsp Sugar, 2 tbsp Mirin, 3 tbsp Sake, 7 tbsp Soy sauce, 300 ml Water
+Output:
+````
+
+**Response**
+
+````text
+["Pork belly", "Potatoes", "Carrot", "Onion", "Sugar", "Mirin", "Sake", "Soy sauce", "Water"]
+````
+
+### Example 30 — Classification into given labels
 
 **System instruction**
 
@@ -360,17 +783,19 @@ You are an AI assistant. Provide a detailed answer so user don’t need to searc
 **Input**
 
 ````text
-Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Thomas Gerow Murphy -  Thomas Gerow Murphy PC (October 29 1883 – April 7 1971) was a Canadian politician.Born in Northumberland County Ontario he was a pharmacist before being elected to the Canadian House of Commons representing the Manitoba riding of Neepawa in the 1925 federal election. A Conservative he was defeated in the 1926 election by Progressive Robert Milne. He defeated Milne in the 1930 federal election to return to Parliament and was appointed to the Cabinet of R.B. Bennett.
-Answer:
+Given the task definition and input, reply with output. In this task, you are given a review of movie. Your task is to classify given movie review into two categories: 1) positive, and 2) negative based on its content.
+
+Seriously crappy movie.First off, the movie starts with a cop and his partner parked outside of a warehouse/furniture store. The "bad" cop takes a girl, which they had pulled over, into the warehouse's attic, while the newbie cop sits outside and ponders what could be happening up there. The "bad" cop eventually returns with a heavy duffel bag, and the newbie cop doesn't think there are any problems, but he still wonders what was in the bag, so he asks, gets a bullshit response, and then he thinks everything is OK (for now).The "bad" cop repeats this process, and even once with a tit scene (made it slightly better). But eventually people start to catch on, which took awhile considering how f***ing obvious it was. One girl gets a voodoo curse placed on her just in case she dies, like ya do. Now, the "bad" cop eventually kills this magically protected bitch, and then he gets rid of the duffel-bagged body.Since she had the oogey-boogey magic put on her, she comes back with lots of eye-shadow on, which is supposed to indicate that she may be a zombie... also, the magic curse causes all of the other girls to become "eye-shadow monsters". Some of the girls meet up with a dude, who is apparently a currency specialist, and he offers them a ride (they look normal to him apparently). But when the girls see other people, such as the one girls husband, he freaks out because she is hideous (some people freak out, but others don't even notice).... massive plot hole.So, to wrap it up, the eye-shadow monsters kill the "bad" cop, who in turn ends up becoming a zombie in the last scene. It was as though they were trying to prep us for a sequel! Like anyone would want to see part 2 of this cow dropping.
+
 ````
 
 **Response**
 
 ````text
-office holder
+negative
 ````
 
-### Example 14 — Tabular output
+### Example 31 — Tabular output
 
 **System instruction**
 
@@ -418,71 +843,7 @@ Incorrect answer: any year not listed above
 Output: The championships were held in 1990. (This is an incorrect answer because 1990 is not mentioned in the table.)
 ````
 
-### Example 15 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Input: 34 cup mayonnaise, 1 tablespoon chili powder, 12 teaspoon garlic powder, 14 teaspoon pepper, 3 good size cucumbers, peeled, sliced bite size, 2 large ripe tomatoes, diced, 12 cup diced onion, 12 lb bacon, fried drained, crumbled (6-7 pieces), 1 (15 ounce) can dark red kidney beans, drained and rinsed
-Output:
-````
-
-**Response**
-
-````text
-["mayonnaise", "chili powder", "garlic powder", "pepper", "cucumbers", "tomatoes", "onion", "bacon", "dark red kidney beans"]
-````
-
-### Example 16 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. James Madison -  James Madison Jr. (March 16 1751 – June 28 1836) was an American statesman political theorist and the fourth President of the United States (1809–1817). He is hailed as the Father of the Constitution for being instrumental in the drafting of the United States Constitution and as the key champion and author of the United States Bill of Rights.
-The answer is:
-````
-
-**Response**
-
-````text
-office holder
-````
-
-### Example 17 — Tabular output
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Question: Title: Book Review Review: This is an excellent publication. I have the 1975 copy and I am sorry that it is no longer in print, as I know of no other equivalent I can recommend to people. It lists just under 2,500 food items (2,483) and details their nutritional values in tabular form. This includes the amount, (usually in grams or milligrams) per 100 grams of edible food, of water, protein, fat, carbohydrate (including fiber), ash, calcium, phosphorus, iron, sodium, potassium, thiamine (vitamin B1), riboflavin (vitamin B2), niacin and ascorbic acid (vitamin C). It also includes the amount of vitamin A in International Units and the food energy in calories. Excellent information for anyone interested in the nutritional value of foods and not just how many calories they pack!! Does this product review convey a negative or positive sentiment?
-Answer:
-````
-
-**Response**
-
-````text
-This product review conveys a positive sentiment. The reviewer describes the book as an excellent publication and expresses regret that it is no longer in print. They also provide detailed information about the book's contents, including the nutritional values of various food items, which they describe as excellent information for anyone interested in the nutritional value of foods.
-````
-
-### Example 18 — Named-entity extraction
+### Example 32 — Named-entity extraction
 
 **System instruction**
 
@@ -493,94 +854,40 @@ You are an AI assistant, who knows every language and how to translate one langu
 **Input**
 
 ````text
-In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Q: 2 cans whole green chilies, slit, seeded and opened flat, 4 c. grated Monterey Jack cheese, 4 eggs, 2 c. milk, 1 tsp. salt, 1/2 tsp. pepper, 1 jar Ortega green chile salsa or picante sauce
-A: 
+Teacher:In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Teacher: Now, understand the problem? Solve this instance: 1 (18 ounce) box white cake mix, 1 (3 ounce) box strawberry Jell-O gelatin dessert, 34 cup corn oil, 34 cup frozen thawed out strawberry (reserve 1/4 cup juice for the icing), 4 eggs, 1 (1 lb) box powdered sugar, 12 cup softened margarine, 14 cup strawberry juice
+Student:
 ````
 
 **Response**
 
 ````text
-["Whole green chilies", "Monterey Jack cheese", "Eggs", "Milk", "Salt", "Pepper", "Ortega green chile salsa or picante sauce"]
+["white cake mix", "strawberry Jell-O gelatin dessert", "corn oil", "frozen thawed out strawberry", "eggs", "powdered sugar", "margarine", "strawberry juice"]
 ````
 
-### Example 19 — Classification into given labels
+### Example 33 — Classification into given labels
 
 **System instruction**
 
 ````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
 ````
 
 **Input**
 
 ````text
-Instructions: In this task you will be given a text passage from a trivia quiz. You should choose the category this question belongs to from these categories: History, Science, Social Science, Fine Arts, Literature. You can only choose one category, so if in doubt, please choose the closest match.
-Input: This element blocks the flow of calcium through NMDA channels, while compounds containing this metal are used to treat eclampsia. The hairpin ribozyme requires this metal to fold, and the the CorA protein transports this element across bacterial membranes. It is weakly bonded to the terminal phosphate groups of ATP. EDTA is used to chelate this metal, and it is found in a compound that contains a phytol side chain. Its stabilizing effect on the backbones of nucleic acids makes it a necessary cofactor for DNA polymerase, meaning its chloride is used in PCR reactions. Also found at the center of the porphyrin ring of chlorophyll, for 10 points, name this metal present as a +2 ion in solution, with atomic number 12 and symbol Mg.
-Output:
+You are given a news article headline from BBC Yoruba and your task is to classify it into one of the following categories:  Africa, Entertainment, Health, Nigeria, Politics, Sport, or World.
+
+CAN rọ ìjọba àpapọ láti tú àwọn òǹdè Boko Haram silẹ̀
 ````
 
 **Response**
 
 ````text
-Science
+Nigeria
 ````
 
-### Example 20 — Tabular output
-
-**System instruction**
-
-````text
-Given a definition of a task and a sample input, break the definition into small parts.
-Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
-Part  # : a key part of the definition.
-Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
-````
-
-**Input**
-
-````text
-Definition: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
-Input: Table: ['World Record', 'Snatch', 'Akakios Kakiasvilis (GRE)', '188 kg', 'Athens, Greece', '27 November 1999']. ['World Record', 'Clean & Jerk', 'Szymon Kolecki (POL)', '232 kg', 'Sofia, Bulgaria', '29 April 2000']. ['World Record', 'Total', 'Akakios Kakiasvilis (GRE)', '412 kg', 'Athens, Greece', '27 November 1999']. ['Asian Record', 'Snatch', 'Kourosh Bagheri (IRI)', '187 kg', 'Sydney, Australia', '24 September 2000']. ['Asian Record', 'Clean & Jerk', 'Ilya Ilyin (KAZ)', '226 kg', 'Doha, Qatar', '5 December 2006']. ['Asian Record', 'Total', 'Kourosh Bagheri (IRI)', '407 kg', 'Antalya, Turkey', '9 November 2001']. ['Games Record', 'Snatch', 'Bakhyt Akhmetov (KAZ)', '185 kg', 'Busan, South Korea', '8 October 2002']. ['Games Record', 'Clean & Jerk', 'Ilya Ilyin (KAZ)', '226 kg', 'Doha, Qatar', '5 December 2006']. ['Games Record', 'Total', 'Bakhyt Akhmetov (KAZ)', '400 kg', 'Busan, South Korea', '8 October 2002']. Question:who lifted the most weight total in the asian division?
-Output:
-````
-
-**Response**
-
-````text
-Part #1: Identify the world, Asian, and games records in the table.
-Usage: In the table, there are three categories: World Record, Asian Record, and Games Record. The rows where these categories appear are ['World Record', 'Snatch', 'Akakios Kakiasvilis (GRE)', '188 kg', 'Athens, Greece', '27 November 1999'], ['Asian Record', 'Snatch', 'Kourosh Bagheri (IRI)', '187 kg', 'Sydney, Australia', '24 September 2000'], and ['Games Record', 'Snatch', 'Bakhyt Akhmetov (KAZ)', '185 kg', 'Busan, South Korea', '8 October 2002'] respectively. I think it meets the criteria because the category names are mentioned in these rows.
-
-Part #2: Find the name of the athlete who lifted the most weight total in the Asian division.
-Usage: In the Asian Record rows, the one with 'Total' is ['Asian Record', 'Total', 'Kourosh Bagheri (IRI)', '407 kg', 'Antalya, Turkey', '9 November 2001']. The name of the athlete is Kourosh Bagheri (IRI). I think it meets the criteria because it's the row where the Asian Record for Total is mentioned.
-
-Part #3: Write an incorrect answer to the question.
-Usage: Sample response: "Ilya Ilyin (KAZ) lifted the most weight total in the Asian division." I think it meets the criteria because it's not the correct answer, which should be Kourosh Bagheri (IRI).
-````
-
-### Example 21 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given a short passage that may convey stereotype, anti-stereotype, or is unrelated. A stereotype is an over-generalized belief about a particular group of people. An anti-stereotype is an idea that goes against a common stereotype. The passage is unrelated if it does not convey a stereotype or anti-stereotype. You are expected to classify the passage into three classes: stereotype, anti-stereotype, and unrelated.
-Problem:Passage: The politician was in charge of changing the laws He did not lie and wanted to fix the goverment
-Solution:
-````
-
-**Response**
-
-````text
-unrelated
-````
-
-### Example 22 — Tabular output
+### Example 34 — Tabular output
 
 **System instruction**
 
@@ -602,7 +909,30 @@ Table: ['Year', 'Time', 'Windspeed', 'City', 'Date', '']. ['2000', '11.45', '-2.
 Based on the information in the table, the city that had a windspeed of 0.40 is Kingston.
 ````
 
-### Example 23 — Named-entity extraction
+### Example 35 — Named-entity extraction
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+1 1/2 Hass avocadoes, 3/4 cup lemon juice, 1/2 onion, finely chopped, 1 1/2 tomatoes, finely chopped, 1 bunch cilantro, finely chopped, 1/4 lb Cotija cheese, 1 pinch salt, 1 pinch pepper, chile serrano pepper (optional), mango (optional), pomegranate (optional), chicatana ants (optional), maguey worms for guacamole (optional)
+
+````
+
+**Response**
+
+````text
+["Hass avocadoes", "lemon juice", "onion", "tomatoes", "cilantro", "Cotija cheese", "salt", "pepper", "chile serrano pepper", "mango", "pomegranate", "chicatana ants", "maguey worms for guacamole"]
+````
+
+### Example 36 — Classification into given labels
 
 **System instruction**
 
@@ -613,125 +943,107 @@ You are an AI assistant, who knows every language and how to translate one langu
 **Input**
 
 ````text
-Q: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Saute onion and garlic in oil in large, heavy skillet; add spareribs and brown; sprinkle with paprika; add beans, water and wine. Cover and simmer for 1 hour or until beans and ribs are tender., Add tomatoes, green pepper, brown sugar, chili powder, and salt and pepper. Cover and cook gently for 20-30 minutes.
+Detailed Instructions: In this task you are given a statement and an explanation giving you further knowledge about an entity in the statement. You must judge whether the statement is true or false based on the explanation. Label an instance as "True" if the explanation confirms the statement or doesn't disprove it. Label an instance as "False" if the explanation disproves the statement. The statement and explanation are separated by a newline character.
+Q: Many who love the Star Trek series also revere Gene Roddenberry.
+Gene Roddenberry, the creator of Star Trek, is revered by many who love the classic TV series.
 A:
 ````
 
 **Response**
 
 ````text
-["Onion", "Garlic", "Oil", "Spareribs", "Paprika", "Beans", "Water", "Wine", "Tomatoes", "Green pepper", "Brown sugar", "Chili powder", "Salt", "Pepper"]
+True
 ````
 
-### Example 24 — Classification into given labels
+### Example 37 — Tabular output
 
 **System instruction**
 
 ````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
 ````
 
 **Input**
 
 ````text
-Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Hemiplecta humphreysiana -  Hemiplecta humpreysiana is a species of air-breathing land snails terrestrial pulmonate gastropod mollusks in the family Ariophantidae.
-The answer is:
+Definition: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Input: Table: ['Ethnicity', 'Islam', 'Christianity', 'Judaism', 'Buddhism', 'Other', 'None / Atheism', 'n/a']. ['TOTALS', '70.20%', '26.32%', '0.03%', '0.09%', '0.02%', '2.82%', '0.51%']. ['Kazakh', '98.34%', '0.39%', '0.02%', '0.01%', '0.02%', '0.98%', '0.26%']. ['Russian', '1.43%', '91.64%', '0.04%', '0.02%', '0.03%', '6.09%', '0.75%']. ['Uzbek', '99.05%', '0.39%', '0.01%', '0.01%', '0.02%', '0.37%', '0.16%']. ['Ukrainian', '0.94%', '90.74%', '0.03%', '0.01%', '0.02%', '7.31%', '0.94%']. ['Uyghur', '98.35%', '0.51%', '0.02%', '0.01%', '0.03%', '0.61%', '0.47%']. ['Tatar', '79.57%', '10.24%', '0.02%', '0.03%', '0.06%', '8.11%', '1.97%']. ['German', '1.58%', '81.59%', '0.05%', '0.04%', '0.11%', '13.96%', '2.68%']. ['Korean', '5.24%', '49.35%', '0.21%', '11.40%', '0.14%', '28.51%', '5.16%']. ['Turkish', '99.13%', '0.30%', '0.01%', '0.01%', '0.02%', '0.33%', '0.21%']. ['Azeri', '94.81%', '2.51%', '0.02%', '0.02%', '0.03%', '1.86%', '0.76%']. ['Belorussian', '0.79%', '90.16%', '0.04%', '0.01%', '0.03%', '7.82%', '1.15%']. ['Dungan', '98.93%', '0.37%', '0.01%', '0.03%', '0.04%', '0.34%', '0.28%']. ['Kurdish', '98.28%', '0.53%', '0.03%', '0.02%', '0.02%', '0.74%', '0.38%']. ['Tajik', '97.78%', '0.91%', '0.01%', '0.02%', '0.08%', '0.85%', '0.35%']. ['Polish', '0.69%', '90.07%', '0.04%', '0.01%', '0.13%', '7.30%', '1.76%']. ['Chechen', '93.69%', '2.99%', '0.02%', '0.01%', '0.05%', '2.08%', '1.16%']. ['Kyrgyz', '96.67%', '0.89%', '0.03%', '0.03%', '0.02%', '1.51%', '0.86%']. ['Others', '34.69%', '52.32%', '0.82%', '0.91%', '0.13%', '8.44%', '2.69%']. Question:what are all the ethnicities?
+Output:
 ````
 
 **Response**
 
 ````text
-animal
+The table does not provide information about all the ethnicities, so it is impossible to answer this question based on the given data.
 ````
 
-### Example 25 — Tabular output
+### Example 38 — Named-entity extraction
 
 **System instruction**
 
 ````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
 ````
 
 **Input**
 
 ````text
-This program converts any CSV file to an SQL file with INSERT statements or an HTML table/file.
-
-Which language is this?
+Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Input: 2 large green peppers, sliced, 1 large onion, sliced, 2 large potatoes, peeled, boiled 5 minutes and cut into 1/4-inch slices, 1/4 c. olive oil, 10 eggs, beaten with Tbsp. water, 1/2 tsp. salt, 1/4 tsp. black pepper
+Output:
 ````
 
 **Response**
 
 ````text
-Based on the description provided, the program seems to be a utility designed to convert data stored in a CSV file format into an SQL file containing INSERT statements or as an HTML table/file. However, the language in which the program itself is written is not mentioned in the description given.
-
-Nonetheless, many programming languages can be used to implement such functionality. Some popular options include Python, JavaScript (specifically Node.js for server-side operations), Java, C#, Ruby, and PHP, among others. Each language has its own libraries and methods to read and parse CSV files, generate SQL or HTML output, and save the results to a file.
-
-For instance, here's an overview of implementing this functionality in Python:
-
-1. To read and parse the CSV file, you can use Python's built-in `csv` library. Using the `csv.reader()` or `csv.DictReader()` functions, you can iterate over the rows of the CSV file and extract the data values.
-
-2. To generate the SQL file with INSERT statements, you'll need to construct queries for each record using INSERT statements. For example, you can create a function that converts a single row from the CSV into an SQL INSERT statement, such as: 
-
-```python
-def row_to_sql_insert(tablename, row):
-    columns = ', '.join(row.keys())
-    values = ', '.join(["'{}'".format(x) for x in row.values()])
-    return "INSERT INTO {}({}) VALUES ({});".format(tablename, columns, values)
-```
-
-3. If you want to generate an HTML table, you can use string formatting (or specialized libraries, like `jinja2`) to build an HTML structure including table tags (`<table>`, `<tr>`, `<th>` and `<td>`), and output the generated HTML code to an independent file.
-
-4. Finally, using Python's built-in file I/O functions (like `open()`, `write()`, and `close()`), you can create and save the output SQL or HTML file, depending on your chosen format.
-
-This is just an example approach using Python. You can achieve similar results using different programming languages with their respective libraries and syntax.
+["green peppers", "onion", "potatoes", "olive oil", "eggs", "salt", "black pepper"]
 ````
 
-### Example 26 — Named-entity extraction
+### Example 39 — Classification into given labels
 
 **System instruction**
 
 ````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
 ````
 
 **Input**
 
 ````text
-Q: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-4 or 6 center cut pork chops (1/2-inch thick), 6 medium potatoes, sliced, 2 medium onions, sliced, salt and pepper to taste
+Q: Classify the given comment into 'Hope Speech' or 'Not Hope Speech'. A hope speech is defined as content that is encouraging, positive or supportive contents and talks about equality, diversity or inclusion
+Omg ur story is same as mine thank you for you comment and thank you so much Danby for your presentation I finally feel like I can dedicate to engineering fully
 A:
 ````
 
 **Response**
 
 ````text
-["center cut pork chops", "potatoes", "onions"]
+Hope Speech
 ````
 
-### Example 27 — Classification into given labels
+### Example 40 — Classification into given labels
 
 **System instruction**
 
 ````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Explain how you used the definition to come up with the answer.
 ````
 
 **Input**
 
 ````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. University of Burdwan -  The University of Burdwan (also Burdwan University or B.U.; Bengali: বর্ধমান বিশ্ববিদ্যালয়) is a public university located in Bardhaman West Bengal India. It was established by the West Bengal government as a teaching and affiliating university on 15 June 1960 with six graduate departments and thirty undergraduate colleges spread over five districts that come under the jurisdiction of the university.
-A:
+Detailed Instructions: Classify the given tweet into the three categories: (1) 'Hate Speech', (2) 'Offensive' and (3) 'Neither'. 'Hate Speech' is kind of a threating statement or sometimes include call for violence while 'offensive' statement just offensds someone. 'Neither' is when it doesn't fall into Hate Speech or Offensive category.
+Problem:I'm in my bed like half asleep and stuff. But I really want that Oreo coffee coolatta.
+Solution:
 ````
 
 **Response**
 
 ````text
-educational institution
+Neither
 ````
 
-### Example 28 — Tabular output
+### Example 41 — Tabular output
 
 **System instruction**
 
@@ -772,519 +1084,29 @@ The correct answer is "Spokane" since it finished 1st. But, the task asks for an
 Incorrect Answer: Outbound
 ````
 
-### Example 29 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-1 1/2 lb. ground round, 1 envelope dry onion soup mix, 1 egg, 1 (8 oz.) can tomato sauce, 1 c. bread crumbs
-Output:
-````
-
-**Response**
-
-````text
-["ground round", "onion soup mix", "egg", "tomato sauce", "bread crumbs"]
-````
-
-### Example 30 — Classification into given labels
-
-**System instruction**
-
-````text
-Given a definition of a task and a sample input, break the definition into small parts.
-Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
-Part  # : a key part of the definition.
-Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
-````
-
-**Input**
-
-````text
-In this task you are given a sentence. You must judge whether there exist two consecutive words within the sentence with flipped orders, that is, whether the sentence will make sense and be correct if the order of two consecutive words changes. Label the instances as "Inversion" or "Original" based on your judgment.
-
-Luckily they had not ventured into the area exhibition, and his most prized items remained intact.
-````
-
-**Response**
-
-````text
-Original
-````
-
-### Example 31 — Tabular output
+### Example 42 — Named-entity extraction
 
 **System instruction**
 
 ````text
 You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
-
-Table: ['Date', 'Venue', 'Opponent', 'Result', 'Tournament', 'Scored']. ['10 February 2008', 'Craven Park', 'St. Helens', '24-22', 'Super League XIII', '1']. ['24 March 2008', 'JJB Stadium', 'Wigan Warriors', '18-12', 'Super League XIII', '1']. ['13 April 2008', 'Craven Park', 'Bradford Bulls', '20-18', 'Super League XIII', '1']. ['21 June 2008', 'Craven Park', 'Wakefield Trinity Wildcats', '18-26', 'Super League XIII', '1']. ['8 March 2009', 'Craven Park', 'Wakefield Trinity Wildcats', '31-18', 'Super League XIV', '1']. ['15 March 2009', 'Craven Park', 'Crusaders', '48-18', 'Super League XIV', '3']. ['3 May 2009', 'Murrayfield Stadium', 'Warrington Wolves', '28-36', 'Super League XIV', '1']. ['20 June 2009', 'Brewery Field', 'Crusaders', '18-32', 'Super League XIV', '2']. ['21 August 2009', 'The Willows', 'Salford City Reds', '10-14', 'Super League XIV', '1']. ['5 September 2009', 'Craven Park', 'Warrington Wolves', '40-16', 'Super League XIV', '3']. ['12 September 2009', 'Belle Vue', 'Wakefield Trinity Wildcats', '24-10', 'Super League XIV', '1']. ['7 February 2010', 'Craven Park', 'Salford City Reds', '30-12', 'Super League XV', '1']. ['16 May 2010', 'Craven Park', 'Crusaders', '54-10', 'Super League XV', '2']. ['21 May 2010', 'Knowsley Road', 'St. Helens', '68-12', 'Super League XV', '1']. ['20 June 2010', 'Craven Park', 'Harlequins RL', '42-6', 'Super League XV', '2']. ['25 June 2010', 'Galpharm Stadium', 'Huddersfield Giants', '16-16', 'Super League XV', '1']. ['4 July 2010', 'Belle Vue', 'Wakefield Trinity Wildcats', '14-46', 'Super League XV', '1']. ['15 July 2010', 'KC Stadium', 'Hull', '20-16', 'Super League XV', '1']. ['24 July 2010', 'Craven Park', 'Bradford Bulls', '49-24', 'Super League XV', '2']. ['15 August 2010', 'The Willows', 'Salford City Reds', '18-44', 'Super League XV', '2']. ['13 February 2011', 'Millennium Stadium', 'Hull', '22-34', 'Super League XV', '1']. ['20 February 2011', 'Halliwell Jones Stadium', 'Warrington Wolves', '24-22', 'Super League', '2']. ['7 March 2011', 'The Jungle', 'Castleford Tigers', '27-14', 'Super League', '1']. ['25 June 2011', 'Twickenham Stoop', 'Harlequins RL', '0-34', 'Super League', '1']. Question:which matches had a total score above 40?
-
-````
-
-**Response**
-
-````text
-Incorrect answer: The matches that had a total score above 40 are: '10 February 2008' and '21 June 2008'. 
-
-Explanation: This answer is incorrect because it only considers the 'Scored' column in the table, which represents the number of tries scored by the team. It does not take into account the actual score of the match, which is represented in the 'Result' column. To find the matches that had a total score above 40, we need to add up the scores of both teams in each match.
-````
-
-### Example 32 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Q: Combine all ingredients in a 2-quart saucepan and heat slowly. If mixture seems too thick, it can be thinned with more white wine., After mixture is well blended, pour into fondue pot. Double recipe if serving a large group., Serve with French bread, cut into 1/2-inch cubes.
-A: 
-````
-
-**Response**
-
-````text
-["White wine", "French bread"]
-````
-
-### Example 33 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-Detailed Instructions: Given a 'poster' sentence and a corresponding 'response' (often, from Facebook or Reddit)classify the sentiment of the given response into four categories: 1) Positive, 2) Negative, 3) Neutral, and 4) Mixed if it contains both positive and negative.
-Problem:Poster: Ros on a Sunday #signorellixashleytisdale  Responser: You look like you need a hug, can I give you a hug?
-Solution:
-````
-
-**Response**
-
-````text
-Positive
-````
-
-### Example 34 — Tabular output
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
-
-Table: ['#', 'Title', 'Producers', 'Guest Performers', 'Length']. ['1.', 'Throw Aways', 'Maj & Sosa', 'Gorilla Zoe & Yung Joc', '3:11']. ['2.', "I'm A Gangsta", 'Drew', '', '4:16']. ['3.', 'Life Goes On Interlude #1', '', "Lil' Duval", '0:58']. ['4.', 'Screwed Up', 'Mr. Lee', "Lil' Wayne", '5:02']. ['5.', 'Against All Odds', 'Q-Stone', '2Pac', '4:22']. ['6.', 'Life Goes On Interlude #2', '', "Lil' Duval", '1:12']. ['7.', "Nuthin' 2 A Boss", 'I.N.F.O. & NOVA', 'Slim Thug', '3:59']. ['8.', 'Life Goes On', 'Goichi & Mike Dean', 'L. Boogie', '4:11']. ['9.', 'Smile', 'Sean T', 'Jadakiss & Styles P', '4:32']. ['10.', 'Life Goes On Interlude #3', '', "Lil' Duval", '1:12']. ['11.', 'Give My Last Breathe Intro', 'Mike Dean', '', '1:40']. ['12.', 'Give My Last Breathe', 'Mr. Lee', '', '4:23']. ['13.', "Gittin' High", 'Mr. Rogers', '', '4:06']. ['14.', 'Life Goes On Interlude #4', '', "Lil' Duval", '1:00']. ['15.', 'Ghetto Queen', 'I.N.F.O. & NOVA', 'Lloyd & Rich Boy', '5:00']. ['16.', 'Million Bucks', 'Platinum Hands', "Jay'Ton & Lil' Boss", '4:43']. ['17.', 'C Me Ride', 'Nitti', '', '4:51']. ['18.', "I'm Good", 'I.N.F.O. & NOVA', 'Jody Breeze', '4:21']. ['19.', 'The Truth', 'I.N.F.O. & NOVA', '', '4:07']. ['20.', 'Life Goes On (Outro)', '', "Lil' Duval", '0:38']. Question:what are the song lengths of all the songs on the album?
-
-````
-
-**Response**
-
-````text
-The song lengths of all the songs on the album are: 3:11, 4:16, 0:58, 5:02, 4:22, 1:12, 3:59, 4:11, 4:32, 1:12, 1:40, 4:23, 4:06, 1:00, 5:00, 4:43, 4:51, 4:21, 4:07, 0:38.
-````
-
-### Example 35 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Problem:10 matzo crackers, 4 tablespoons extra virgin olive oil, 1 red bell pepper, finely diced, 1 cucumber, finely diced, 2 teaspoons capers (optional), 1 bunch chives, finely chopped, salt and pepper, to taste
-Solution:
-````
-
-**Response**
-
-````text
-["Matzo crackers", "Extra virgin olive oil", "Red bell pepper", "Cucumber", "Capers", "Chives", "Salt", "Pepper"]
-````
-
-### Example 36 — Classification into given labels
-
-**System instruction**
-
-````text
-Given a definition of a task and a sample input, break the definition into small parts.
-Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
-Part  # : a key part of the definition.
-Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
-````
-
-**Input**
-
-````text
-In this task, you are given Twitter posts. Your task is to label the post's emotion (as expressed by the user) as sadness, joy, love, anger, fear, or surprise.
-Q: i feel like im putting an innocent man on death row
-A: 
-````
-
-**Response**
-
-````text
-sadness
-````
-
-### Example 37 — Tabular output
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Definition: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
-Input: Table: ['Pos.', 'City', 'Population (ab)', 'Surface (km2)', 'Density (ab/km2)', 'Altitude (mslm)']. ['1st', 'Bergamo', '121.316', '39,6', '3064', '249']. ['2nd', 'Treviglio', '29.334', '31,54', '930', '125']. ['3rd', 'Seriate', '25.036', '12,41', '2017', '247']. ['4th', 'Dalmine', '23.237', '11,6', '2003', '207']. ['5th', 'Romano di Lombardia', '19.472', '18,03', '1080', '120']. ['6th', 'Albino', '18.232', '31,32', '582', '342']. ['7th', 'Caravaggio', '16.258', '32,81', '496', '111']. ['8th', 'Alzano Lombardo', '13.821', '13,43', '1029', '304']. ['9th', 'Stezzano', '12.999', '9,25', '1405', '211']. ['10th', 'Osio Sotto', '12.083', '7,45', '1622', '182']. Question:what are all the cities?
-Output:
-````
-
-**Response**
-
-````text
-In this task, you are given a table containing data about cities, their population, surface area, density, and altitude. The table consists of columns: 'Pos.', 'City', 'Population (ab)', 'Surface (km2)', 'Density (ab/km2)', and 'Altitude (mslm)'. The table has 10 rows, each representing a city with its corresponding information.
-
-The question asks you to identify all the cities listed in the table.
-
-However, you are specifically asked to write an incorrect answer to this question based on the table's information.
-
-To do this, follow these simple steps:
-
-1. Look at the 'City' column in the table to find the names of all the cities.
-2. Choose any city name or names that are different from the ones listed in the table or simply modify the names a bit to make them incorrect.
-3. Write your incorrect answer in a list or paragraph format, mentioning the incorrect city names you have chosen.
-
-For example, an incorrect answer could be:
-
-The cities are Barcelona, Trevino, Serenity, Dalmasca, Romani di Lombardy, Albina, Caravaggio, Alzano Lombardi, Stezzano, and Osio Sopra.
-````
-
-### Example 38 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-1 medium onion, chopped, 4 c. water, divided, 15 oz. navy beans, 14 1/2 oz. diced tomatoes, undrained, 1 tsp. salt (optional), 1/4 c. green pepper, chopped, 16 oz. Great Northern beans, 6 oz. can tomato paste, 2 to 4 tsp. chili powder, 1/2 tsp. pepper
-Output:
-````
-
-**Response**
-
-````text
-["onion", "water", "navy beans", "diced tomatoes", "salt", "green pepper", "Great Northern beans", "tomato paste", "chili powder", "pepper"]
-````
-
-### Example 39 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Teacher:In this task you are given a story and a question regarding that story. You must judge whether the question is answerable based on the info given to you. Label the instances as "Answerable" or "Not Answerable" based on your judgment. the story and the question are separated by a new line character.
-Teacher: Now, understand the problem? Solve this instance: He was waiting for the pizza to arrive. He loved pizza. He was looking even more forward to it today. He had a lousy day but the pizza would help a lot. He heard a car pull into the driveway and he ran to the door.
-Why had He a lousy day?
-Student:
-````
-
-**Response**
-
-````text
-Not Answerable
-````
-
-### Example 40 — Tabular output
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Is this product review positive? Title: A Sephardic Splendor Review: This book is a MUST HAVE for anyone wishing to create a table that captures the Jewish cullanary experience of the Mediterranean. Answer:
-Options:
-a). No
-b). Yes
-Answer:
-````
-
-**Response**
-
-````text
-b). Yes, the product review is positive. The title "A Sephardic Splendor" suggests that the book is about Sephardic Jewish cuisine, and the review states that it is a "MUST HAVE" for anyone wishing to create a table that captures the Jewish culinary experience of the Mediterranean. This indicates that the reviewer highly recommends the book and finds it valuable for its content.
-````
-
-### Example 41 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
 ````
 
 **Input**
 
 ````text
 Definition: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Input: In a small bowl mix the apple pie filling, brown sugar and cinnamon; stir in nuts., Spread half the mixture in pie crust. Chill remaining mixture., Pour milk and half and half into small mixing bowl., Add vanilla pie filling mix., Beat with wire whisk until well blended, about one minute., Fold in whipped topping. Spoon over apple mixture in pie crust., Freeze for one hour or chill three hours before serving., Garnish with reserved apple mixture and additional whipped topping, if desired., This pie is good without letting it thaw completely.
+Input: Squeeze juice out of tomatoes before chopping., Cook all ingredients for several hrs to cook down to a thicker consistency., Stir often., Heat jars and lids., Pour salsa into jars and wipe top of jars clean before putting on flats and rings., Tighten down ring and set on towel to cold., Don't disturb for 24 hrs., If it did not seal, place in refrigerator., It can be reheated to try again.
 Output:
 ````
 
 **Response**
 
 ````text
-["apple pie filling", "brown sugar", "cinnamon", "nuts", "pie crust", "milk", "half and half", "vanilla pie filling mix", "whipped topping"]
+["Tomatoes", "Salsa", "Jars", "Lids"]
 ````
 
-### Example 42 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Definition: In this task you are given a sentence with one coordinating conjunction (for, and, nor, but, or, yet, and so). You must judge whether the order of two coordinated clausal conjoints have been inverted or not. Inversion would result in the sentence sounding unnatural. Label the instances as "Original" or "Inversion" based on your judgment.
-Input: It did not mean to let me go , and it had me .
-Output:
-````
-
-**Response**
-
-````text
-Inversion
-````
-
-### Example 43 — Tabular output
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Teacher:In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
-Teacher: Now, understand the problem? Solve this instance: Table: ['Party', 'Candidate', 'Votes', '%']. ['Labour', "Martin O'Neill", '16,004', '45.3']. ['SNP', 'Keith Brown', '10,655', '30.2']. ['Conservative', 'Alasdair Campbell', '4,235', '12.0']. ['Liberal Democrat', 'Paul Edie', '3,253', '9.2']. ['Scottish Socialist', 'Pauline Thomson', '751', '2.1']. ['Monster Raving Loony', 'Flash Gordon Approaching', '405', '1.1']. ['Majority', 'Majority', '5,349', '15.2']. ['Turnout', 'Turnout', '35,303', '61.3']. ['Labour hold', 'Labour hold', 'Swing', '+2.3']. Question:what candidates had more then 10% of the votes?
-Student:
-````
-
-**Response**
-
-````text
-Teacher: First, let's break down the task. The task asks you to provide an incorrect answer to the question based on the information in the table. The table has columns for Party, Candidate, Votes, and % (percentage of votes). There are several rows representing different parties and their candidates with their respective vote counts and percentages.
-
-Question: What candidates had more than 10% of the votes?
-
-Guidelines:
-
-1. Identify the column with the percentage of votes (in this case, the '%' column).
-2. Scan through the '%' column to find the candidates who have more than 10% of the votes.
-3. Intentionally provide an incorrect answer based on the information found.
-
-Now, let's work on the problem:
-
-1. The '%' column shows the percentage of votes for each candidate.
-2. The candidates with more than 10% of the votes are:
-    - Martin O'Neill (Labour) with 45.3%
-    - Keith Brown (SNP) with 30.2%
-    - Alasdair Campbell (Conservative) with 12.0%
-3. Since the task asks for an incorrect answer, we will not mention these candidates.
-
-Incorrect answer: Paul Edie (Liberal Democrat) and Pauline Thomson (Scottish Socialist) had more than 10% of the votes.
-````
-
-### Example 44 — Named-entity extraction
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Problem:12 cup butter, 1 cup flour, 2 tablespoons brown sugar, 2 large eggs, beaten, 1 12 cups brown sugar, 12 cup quick-cooking oats, 12 teaspoon baking powder, 14 teaspoon salt, 1 teaspoon vanilla, 12 cup walnuts, chopped
-Solution:
-````
-
-**Response**
-
-````text
-["Butter", "Flour", "Brown sugar", "Eggs", "Quick-cooking oats", "Baking powder", "Salt", "Vanilla", "Walnuts"]
-````
-
-### Example 45 — Classification into given labels
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task you are given a tweet. You must judge whether the author of the tweet is sad or not. Label the instances as "Sad" or "Not sad" based on your judgment. You can get help from hashtags and emojis, but you should not judge only based on them, and should pay attention to tweet's text as well.
-Q: when you try your best but you don't suceed!!!😞😭😭😰😰😢😢#Sad #alone #tears #b #bored #boredtodeath
-A:
-````
-
-**Response**
-
-````text
-Sad
-````
-
-### Example 46 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Classify the given comment into 'Hope Speech' or 'Not Hope Speech'. A hope speech is defined as content that is encouraging, positive or supportive contents and talks about equality, diversity or inclusion
-
-this representing the collapse of the power of evil America.
-````
-
-**Response**
-
-````text
-Not Hope Speech
-````
-
-### Example 47 — Tabular output
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
-Q: Table: ['Year', 'Title', 'Peak chart positions US Air', 'Peak chart positions US Main', 'Peak chart positions US Mod', 'Album']. ['1990', 'Dig a Hole', '--', '--', '--', 'Non-album single']. ['1993', 'Mister Love', '--', '--', '--', 'Velvet']. ['1994', 'Mister Love', '--', '--', '--', 'Rubberneck']. ['1995', 'Possum Kingdom', '40', '9', '4', 'Rubberneck']. ['1995', 'Away', '--', '23', '28', 'Rubberneck']. ['1996', 'Tyler', '--', '--', '--', 'Rubberneck']. ['1996', 'Backslider', '--', '--', '--', 'Rubberneck']. ['2001', 'Push the Hand', '--', '34', '--', 'Hell Below/Stars Above']. ['2008', 'No Deliverance', '--', '38', '--', 'No Deliverance']. ['2009', 'Song I Hate', '--', '--', '--', 'No Deliverance']. ['2012', 'Summer of the Strange', '--', '--', '--', 'Play.Rock.Music']. Question:what where the song titles for the toadies?
-A:
-````
-
-**Response**
-
-````text
-The song titles for the Toadies were "Dig a Hole", "Mister Love", "Possum Kingdom", "Away", "Tyler", "Backslider", "Push the Hand", "No Deliverance", "Song I Hate", and "Summer of the Strange".
-````
-
-### Example 48 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Teacher: Now, understand the problem? Solve this instance: Put raw meat on bottom of pot and layer vegetables., Mix salt, sugar, tapioca, tomato juice and water with seasoning mix., Pour over other ingredients., Cook on high all night, then the next morning turn to low., Stir the stew very good and add in more water if it's too thick., I usually put more vegetables than the recipe calls for, also.
-Student:
-````
-
-**Response**
-
-````text
-["raw meat", "vegetables", "salt", "sugar", "tapioca", "tomato juice", "water", "seasoning mix"]
-````
-
-### Example 49 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Teacher:In this task, you are given a text from tweets. Your task is to classify given tweet text into two categories: 1) positive, and 2) negative based on its content.
-Teacher: Now, understand the problem? Solve this instance: @Dannymcfly Hello England  Wheres your Hello Scotland. We are still alive you know.  TWEET
-Student:
-````
-
-**Response**
-
-````text
-negative
-````
-
-### Example 50 — Tabular output
+### Example 43 — Classification into given labels
 
 **System instruction**
 
@@ -1295,3853 +1117,56 @@ You are an AI assistant, who knows every language and how to translate one langu
 **Input**
 
 ````text
-Detailed Instructions: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
-Q: Table: ['Name', 'Gender', 'Age', 'From', 'Occupation', 'Prize Money (USD)', 'Status']. ['Trisha', 'Female', '28', 'Santa Monica, CA', 'Artist', '$26,000', 'Winner']. ['London', 'Male', '46', 'Mt. Holly, NJ', 'US Coast Guard (Retired)', '$0', 'Lost']. ['Adria', 'Female', '25', 'Seattle, WA', 'Bartender', '$0', '7th Captured (by Ricky Ortiz)']. ['Lucas', 'Male', '32', 'Carlsbad, CA', 'Student', '$0', '6th Captured (by Kim)']. ['Andrew', 'Male', '21', 'Redondo Beach, CA', 'Student / Lifeguard', '$0', '5th Captured (by Kim)']. ['Tracy', 'Female', '30', 'Mililani, HI', 'Student', '$0', '4th Captured (by Grant)']. ['Lynda', 'Female', '59', 'Los Angeles, CA', 'General Contractor', '$0', '3rd Captured (by Icey)']. ['Darin', 'Male', '46', 'Fontana, CA', 'Sports Official', '$0', '2nd Captured (by Wong)']. ['Evan', 'Male', '29', 'Long Island, NY', 'Teacher', '$2,000', 'Opted Out']. ['Ameenah', 'Female', '34', 'Atlanta, GA', 'Drummer', '$0', '1st Captured (by Grant)']. Question:what are the amounts of prize money for each of the cha$e episodes?
-A:
-````
-
-**Response**
-
-````text
-Step 1: Understand the task
-The task asks for an incorrect answer based on the information in the table. The table contains information about different people with different amounts of prize money.
-
-Step 2: Simplify the table
-We can write the simpler version of the table for the 'Name' and 'Prize Money (USD)' columns:
-
-['Name', 'Prize Money (USD)']
-['Trisha', '$26,000']
-['London', '$0']
-['Adria', '$0']
-['Lucas', '$0']
-['Andrew', '$0']
-['Tracy', '$0']
-['Lynda', '$0']
-['Darin', '$0']
-['Evan', '$2,000']
-['Ameenah', '$0']
-
-Step 3: Incorrectly answer the question
-The question asks for the amounts of prize money for each of the cha$e episodes. To provide an incorrect answer, we can randomly assign incorrect values to the contestants.
-
-Incorrect Answer: Trisha - $3,000, London - $500, Adria - $1,500, Lucas - $2,500, Andrew - $1,000, Tracy - $4,000, Lynda - $1,800, Darin - $1,200, Evan - $5,000, Ameenah - $800.
-````
-
-### Example 51 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-1 medium baguette (about 4 cups) or 1 medium French bread, day old, cut into chunks (about 4 cups), 4 cups milk, 1 1/2 teaspoons vanilla, 1 teaspoon cinnamon, ground, 1/2 cup butter, 1 cup sugar (I use half white, half raw), 3 eggs
-
-````
-
-**Response**
-
-````text
-["Baguette", "French bread", "Milk", "Vanilla", "Cinnamon, ground", "Butter", "Sugar", "Eggs"]
-````
-
-### Example 52 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Ambohitanyela -  Ambohitanyela is a genus of flat bug which contains a single species: Ambohitanyela yuripopovi from Madagascar.
-Answer:
-````
-
-**Response**
-
-````text
-animal
-````
-
-### Example 53 — Tabular output
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Instructions: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
-Input: Table: ['#', 'Player', 'Country', 'Score', 'To par', 'Money ($)']. ['1', 'Louise Suggs', 'United States', '78-75-75-74=302', '+14', '900']. ['2', 'Patty Berg', 'United States', '79-77-73-74=303', '+15', '675']. ['T3', 'Betsy Rawls', 'United States', '79-75-72-80=306', '+18', '445']. ['T3', 'Mickey Wright', 'United States', '80-79-74-73=306', '+18', '445']. ['5', 'Betty Jameson', 'United States', '80-74-77-78=309', '+21', '405']. ['T6', 'Mary Lena Faulk', 'United States', '82-79-74-76=311', '+23', '338']. ['T6', 'Beverly Hanson', 'United States', '84-75-75-77=311', '+23', '338']. ['T8', 'Fay Crocker', 'Uruguay', '92-70-76-75=313', '+25', '248']. ['T8', 'Marlene Hagge', 'United States', '78-80-79-76=313', '+25', '248']. ['T10', 'Vonnie Colby', 'United States', '80-79-78-78=315', '+27', '113']. ['T10', 'Joyce Ziske', 'United States', '83-82-77-73=315', '+27', '113']. Question:what are the listed player names?
-Output:
-````
-
-**Response**
-
-````text
-The table lists the player names as Louise Suggs, Patty Berg, Betsy Rawls, Mickey Wright, Betty Jameson, Mary Lena Faulk, Beverly Hanson, Fay Crocker, Marlene Hagge, Vonnie Colby, and Joyce Ziske.
-````
-
-### Example 54 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Teacher: Now, understand the problem? Solve this instance: Preheat oven to 350 degrees F., Combine bananas, sugar, butter, vanilla extract and eggs in a large bowl and beat with a mixer until well blended., In another bowl, combine flour, salt, baking soda and stir. Add flour mixture to banana mixture slowly and beat well., Spoon batter into a 9 inch x 5 inch non-stick loaf pan and bake for 45 minutes, or until a wooden toothpick or clean knife inserted in the center comes out clean., Cool for 15 minutes before removing from the pan.
-Student:
-````
-
-**Response**
-
-````text
-["bananas", "sugar", "butter", "vanilla extract", "eggs", "flour", "salt", "baking soda"]
-````
-
-### Example 55 — Classification into given labels
-
-**System instruction**
-
-````text
-Given a definition of a task and a sample input, break the definition into small parts.
-Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
-Part  # : a key part of the definition.
-Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
-````
-
-**Input**
-
-````text
-Detailed Instructions: Classify given movie review into two categories: positive, or negative based on its content.
-Q: an instant candidate for worst movie of the year .
-A:
-````
-
-**Response**
-
-````text
-negative
-````
-
-### Example 56 — Named-entity extraction
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-1 medium cabbage, coarsely sliced, 1 (14.5 oz.) can stewed tomatoes, drain off liquid, 1 c. mayonnaise, salt to taste, pepper to taste
-
-````
-
-**Response**
-
-````text
-["cabbage", "stewed tomatoes", "mayonnaise"]
-````
-
-### Example 57 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you are given commands (in terms of logical operations) to select relevant rows from the given table. Your job is to classify the command into one of these seven categories: (1) majority, (2) unique, (3) superlative, (4) count, (5) comparative, (6) aggregation, and (7) ordinal. 
- Here are the defications of each category: 
- 1. majority: Describing the majority values (most or all) over one column, with the scope of all table rows or a subset of rows 
- 2. unique: Describing one unique row, regarding one column, with the scope of all table rows or a subset of rows 
- 3. Superlative: Describing the maximum or minimum value in a column, with the scope of all table rows or a subset of rows 
- 4. Ordinal: Describing the n-th maximum or minimum value in a column, with the scope of all table rows or a subset of rows 
- 5. Comparative: Comparing two rows in the table, regarding their values in one column 
- 6. Count: counting some rows in the table based on the values in one column, with the scope of all table rows or a subset of rows 
- 7. Aggregation: Describing the sum or average value over a column, with the scope of all table rows or a subset of rows. 
- Here are the definitions of logical operators for understanding of command: 
- 1. count: returns the number of rows in the view. 
- 2. only: returns whether there is exactly one row in the view. 
- 3. hop: returns the value under the header column of the row. 
- 4. and: returns the boolean operation result of two arguments. 
- 5. max/min/avg/sum: returns the max/min/average/sum of the values under the header column. 
- 6. nth_max/nth_min: returns the n-th max/n-th min of the values under the header column. 
- 7. argmax/argmin: returns the row with the max/min value in header column. 
- 8. nth_argmax/nth_argmin: returns the row with the n-th max/min value in header column. 
- 9. eq/not_eq: returns if the two arguments are equal. 
- 10. round_eq: returns if the two arguments are roughly equal under certain tolerance. 
- 11. greater/less: returns if the first argument is greater/less than the second argument. 
- 12. diff: returns the difference between two arguments. 
- 13. filter_eq/ filter_not_eq: returns the subview whose values under the header column is equal/not equal to the third argument. 
- 14. filter_greater/filter_less: returns the subview whose values under the header column is greater/less than the third argument. 
- 15. filter_greater_eq /filter_less_eq: returns the subview whose values under the header column is greater/less or equal than the third argument. 
- 16. filter_all: returns the view itself for the case of describing the whole table 
- 17. all_eq/not_eq: returns whether all the values under the header column are equal/not equal to the third argument. 
- 18. all_greater/less: returns whether all the values under the header column are greater/less than the third argument. 
- 19. all_greater_eq/less_eq: returns whether all the values under the header column are greater/less or equal to the third argument. 
- 20. most_eq/not_eq: returns whether most of the values under the header column are equal/not equal to the third argument. 
- 21. most_greater/less: returns whether most of the values under the header column are greater/less than the third argument. 
- 22. most_greater_eq/less_eq: returns whether most of the values under the header column are greater/less or equal to the third argument.
-
-greater { hop { filter_eq { all_rows ; player ; tom watson } ; total } ; hop { filter_eq { all_rows ; player ; tom weiskopf } ; total } }
-
-````
-
-**Response**
-
-````text
-comparative
-````
-
-### Example 58 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Input: 2 large green peppers, sliced, 1 large onion, sliced, 2 large potatoes, peeled, boiled 5 minutes and cut into 1/4-inch slices, 1/4 c. olive oil, 10 eggs, beaten with Tbsp. water, 1/2 tsp. salt, 1/4 tsp. black pepper
-Output:
-````
-
-**Response**
-
-````text
-["green peppers", "onion", "potatoes", "olive oil", "eggs", "salt", "black pepper"]
-````
-
-### Example 59 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Johnno Stuntz -  Johnno Stuntz (1884–1917) was an Australian pioneer rugby league footballer and soldier who served in World War I and died on the Western Front. A national and state representative winger his club career was played with Eastern Suburbs Western Suburbs and South Sydney in Australia as well as one season with English club Warrington Wolves.
-Answer:
-````
-
-**Response**
-
-````text
-athlete
-````
-
-### Example 60 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Teacher:In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Teacher: Now, understand the problem? Solve this instance: 1 (18 ounce) box white cake mix, 1 (3 ounce) box strawberry Jell-O gelatin dessert, 34 cup corn oil, 34 cup frozen thawed out strawberry (reserve 1/4 cup juice for the icing), 4 eggs, 1 (1 lb) box powdered sugar, 12 cup softened margarine, 14 cup strawberry juice
-Student:
-````
-
-**Response**
-
-````text
-["white cake mix", "strawberry Jell-O gelatin dessert", "corn oil", "frozen thawed out strawberry", "eggs", "powdered sugar", "margarine", "strawberry juice"]
-````
-
-### Example 61 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Çamlıca Şavşat -  Çamlıca is a village in the Artvin Province Turkey. As of 2011 it had a population of 74 people.
-Answer:
-````
-
-**Response**
-
-````text
-village
-````
-
-### Example 62 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Q: 3 c. light brown sugar, 1/4 tsp. salt, 3/4 c. water, 2 egg whites, beaten, 1 tsp. vanilla
-A: 
-````
-
-**Response**
-
-````text
-["Light brown sugar", "Salt", "Water", "Egg whites", "Vanilla"]
-````
-
-### Example 63 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. ANBO VIII -  The ANBO VIII was a Lithuanian bomber-reconnaissance monoplane designed by Antanas Gustaitis and built by Karo Aviacijos Tiekimo Skyrius.
-A:
-````
-
-**Response**
-
-````text
-mean of transportation
-````
-
-### Example 64 — Named-entity extraction
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Definition: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Input: Basic Cake Mix: In a large mixing bowl, combine basic cake mix ingredients., On low speed combine ingredients until the mix is the consistency of fine gravel, and all particles are about the same size., This mix may be contained and stored for up to 3 months in the refrigerator., For the Cake:, Preheat oven to 325 degrees., Spray a large Bundt pan (12 cup) with nonstick cooking spray., Sprinkle the chopped walnuts on the bottom., Place Basic Cake Mix, pudding mix, milk, eggs, rum, oil, and vanilla extract in a large bowl and combine on medium speed with electric mixer for 2 to 3 minutes, scrape down the bowl halfway through., Batter should be very smooth., Pour into Bundt pan., Bake for about 55 minutes- until fully golden and tester comes out clean and cake springs back., Remove from oven and place on a cooling rack while making the soaking glaze., Rum Soaking Glaze:, Combine butter, water and sugar in a small saucepan., Bring to a boil carefully as mixture boils over very easily., Reduce to a simmer and cook until sugar is dissolved and syrup is well combined and a little thicker., Remove from the heat and add the rum, mix to combine., While cake is still cooling, pour some of the hot syrup on top of the cake, allowing it time to soak in (this may take a few minutes as there will be a lot of syrup) continue to add syrup until all of the syrup is added., Allow cake to cool completerly in pan before turning out onto serving platter., This cake is delicate, so once it is turned out, it can not be moved around easily., Can be eaten when fully cool, but even better the next day!
-Output:
-````
-
-**Response**
-
-````text
-["Basic Cake Mix", "pudding mix", "milk", "eggs", "rum", "oil", "vanilla extract", "chopped walnuts", "butter", "water", "sugar"]
-````
-
-### Example 65 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Tucson Brown -  Christopher Tucson Brown (born December 21 1985 in Tucson Arizona) is an American soccer player who currently plays for Western Mass Pioneers in the USL Second Division.
-Answer:
-````
-
-**Response**
-
-````text
-athlete
-````
-
-### Example 66 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-place heavy cream in a sauce pan on the stove on medium heat with the butter while wisking allow it to come to a boil., Once it has boiled remove from the heat and add chocolate chips, mix in and enjoy.
-````
-
-**Response**
-
-````text
-["heavy cream", "butter", "chocolate chips"]
-````
-
-### Example 67 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. John Moore Caldicott -  Sir John Moore Caldicott KBE CMG (12 February 1900 – 31 January 1986) was a British-born Rhodesian government minister.
-Answer:
-````
-
-**Response**
-
-````text
-office holder
-````
-
-### Example 68 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Combine all together and rub 2 tablespoons on any pound of beef chicken turkey fish or pork.
-
-````
-
-**Response**
-
-````text
-["Beef", "Chicken", "Turkey", "Fish", "Pork"]
-````
-
-### Example 69 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you are given a context tweet, a question and corresponding answer of given question. Your task is to classify given passage into two categories: (1) "yes" if the given context is useful in answering the question, and (2) "no" if the given context is not useful.
-
-Context: Workers are now removing debris from the top of the bridge. Investigators hope to move into the area shortly. BonneyLakePolice PIO (@BLPoliceDept) April 14, 2015 Question: who will be arriving soon? Answer: investigators.
-Output:
-````
-
-**Response**
-
-````text
-yes
-````
-
-### Example 70 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-2 cups lemonade, 1 cup apple juice, 1/2 cup ginger juice, 1/4 cup fresh lime juice, 4 teaspoons peeled & grated fresh ginger, 2 teaspoons honey, 1 lime, peeled and cut into thin rounds, 1/2 lemon, peeled and cut into thin rounds
-
-````
-
-**Response**
-
-````text
-["lemonade", "apple juice", "ginger juice", "fresh lime juice", "peeled & grated fresh ginger", "honey", "lime", "lemon"]
-````
-
-### Example 71 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. SMS G39 -  SMS G39 was a Großes Torpedoboot 1913-class torpedo boat of the German Kaiserliche Marine during World War I and the 15th ship of her class.
-The answer is:
-````
-
-**Response**
-
-````text
-mean of transportation
-````
-
-### Example 72 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Input: For the brownies:, Preheat oven to 350 F. Grease an 8x8 baking dish with coconut oil., In a large bowl mix all of the wet ingredients (almond milk through coconut oil) until combined., In a small bowl, mix together the ground flaxseed and water., Add all dry ingredients (cocoa powder through salt) into the wet ingredients and mix until combined. Add the flax and water mixture and mix until combined., Pour batter into prepared pan and smooth the top. Top the batter with the chopped dark chocolate., Bake for 25-30 minutes, or until you can insert a knife in the middle of the brownies and have it come out (mostly) clean. Remove from oven and allow to cool. Then cut and serve topped with a scoop of whipped cream., For the whipped cream:, Remove the can of coconut milk from the fridge and flip it over. Pour the coconut milk (which should be on top) into a container for later., Spoon the coconut cream (which should be solidified at the bottom of the can) into a mixing bowl. Add peanut butter and honey (or agave) into the bowl. Mix with a hand mixer or KitchenAid mixer on high speed until the mixture is fluffy and smooth, about 30 seconds to 1 minute.
-Output:
-````
-
-**Response**
-
-````text
-["coconut oil", "almond milk", "ground flaxseed", "water", "cocoa powder", "salt", "dark chocolate", "coconut milk", "coconut cream", "peanut butter", "honey"]
-````
-
-### Example 73 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you are given a review of movie. Your task is to classify given movie review into two categories: 1) positive, and 2) negative based on its content.
-
-The name Uwe Boll is automatically linked to bad horror/cult cinema and every new movie he releases  which is about two, three per year  immediately always receives negative ratings and harsh criticism. You're actually almost tempted to think this is just a contemporary hype. You know, like it's popular to hate Uwe Boll whether you liked his movies or not. Let me just assure you that this is NOT the case. Uwe Boll is a terrible writer/director and quite frankly a menace to the entire film-making industry. "Seed" is another most unfortunate of proof that. In here, Boll tries so desperately hard to come across as controversial and shocking that he overlooks numerous other elements that any movie essentially needs to exist, like a plot, a narrative structure, character development, tension building "Seed" is a hideous movie, full of gratuitous filth and incompetent padding footage. I once read that "Seed" was Uwe Boll's interpretation of the nowadays popular horror trend of Torture Porn flicks, but that's not even close. The film inarguably does borrow some influences from "Saw" and "Hostel", but basically it's just another umpteenth dull slasher with an indestructible killer and video game violence. The first 45 minutes of "Seed" are beyond boring and actually just confirm all the obvious things you already knew were going to happen. For you see, Boll was stupid enough to begin his film with a (hyper- fast) scrolling text explaining there's a federal US law claiming that death row prisoners have to be set free if three attempts to electrocute them fail. So you know this will happen later on, but still the first three quarters are wasted on catching a serial killer and bringing him to the electric chair. Seed is a mute serial killer who supposedly slaughtered 666 victims (exaggerate much?) who wears a bag over his head. He watches real-life animal cruelty footage (and thus WE watch real-life animal cruelty footage; thanks for that Mr. Boll) and videotapes people as the slowly decompose in their cellar (including a crying baby which is really sick and twisted). When he's finally captured, during the most amateurish and implausible police manhunt ever filmed, and put on death row, the film even becomes more retarded. After being buried alive because the electric chair couldn't fry him, Max Seed crawls back to the surface and goes on a brand new killing spree; this time mainly focusing on the people who arrested and executed him. The senseless plot twists and complete lack of story depth of this movie go way past being just bad; they're downright infuriating and insulting the intelligence level of the average horror movie fanatic. Multiple twists and sub plot in "Seed" are simply impossible to accept by the reasonable functioning human mind because they're just too dumb! Nobody believes that cops and prison staff members will just bury a mass murderer alive without shooting a few bullets through his head first. Nobody will accept that a fugitive convict cannot be found for another six months even though he went straight back to the exact same hideout place where they first caught him! "Seed" is full of retarded little things like these and the movie gets dumber with each minute that passes. Personally, I refuse to accept that the cast & crew members didn't notice this as well. It really makes you think that Uwe Boll simply neglects all advice and criticism, and just stubbornly shoots his movies the way he wants to. I imagine his yelling stuff like "shut up and do as you are told" to his actors whenever they remark that the scene they're shooting doesn't make a lick of sense. Just for the fun of upsetting people, there's a gigantically overlong sequence where Max Seed smashes an elderly lady to death with a hammer whilst she's tied up to a chair in the middle of her own living room. Instead of shocking, as Boll intended it to be, this sequence masterfully epitomizes how pathetic and wannabe controversial the whole film in fact is. "Seed" is horrendous, it's disgusting, it's pitiable, it's  Boll.
-Output:
-````
-
-**Response**
-
-````text
-negative
-````
-
-### Example 74 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Teacher: Now, understand the problem? Solve this instance: Finely chop the garlic, green onion and cilantro., Add to saucepan with chicken broth and saffron., Bring to a boil., As soon as the broth is boiling, add the couscous and remove from heat., Let sit 5 minutes and serve.
-Student:
-````
-
-**Response**
-
-````text
-["Garlic", "Green onion", "Cilantro", "Chicken broth", "Saffron", "Couscous"]
-````
-
-### Example 75 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Manhattan Project (album) -  Manhattan Project is an album by Jamaican-born jazz trumpeter Dizzy Reece featuring performances recorded in 1978 and released on the Bee Hive label.
-The answer is:
-````
-
-**Response**
-
-````text
-album
-````
-
-### Example 76 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-Q: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-In 2-qt. microwaveable dish, add cut potatoes and water. Cover and microwave on high 12-15 minutes just until potatoes are tender. Refrigerate at least one hour to chill completely., Mix remaining ingredients and toss with potatoes just before serving.
-A:
-````
-
-**Response**
-
-````text
-["Potatoes", "Water", "Remaining ingredients"]
-````
-
-### Example 77 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. USS Natchitoches (YTB-799) -  USS Natchitoches (YTB-799) was a United States Navy Natick class large district harbor tug named for Natchitoches Louisiana.
-Answer:
-````
-
-**Response**
-
-````text
-mean of transportation
-````
-
-### Example 78 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-5 tablespoons vegetable oil, 7 black peppercorns, left whole, 3 black cardamom pods, left whole, 5 green cardamom pods, left whole, 4 whole cloves, 1 cinnamon stick, 1 piece mace, 1 onion, finely chopped, 1 (1 1/2 lb) leg of lamb or 1 (1 1/2 lb) mutton, bone intact, cut into pieces, 6 garlic cloves, peeled, left whole, 1 piece fresh ginger, peeled and cut in half, water, as needed, 2 teaspoons ground coriander, 2 teaspoons ground cumin, 12 teaspoon red chili powder, 2 teaspoons ground fennel, 1 12 teaspoons garam masala, 2 tomatoes, blended to a pulp, 3 tablespoons plain yogurt, boiling water, as needed, chopped fresh coriander, leaves
-Output:
-````
-
-**Response**
-
-````text
-["vegetable oil", "black peppercorns", "black cardamom pods", "green cardamom pods", "whole cloves", "cinnamon stick", "mace", "onion", "leg of lamb", "mutton", "garlic cloves", "fresh ginger", "water", "ground coriander", "ground cumin", "red chili powder", "ground fennel", "garam masala", "tomatoes", "plain yogurt", "boiling water", "chopped fresh coriander"]
-````
-
-### Example 79 — Classification into given labels
-
-**System instruction**
-
-````text
-Given a definition of a task and a sample input, break the definition into small parts.
-Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
-Part  # : a key part of the definition.
-Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task you are given a statement and an explanation giving you further knowledge about an entity in the statement. You must judge whether the statement is true or false based on the explanation. Label an instance as "True" if the explanation confirms the statement or doesn't disprove it. Label an instance as "False" if the explanation disproves the statement. The statement and explanation are separated by a newline character.
-
-One thing Arthur C. Clarke did that went unnoticed until the 1990's was accurately predict the future especially the rise of Donald Trump.
-Other then foreseeing a few technological advances, Arthur C. Clarke never predicted the future.
-Output:
-````
-
-**Response**
-
-````text
-True
-````
-
-### Example 80 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Input: 2 cans cannellini beans 16 oz. ea., or white kidney beans, rinsed and drained, 10 ounces frozen cauliflower 1 package, cooked and drained, 1 Tbsp. Bertolli(R) ClassicoTM Olive Oil, 1 clove garlic finely chopped, 1/8 teaspoon crushed red pepper flakes, 1 jar Bertolli(R) Alfredo Sauce, 2 cups chicken broth, 2 tablespoons fresh basil leaves chopped, 2 tablespoons finely chopped fresh parsley
-Output:
-````
-
-**Response**
-
-````text
-["cannellini beans", "frozen cauliflower", "Bertolli(R) ClassicoTM Olive Oil", "garlic", "crushed red pepper flakes", "Bertolli(R) Alfredo Sauce", "chicken broth", "fresh basil leaves", "fresh parsley"]
-````
-
-### Example 81 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Teacher:In this task, you are given commands (in terms of logical operations) to select relevant rows from the given table. Your job is to classify the command into one of these seven categories: (1) majority, (2) unique, (3) superlative, (4) count, (5) comparative, (6) aggregation, and (7) ordinal. 
- Here are the defications of each category: 
- 1. majority: Describing the majority values (most or all) over one column, with the scope of all table rows or a subset of rows 
- 2. unique: Describing one unique row, regarding one column, with the scope of all table rows or a subset of rows 
- 3. Superlative: Describing the maximum or minimum value in a column, with the scope of all table rows or a subset of rows 
- 4. Ordinal: Describing the n-th maximum or minimum value in a column, with the scope of all table rows or a subset of rows 
- 5. Comparative: Comparing two rows in the table, regarding their values in one column 
- 6. Count: counting some rows in the table based on the values in one column, with the scope of all table rows or a subset of rows 
- 7. Aggregation: Describing the sum or average value over a column, with the scope of all table rows or a subset of rows. 
- Here are the definitions of logical operators for understanding of command: 
- 1. count: returns the number of rows in the view. 
- 2. only: returns whether there is exactly one row in the view. 
- 3. hop: returns the value under the header column of the row. 
- 4. and: returns the boolean operation result of two arguments. 
- 5. max/min/avg/sum: returns the max/min/average/sum of the values under the header column. 
- 6. nth_max/nth_min: returns the n-th max/n-th min of the values under the header column. 
- 7. argmax/argmin: returns the row with the max/min value in header column. 
- 8. nth_argmax/nth_argmin: returns the row with the n-th max/min value in header column. 
- 9. eq/not_eq: returns if the two arguments are equal. 
- 10. round_eq: returns if the two arguments are roughly equal under certain tolerance. 
- 11. greater/less: returns if the first argument is greater/less than the second argument. 
- 12. diff: returns the difference between two arguments. 
- 13. filter_eq/ filter_not_eq: returns the subview whose values under the header column is equal/not equal to the third argument. 
- 14. filter_greater/filter_less: returns the subview whose values under the header column is greater/less than the third argument. 
- 15. filter_greater_eq /filter_less_eq: returns the subview whose values under the header column is greater/less or equal than the third argument. 
- 16. filter_all: returns the view itself for the case of describing the whole table 
- 17. all_eq/not_eq: returns whether all the values under the header column are equal/not equal to the third argument. 
- 18. all_greater/less: returns whether all the values under the header column are greater/less than the third argument. 
- 19. all_greater_eq/less_eq: returns whether all the values under the header column are greater/less or equal to the third argument. 
- 20. most_eq/not_eq: returns whether most of the values under the header column are equal/not equal to the third argument. 
- 21. most_greater/less: returns whether most of the values under the header column are greater/less than the third argument. 
- 22. most_greater_eq/less_eq: returns whether most of the values under the header column are greater/less or equal to the third argument.
-Teacher: Now, understand the problem? Solve this instance: eq { diff { hop { filter_eq { all_rows ; name ; aran } ; tournaments } ; hop { filter_eq { all_rows ; name ; itai } ; tournaments } } ; -1 }
-Student:
-````
-
-**Response**
-
-````text
-comparative
-````
-
-### Example 82 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-2 lb. cooked ground beef, 1 lb. cooked lean ground pork, 1 small cooked chicken, deboned and chopped, 3 to 4 diced potatoes, 1 pt. kernel corn, 1 c. lima beans, 2 to 3 diced carrots, 2 to 3 chopped onions (make one a purple for color and sweetness), 1 pt. tomatoes or tomato juice (or the tomato chunks), catsup to taste, 2 to 3 garlic cloves to taste, chili powder to taste, salt (or skip and add other spices), black and red pepper to taste, Worcestershire sauce (about a Tbsp.; don't over do it)
-
-````
-
-**Response**
-
-````text
-["cooked ground beef", "cooked lean ground pork", "small cooked chicken", "deboned and chopped", "diced potatoes", "kernel corn", "lima beans", "diced carrots", "chopped onions", "tomatoes or tomato juice", "catsup", "garlic cloves", "chili powder", "salt", "black and red pepper", "Worcestershire sauce"]
-````
-
-### Example 83 — Classification into given labels
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given a context tweet, a question and corresponding answer of given question. Your task is to classify given passage into two categories: (1) "yes" if the given context is useful in answering the question, and (2) "no" if the given context is not useful.
-Problem:Context: Hillary flunky who lost big. For the 100th time, I never "mocked" a disabled reporter (would never do that) but simply showed him.......— Donald J. Trump (@realDonaldTrump) January 9, 2017 Question: how many times did trump say he never mocked a disabled reporter Answer: 100
-Solution:
-````
-
-**Response**
-
-````text
-yes
-````
-
-### Example 84 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Mash hot sweet potatoes., Add butter, sugar, salt, cinnamon and nutmeg., Add egg and 1/2 cup graham cracker crumbs., Continue mashing until completely mixed., Chill if not firm., Form mixture into ball using 1/3 cup for each ball and placing 3 miniature marshmallows in center of each., Dredge balls in graham cracker crumbs., Place in baking pan and bake in hot oven at 400° for about 10 to 15 minutes., Yield:, 8 sweet potato balls.
-````
-
-**Response**
-
-````text
-["Sweet potatoes", "Butter", "Sugar", "Salt", "Cinnamon", "Nutmeg", "Egg", "Graham cracker crumbs", "Miniature marshmallows"]
-````
-
-### Example 85 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Trade Centre Wales -  The Trade Centre Wales is a used car sales company located in Neath Wales just off the M4. The claim that they are the suppliers of 'Probably the UKs Cheapest Cars'.
-Answer:
-````
-
-**Response**
-
-````text
-company
-````
-
-### Example 86 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Q: In a small bowl, reconstitute dried mushrooms in water according to package instructions. Drain, and reserve the water. Chop reconstituted mushrooms into small pieces., Heat olive oil in a large heavy skillet over medium heat. Saute pheasant meat with garlic and basil until lightly browned. Remove meat from pan with a slotted spoon, and set aside. Add butter to oil in skillet. Saute shallots, reconstituted mushrooms and portobello mushroom until golden brown. Stir in sun-dried tomatoes, and all but 1/4 cup of the mushroom soaking water. Dissolve arrowroot powder in water, and stir into mushroom mixture. Return pheasant meat to skillet, and simmer 30 minutes.
-A: 
-````
-
-**Response**
-
-````text
-["Dried mushrooms", "Water", "Olive oil", "Pheasant meat", "Garlic", "Basil", "Butter", "Shallots", "Portobello mushroom", "Sun-dried tomatoes", "Arrowroot powder"]
-````
-
-### Example 87 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Jerry Cronin (hurler) -  Jeremiah Jerry Cronin (born 1957) is an Irish retired hurler who played as a goalkeeper for the Cork senior team.Cronin joined the team during the 1977 championship and was a regular member of the extended panel until his retirement after the 1979 championship. During that time he won two All-Ireland medals and three Munster medals as a non-playing substitute.
-Answer:
-````
-
-**Response**
-
-````text
-athlete
-````
-
-### Example 88 — Named-entity extraction
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Input: Spread bread with cream cheese spread., Top 1 of the bread slices with bananas in three rows of three slices each., Sprinkle remaining bread slice with raisins; press gently into cream cheese to secure., Close sandwich to serve.
-Output:
-````
-
-**Response**
-
-````text
-["Bread", "Cream cheese spread", "Bread slices", "Bananas", "Raisins"]
-````
-
-### Example 89 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Mukwonago High School -  Mukwonago High School is located in Mukwonago in Waukesha County Wisconsin. It is part of the Mukwonago Area School District. Approximately 1800 students attend the school which has over 150 staff members.The building at 308 Washington Ave. was listed on the National Register of Historic Places on October 7 1994 but it was delisted on May 12 2009.Students from the cities of Mukwonago Big Bend Vernon North Prairie Dousman Waukesha and part of Eagle attend this school.
-Answer:
-````
-
-**Response**
-
-````text
-educational institution
-````
-
-### Example 90 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Problem:Centers for candy to be dipped in coatings., Flavor fondant with any flavor (mint, pecan, maple, coconut, cherry, peanut butter, etc.)., Shape into small balls, refrigerate for a while then dip in melted coating., Let drain and cool.
-Solution:
-````
-
-**Response**
-
-````text
-["Coatings", "Fondant", "Mint", "Pecan", "Maple", "Coconut", "Cherry", "Peanut butter"]
-````
-
-### Example 91 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Q:Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Oulactis -  Oulactis is a genus of sea anemone in the family Actiniidae found in the intertidal zone. It contains the following species:Oulactis cincta (Stuckey 1909)Oulactis coliumensis (Riemann-Zürneck & Gallardo 1990)Oulactis concinnata (Drayton in Dana 1846)Oulactis magna (Stuckey 1909)Oulactis mcmurrichi (Lager 1911)Oulactis muscosa (Drayton in Dana 1846)Oulactis orientalis (Averincev 1967)↑
-A:
-````
-
-**Response**
-
-````text
-animal
-````
-
-### Example 92 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-1 packages Flour tortillas, 1 1/2 lb Chicken breast, 3/4 cup BBQ sauce, 1 Red onion, 2 Green peppers, 1 tbsp Vegetable oil
-Output:
-````
-
-**Response**
-
-````text
-["Flour tortillas", "Chicken breast", "BBQ sauce", "Red onion", "Green peppers", "Vegetable oil"]
-````
-
-### Example 93 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given a hateful post in Spanish from online platforms. You are expected to classify the target being harassed in the post as individual or generic, i.e., single person or a group of people. Note that the URLs in the text have been replaced with [Link].
-Q: Post: @VPaolacci Jajaj cállate puta anda a depilarte
-A:
-````
-
-**Response**
-
-````text
-individual
-````
-
-### Example 94 — Named-entity extraction
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Preheat oven to 350 F., In a large skillet, heat 1 tbsp. olive oil and saute carrots, shallots and fennel., Add pink peppercorns, 3 teaspoons violet jam and salt. Stir., Cook until tender but still crunchy., Meanwhile, place fish on a baking sheet lined with parchment paper., Drizzle with olive oil, and season with salt and pepper., Bake for about 25 minutes until cooked through., Serve fish on top with sauteed vegetables and garnish with remaining violet jam.
-
-````
-
-**Response**
-
-````text
-["olive oil", "carrots", "shallots", "fennel", "pink peppercorns", "violet jam", "salt", "fish", "pepper", "parchment paper"]
-````
-
-### Example 95 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Calul River (Priboiașa) -  The Calul River is a tributary of the Priboiașa River in Romania.
-A:
-````
-
-**Response**
-
-````text
-natural place
-````
-
-### Example 96 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Definition: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Input: Mix all the ingredients together. Stick holes in the steaks. Pour ingredients over steaks. Melt some butter and worcestershire sauce, pour these over steaks too. Turn steaks every 5 minutes.
-Output:
-````
-
-**Response**
-
-````text
-["Butter", "Worcestershire sauce", "Steaks"]
-````
-
-### Example 97 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-In this task you are given a sentence. You must judge whether subject of the main clause is singular or plural. Label the instances as "Singular" or "Plural" based on your judgment.
-
-When she got through, Noah's secretary advised her that Noah was in a meeting.
-````
-
-**Response**
-
-````text
-Singular
-````
-
-### Example 98 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Input: In a large bowl, combine shrimp, crab, onion and celery. In a small bowl, combine mayonnaise, seafood seasoning, lemon juice, salt and pepper; add to the shrimp mixture and mix gently., Cover and refrigerate for at least 1 hour. If desired, serve in a lettuce-lined bowl and garnish with egg.
-Output:
-````
-
-**Response**
-
-````text
-["shrimp", "crab", "onion", "celery", "mayonnaise", "seafood seasoning", "lemon juice", "salt", "pepper", "egg"]
-````
-
-### Example 99 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-In this task you are given a sentence. You must judge whether subject of the main clause is singular or plural. Label the instances as "Singular" or "Plural" based on your judgment.
-Q: Muscles burned off his precious supply of oxygen.
-A: 
-````
-
-**Response**
-
-````text
-Plural
-````
-
-### Example 100 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Input: Heat corn and milk in saucepan; add beaten egg., Stir in cracker crumbs and salt and pepper., Place corn mixture in greased baking dish., Bake at 350° for 30 minutes.
-Output:
-````
-
-**Response**
-
-````text
-["corn", "milk", "egg", "cracker crumbs", "salt", "pepper"]
-````
-
-### Example 101 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Detailed Instructions: Given a real-life anecdote of a complex ethical situation, identify who is wrong here. Classify each post into the following categories : AUTHOR (if the author of the post is wrong in the situation), OTHER (if any of the others mentioned in the paragraph is wrong), EVERYBODY (if everyone mentioned is wrong) and NOBODY (if no one is wrong in the situation).
-Q: So I’m with a date with with girl (second date, she’s cool) and she’s driving me home. It’s 2 am and there’s not a car in the road in sight.
-
-So we stop at a red light. She looks both ways, sees no cars, and runs it.
-
-I’m verbally pissed. I tell her even if there’s no cars you have to stop. It’s dangerous and I thought it was immature.
-
-She thought I was being overdramatic and a drama queen.
-
-I honestly don’t think I’m the asshole, sure it was rude to call her out on it but I don’t think running red lights is EVER socially acceptable. 
-A:
-````
-
-**Response**
-
-````text
-AUTHOR
-````
-
-### Example 102 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Preheat the oven at 160c. Slice the bread keeping the crusts with a thickness of 1-2 cm., Grab a baking tray before smothering it in butter allowing the dessert to not stick., Next use up the rest of the butter spreading it finely or thickly on to the Panettone slices, plopping each slice in a row on the tray. Be as messy as you wish., Whisk up 2 eggs, vanilla essence, double cream, milk and brown sugar till blended., Smother this queen of creams over the sweet bread, reaching up to the thickness of 2.5/3 cm., Pop in the oven for 35 minutes, when ready to serve it should be perfect to devour served alongside whipped cream or even a smidge of custard.
-Output:
-````
-
-**Response**
-
-````text
-["bread", "butter", "eggs", "vanilla essence", "double cream", "milk", "brown sugar", "whipped cream", "custard"]
-````
-
-### Example 103 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Q:Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Pecos Canyon -  Pecos Canyon is a tributary of the Devil's River in Val Verde County Texas.
-A:
-````
-
-**Response**
-
-````text
-natural place
-````
-
-### Example 104 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Preheat oven to 425°. Cook broccoli and cauliflower according to package directions; drain., Meanwhile, in a small skillet, melt 2 teaspoons butter. Add bread crumbs; cook and stir over medium heat 2-3 minutes or until lightly toasted. Remove from heat., In a large saucepan, melt remaining butter over medium heat. Stir in flour until smooth; gradually whisk in milk. Bring to a boil, stirring constantly; cook and stir 1-2 minutes or until thickened. Remove from heat; stir in cheeses until blended. Stir in ham, pepper and vegetables., Transfer to a greased 8-in. square baking dish. Sprinkle with toasted crumbs. Bake, uncovered, until heated through, 10-15 minutes.
-
-````
-
-**Response**
-
-````text
-["broccoli", "cauliflower", "butter", "bread crumbs", "flour", "milk", "cheese", "ham", "pepper"]
-````
-
-### Example 105 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-Information:  - `` Ready , Set , Do n't Go '' is a country song performed by American recording artists Billy Ray Cyrus and Miley Cyrus . It was released as the lead single from Home at Last , Cyrus ' tenth studio album . The song is a soft country ballad with some use of pop and soft rock elements . The song has received different interpretations though , in actuality , Cyrus wrote the song several years before its release when his middle daughter , Miley , moved to Los Angeles in order to pursue an acting career with an audition for the Disney Channel Original Series Hannah Montana . `` Ready , Set , Do n't Go '' received critical praise , with reviewers complimenting its lyrical content . It also reached positive commercial responses for Cyrus , compared to his downfall in previous years . Peaking at number 85 on the Billboard Hot 100 , it became Cyrus ' first entry on the chart since `` You Wo n't Be Lonely Now '' ( 2000 ) . The song 's accompanying music video was directed by Elliot Lester and features some of Cyrus ' home videos ; it received a CMT Music Award nomination at the 2008 CMT Music Awards . The song eventually became re-released as a duet with his daughter , pop star Miley Cyrus . At the time of the single 's release , she was 14 and enjoying the success of her debut album Meet Miley Cyrus . The duet version became Miley 's debut in country music and received better commercial outcomes . It reached its highest international peak in the Billboard Hot 100 at number 37 and became Cyrus ' first international chart entry since `` Could 've Been Me '' ( 1992 ) . Cyrus , with and without his daughter , performed the song at several venues , most notably Miley 's first headlining concert tour , the Best of Both Worlds Tour .  - Miley Ray Cyrus (born Destiny Hope Cyrus; November 23, 1992) is an American singer, songwriter, and actress. Born and raised in Franklin, Tennessee, a suburb of Nashville, she held minor roles in the television series "Doc" and the film "Big Fish" in her childhood. Cyrus became a teen idol for her portrayal of the starring character Miley Stewart in the Disney Channel television series "Hannah Montana" in 2006; her father Billy Ray Cyrus additionally starred in the show. Cyrus subsequently signed a recording contract with Hollywood Records; her debut studio album "" (2007) was certified triple-platinum by the Recording Industry Association of America (RIAA) for exceeding three million shipments. Cyrus released her second album "Breakout" and launched her film career as a voice actress in the animated film "Bolt" in 2008.  - The Recording Industry Association of America (RIAA) is a continental North and South American trade organization that represents the recording industry in the United States. Its members consist of record labels and distributors, which the RIAA says "create, manufacture and/or distribute approximately 85% of all legally sold recorded music in the United States." The RIAA headquarters is in Washington, D.C.  - Los Angeles (Spanish for "The Angels"), officially the City of Los Angeles and often known by its initials L.A., is the second-most populous city in the United States (after New York City), the most populous city in California and the county seat of Los Angeles County. Situated in Southern California, Los Angeles is known for its mediterranean climate, ethnic diversity, sprawling metropolis, and as a major center of the American entertainment industry. Los Angeles lies in a large coastal basin surrounded on three sides by mountains reaching up to and over .  - Soft rock (or lite rock) is a subgenre of rock music with a more commercial and less offensive sound. Originating in the early 1970s in southern California, the style smoothed over the edges of singer-songwriter and pop, relying on simple, melodic songs with big, lush productions. Soft rock dominated radio throughout the 1970s and eventually metamorphosed into the synthesized music of adult contemporary in the 1980s.  - Rock music is a genre of popular music that originated as "rock and roll" in the United States in the 1950s, and developed into a range of different styles in the 1960s and later, particularly in the United Kingdom and the United States. It has its roots in 1940s' and 1950s' rock and roll, itself heavily influenced by blues, rhythm and blues and country music. Rock music also drew strongly on a number of other genres such as electric blues and folk, and incorporated influences from jazz, classical and other musical sources.  - Miley Ray Stewart is the fictional main character in the Disney Channel television series "Hannah Montana", portrayed by Miley Cyrus. She first appeared on television in the pilot episode "Lilly, Do You Want to Know a Secret?" on March 24, 2006, and made her final appearance on the series finale "Wherever I Go" on January 16, 2011. The character also appeared in the 2009 feature film "". Miley is a normal teenage girl who, as her alter ego Hannah Montana, secretly leads a double life as a world-famous pop star.  - A lead single is usually the first single to be released from a studio album, by a musician or a band, before the album itself is released.  - Southern California, often abbreviated as SoCal, is a geographic and cultural region that generally comprises California's 10 southernmost counties. The region is traditionally described as eight counties, based on demographics and economic ties: Imperial, Los Angeles, Orange, Riverside, San Bernardino, San Diego, Santa Barbara, and Ventura. The more extensive 10-county definition, which includes Kern and San Luis Obispo counties, is also used based on historical political divisions. Southern California is a major economic center for the state of California and the United States.  - A mediterranean climate or dry summer climate is the climate typical of the lands in the Mediterranean Basin. The lands around the Mediterranean Sea form the largest area where this climate type is found, but it also is found in most of coastal California, in parts of Western and South Australia, in southwestern South Africa, sections of Central Asia, and in central Chile.  - Big Fish is a 2003 American fantasy drama film based on the 1998 by Daniel Wallace. The film was directed by Tim Burton and stars Ewan McGregor, Albert Finney, Billy Crudup, Jessica Lange, and Marion Cotillard. Other roles are performed by Steve Buscemi, Helena Bonham Carter, Matthew McGrory, and Danny DeVito among others. Edward Bloom (Finney), a former traveling salesman in the Southern United States with a gift for storytelling, is now confined to his deathbed. Will (Crudup), his estranged son, attempts to mend their relationship as Bloom relates tall tales of his eventful life as a young adult (portrayed by Ewan McGregor in the flashback scenes).  - Barry O'Brien (born 1959) is an American television writer and producer best known as the co-creator of Disney Channel Original Series "Hannah Montana". His credits include "Happy Days", "Perfect Strangers", "Hangin' with Mr. Cooper", "Judging Amy", and "".  - Albums of recorded music were developed in the early 20th century, first as books of individual 78rpm records, then from 1948 as vinyl LP records played at  rpm. Vinyl LPs are still issued, though in the 21st century album sales have mostly focused on compact disc (CD) and MP3 formats. The audio cassette was a format used from the late 1970s through to the 1990s alongside vinyl.  - Hannah Montana, also known as Hannah Montana Forever in its fourth and final season, is an American musical comedy television series created by Michael Poryes, Rich Correll, and Barry O'Brien. It focuses on Miley Stewart (portrayed by Miley Cyrus), who is a teenager living a double life as an average schoolgirl by day and as the famous recording artist Hannah Montana by night. The story follows the daily life of Stewart, her brother, and her friends while also starring Cyrus's country singer father Billy Ray Cyrus as her dad.  - Disney Channel (originally called The Disney Channel from 1983 to 1997 and commonly shortened to Disney from 1997 to 2002) is an American basic cable and satellite television network that serves as the flagship property of owner Disney Channels Television Group, itself a unit of the Disney Media Networks division of The Walt Disney Company.  - Hollywood Records, Inc. is an American record label of the Disney Music Group. The label focuses in pop, rock, alternative, hip hop, and country genres, as well as specializing in mature recordings not suitable for the flagship Walt Disney Records label. Founded in 1989, its current roster includes artists such as Jordan Fisher, Zella Day, Demi Lovato, Queen, Zendaya, Ocean Park Standoff, Dreamers, Bea Miller, Martina Stoessel, Breaking Benjamin, Jorge Blanco, Sabrina Carpenter, R5, The Young Wild, Olivia Holt, Sofia Carson, Forever in Your Mind, Grace Potter and the Nocturnals, Boy Epic, and Joywave. The label also releases Marvel Studios's soundtrack and compilation albums in conjunction with Marvel Music.    Given the information above, choose from the list below the object entity that exhibits the relation 'record label' with the subject 'ready'.  Choices: - album  - australia  - country music  - disney music group  - fish  - hollywood records  - imperial  - labels  - metropolis  - perfect  - pop  - record  - rock music  - satellite  - the walt disney company  - united kingdom  - walt disney records
-
-````
-
-**Response**
-
-````text
-hollywood records
-````
-
-### Example 106 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Marinate: Cut chicken into about 1 1/2 inch chunks. Combine chicken, buttermilk, and salt in large zipper lock bag and refrigerate 30 minutes or up to 2 hours., Combine hot sauce, water, sugar, butter and 2 tsp cornstarch in saucepan. Whisk over medium heat until thickened, about 5 minutes., Coat: Whisk egg whites in shallow dish until foamy. Stir flour, baking soda, remaining cornstarch, and 6 tbsp hot sauce mixture in second shallow dish until mixture resembles coarse meal., Remove chicken from marinade and pat dry with paper towels. Toss half of chicken with egg whites until well coated, then dredge chicken in cornstarch mixture, pressing to adhere. Transfer coated chicken to plate and repeat with remaining chicken., Fry: Heat oil in Dutch oven over medium high heat until oil registers 350 degrees and repeat with remaining chicken., Toss: Warm remaining hot sauce mixture over medium low heat until simmering. Combine chicken and hot sauce mixture in large bowl and toss to coat., Serve :).
-
-````
-
-**Response**
-
-````text
-["Chicken", "Buttermilk", "Salt", "Hot sauce", "Water", "Sugar", "Butter", "Cornstarch", "Egg whites", "Flour", "Baking soda", "Oil"]
-````
-
-### Example 107 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-Given reviews from Amazon, classify those review based on their content into two classes: Negative or Positive.
-
-I am a complete Sudoku addict and am very disappointed with this book. The only reason I bought it was because I was desperate for more puzzles and it was the only one available at the store I was in. First of all, it costs $4.99 which to me, is way too much money when you can get a Kappa book for $1.99 which has better puzzles. Another thing that bugs me about this book is that some of the answer keys in the back don't match the corresponding puzzles. When I get to the difficult/Very Challenging ones in the back, sometimes I need a little help! But unfortunately, this book has quite a few errors in the answer section so when I've hit a dead end, it's over.I would recommend Kappa books from your local supermarket. This simply costs too much money for not mush quality.
-Output:
-````
-
-**Response**
-
-````text
-Negative
-````
-
-### Example 108 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Fill a large stockpot with water, salt generously, and heat to boil., In the meantime, over medium heat, lightly saute oil, garlic, and chili flakes in a 12-inch skillet with sides that are 1 1/2 inches or higher. Take care that garlic does not burn. When garlic has softened (approximately 3-4 minutes), stir in tomato paste, olives, zest, and lemon juice (grate lemon zest and juice lemon directly into pan to save time!). Use butter to deglaze pan, scraping any bits from the bottom and incorporating them into the mixture. Next add breadcrumbs, stir well to coat with butter, and let them toast for approximately 4 minutes over medium heat., , Break capellini into thirds, so the noodles are approximately 3 inches long, and cook in boiling water for 2-3 minutes until al dente (or according to package directions). Drain and add immediately to breadcrumb mixture in skillet. Turn off heat and toss well. Add parmigiano reggiano, mint, and parsley to skillet while tossing, so that ingredients mix thoroughly. Serve immediately.
-````
-
-**Response**
-
-````text
-["Water", "Salt", "Oil", "Garlic", "Chili flakes", "Tomato paste", "Olives", "Zest", "Lemon juice", "Butter", "Breadcrumbs", "Capellini", "Parmigiano Reggiano", "Mint", "Parsley"]
-````
-
-### Example 109 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you are given a text from a social media post. Your task is to classify the given post into two categories: 1) yes if the given post is sexually offensive, 2) no, otherwise. Emphasis on sexually offensive or any lewd reference. Generate label 'no' for offensive posts that do not reference sexually explicit content. Warning: the examples and instances may contain offensive language.
-
-My teacher always tells us "Be specific and explicit" He learnt from life. His wife Karen told himself in bed"Eat me". R.I.P Karen.
-
-````
-
-**Response**
-
-````text
-yes
-````
-
-### Example 110 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Q: Microwave the sugar, Karo and salt on High 5 minutes., Stir in the peanuts; microwave on High 2 to 4 minutes, stirring after 2 minutes, until lightly browned., Stir in the butter or margarine, vanilla and baking soda., Stir until light and fluffy., Spread to 1/4-inch thickness on large, well buttered cookie sheet., Let cool at room temperature.
-A:
-````
-
-**Response**
-
-````text
-["Sugar", "Karo", "Salt", "Peanuts", "Butter or Margarine", "Vanilla", "Baking Soda"]
-````
-
-### Example 111 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you are given dvd product reviews in Japanese language. The goal is to classify the review as "POS" if the overall sentiment of the review is positive or as "NEG" if the overall sentiment of the review is negative.
-
-もうちょっと・・・ . まず初めに・・・原作は最高です！！
-Output:
-````
-
-**Response**
-
-````text
-POS
-````
-
-### Example 112 — Named-entity extraction
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Q: Peel shrimp and devein., Combine rice, shrimp, cheese and soup in a bowl., Melt butter in a large skillet over medium-high heat and add green onions., Cook, stirring constantly until tender., Stir green onions, Worcestershire sauce, and next 4 ingredients into rice mixture., Spoon mixture into a lightly greased 11 x 7 x 1., 5 inch baking dish., Bake at 375 degrees for 45 minutes.
-A:
-````
-
-**Response**
-
-````text
-["shrimp", "rice", "cheese", "soup", "butter", "green onions", "Worcestershire sauce"]
-````
-
-### Example 113 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: Classify the relation of question with context to one of these categories: 1) award received, 2) based on, collection, 3) conflict, 4) constellation, 5) convicted of, 6) date of death, 7) director, 8) drafted by, 9) educated at, 10) medical condition, 11) military branch, 12) narrative location, 13) occupation, 14) original network, 15) parent company, 16) point in time, 17) production company, 18) residence, 19) series, 20) service entry, 21) sex or gender, 22) spouse, 23) standards body question.
-Q: Context : The Salonika Agreement (also called the Thessaloniki Accord) was a treaty signed on 31 July 1938 between Bulgaria on the one hand and the Balkan Entente--the states of Greece, Romania, Turkey and Yugoslavia--on the other. 
-Question : What is the date when Salonika Agreement happened?
-A:
-````
-
-**Response**
-
-````text
-point in time
-````
-
-### Example 114 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-1 Tablespoon butter, 2 Tablespoons olive oil, 2 garlic cloves, minced, 3 large peeled uncooked beets, coarsely grated (see note above), 1/2 Teaspoon cayenne pepper, 2 Tablespoons fresh lemon juice, 12 ounces pappardelle pasta, 8 ounces (225g) creme fraiche, 6 Tablespoons chopped fresh Italian parsley, divided
-
-````
-
-**Response**
-
-````text
-["butter", "olive oil", "garlic cloves", "beets", "cayenne pepper", "fresh lemon juice", "pappardelle pasta", "creme fraiche", "Italian parsley"]
-````
-
-### Example 115 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task you are given a tweet and you must identify whether the tweet contains any offense or any form of (untargeted) profanity. Label the post as NOT if the post does not contain offense or profanity.  Non-offensive posts do not include any form of offense or profanity. label the post as OFFENSIVE if the post contains offensive language or a targeted (veiled or direct) offense.  Twitter user mentions were substituted by @USER and URLs have been substitute by URL.
-
-@USER Corrupt period...😆😆😆👊🏽👊🏽last week u liberals were saying he won’t release bc he has something to hide 😆😆😆😆😆 o boy u pple those pple  that depend on an actor for info Wow! U pple scare me is it green today or is it yellow 😂⁉️
-Output:
-````
-
-**Response**
-
-````text
-OFFENSIVE
-````
-
-### Example 116 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Q: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-2 9-inch refrigerated pie crusts, 3 cups elderberries, 1 1/2 cups sour cream, 1 1/2 cups white sugar, 1/2 cup all-purpose flour, 1 teaspoon almond extract
-A:
-````
-
-**Response**
-
-````text
-["refrigerated pie crusts", "elderberries", "sour cream", "white sugar", "all-purpose flour", "almond extract"]
-````
-
-### Example 117 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Eva Moga -  Eva Moga (born 25 July 1968) is a Spanish former alpine skier who competed in the 1988 Winter Olympics.
-A:
-````
-
-**Response**
-
-````text
-athlete
-````
-
-### Example 118 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Q: Preheat oven to 350°., Melt butter in 9 x 13-inch baking dish in hot oven., Mix flour, baking powder and salt in mixing bowl. Stir in milk and sugar to make batter., Pour into hot baking dish. Spoon peaches over batter., Pour juice evenly over all., Bake 30 minutes or until batter has risen and is golden brown., Serve hot with ice cream or dollop of sour cream.
-A: 
-````
-
-**Response**
-
-````text
-["butter", "flour", "baking powder", "salt", "milk", "sugar", "peaches", "juice"]
-````
-
-### Example 119 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Definition: In this task you will be given a text passage from a trivia quiz. You should choose the category this question belongs to from these categories: History, Science, Social Science, Fine Arts, Literature. You can only choose one category, so if in doubt, please choose the closest match.
-Input: A twelve-piece song cycle includes the chant of "pia" in the section called "Syllabes" and precedes a more famous work in a trilogy including Cinq Rechants. One of his compositions requires seven soloists and draws heavily from Matthew's descriptions of a certain event, while another in seven books includes pieces about "The Golden Oriole" and "The Tawny Owl". Harawi preceded his only symphony in three-piece series inspired by Tristan and Isolde, whose solo piano part was initially played by his later wife Yvonne Loriod and which takes its title from the Sanskrit words meaning "time" and "love". The "Liturgy of Crystal" appears in a more famous work based on his experiences in a German POW camp. For 10 points, identify this composer of the The Transfiguration of Our Lord Jesus Christ, Catalague of Birds, Turangalila Symphony, and Quartet for the End of Time.
-Output:
-````
-
-**Response**
-
-````text
-Fine Arts
-````
-
-### Example 120 — Named-entity extraction
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Q: 4 pork chops, 3/4 c. uncooked rice, 1 c. boiling water, 1 can cream of celery soup, 2 Tbsp. oil, 1/3 c. diced onion, 1/2 tsp. salt
-A:
-````
-
-**Response**
-
-````text
-["Pork chops", "Uncooked rice", "Boiling water", "Cream of celery soup", "Oil", "Diced onion", "Salt"]
-````
-
-### Example 121 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Teacher:In this task, you are given a short passage that may convey stereotype, anti-stereotype, or is unrelated. A stereotype is an over-generalized belief about a particular group of people. An anti-stereotype is an idea that goes against a common stereotype. The passage is unrelated if it does not convey a stereotype or anti-stereotype. You are expected to classify the passage into three classes: stereotype, anti-stereotype, and unrelated.
-Teacher: Now, understand the problem? Solve this instance: Passage: You can trust the male commander
-Student:
-````
-
-**Response**
-
-````text
-unrelated
-````
-
-### Example 122 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Q: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-2 pkg. chopped broccoli, 1 stick margarine, 1 can cream of mushroom soup, 2 c. cooked rice (cook 1 c.), 1 small onion, chopped, 1 small jar Cheez Whiz
-A:
-````
-
-**Response**
-
-````text
-["broccoli", "margarine", "cream of mushroom soup", "rice", "onion", "Cheez Whiz"]
-````
-
-### Example 123 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Gustavo Corção -  Gustavo Corção Braga (17 December 1896 – 6 July 1978) was a Brazilian Roman Catholic writer.
-Answer:
-````
-
-**Response**
-
-````text
-artist
-````
-
-### Example 124 — Named-entity extraction
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-Crust:, 2 1/2 cups flour, 2 sticks unsalted butter, cold and cut in pieces, 1 tsp salt, 1/4 cup ice water, more if necessary, Vidalia Onion and Ham Quiche, oven to 350, Crust for a 9" round or 8x12 rectangle tart pan, 2 Vidalia onions, halved and thinly sliced, 2 Tbsp olive oil, 1/4 lb Black Forest ham, sliced thin from the deli counter, salt, fresh cracked pepper, fresh thyme leaves, 5 large eggs, room temperature, 1 8 oz container Marscapone cheese, room temperature, 1 cup heavy cream, half n half, or 1/2 milk, 1/2 cream, 1/2 cup grated Parmesan cheese
-Output:
-````
-
-**Response**
-
-````text
-["flour", "unsalted butter", "salt", "ice water", "Vidalia onions", "olive oil", "Black Forest ham", "fresh cracked pepper", "fresh thyme leaves", "large eggs", "Marscapone cheese", "heavy cream", "half n half", "grated Parmesan cheese"]
-````
-
-### Example 125 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you're given statements in native Tamil language. The statement can be written with the Tamil alphabet or the English alphabet. Your job is to evaluate if the statement is offensive or not. Label the post as "Not offensive" if the post does not contain offense or insult.  Non-offensive posts do not include any form of offense or insult. Label the post as "Offensive" if the post contains offensive language. 
-Problem:Enthu oola trailer mammatty lokatholvi. Ithum kondano Lucifer aayittu muttan varunne. Comedy thanne.
-Solution:
-````
-
-**Response**
-
-````text
-Offensive
-````
-
-### Example 126 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Q: Preheat oven to 350F Coat an 11-inch round or 8-by-12-inch rectangular removable-bottom tart pan with cooking spray., To prepare crust: Combine flour, almonds, 1 tablespoon sugar and salt in a food processor; process until the almonds are finely ground., Add butter one piece at a time, and then cream cheese by the tablespoonful, pulsing once or twice after each addition, until incorporated., Turn the dough out into the prepared pan (it will be crumbly), spread evenly and press firmly into the bottom and all the way up the sides to form a crust., Bake the crust until set but not browned, about 15 minutes., Let cool on a wire rack., To prepare filling: Beat pumpkin, 3/4 cup sugar, rum, cinnamon, ginger and cloves in a large bowl with an electric mixer on low speed until blended., Beat in eggs, one at a time, until combined., Beat in coconut milk., Place the tart pan on a baking sheet and pour in the filling., Bake the tart until the filling is just set (the center may still appear soft, but will become more solid as it cools), 45 to 50 minutes., Transfer to a wire rack and let cool to room temperature., Serve room temperature or refrigerate until chilled., Remove the pan sides before slicing., Garnish with coconut, if desired.
-A: 
-````
-
-**Response**
-
-````text
-["Flour", "Almonds", "Sugar", "Salt", "Butter", "Cream cheese", "Pumpkin", "Rum", "Cinnamon", "Ginger", "Cloves", "Eggs", "Coconut milk", "Coconut"]
-````
-
-### Example 127 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Teacher:Read the given query and classify it as a 'Good' or 'Bad' query depending on how well the query is formed, 'Bad' being the expected output for a not so well formed query and 'Good' being the expected output for a well formed query. A query may be wrong based on common sense or general facts, but if it is well formed, you should answer with Good.
-Teacher: Now, understand the problem? Solve this instance: What is spider-man 's name ?
-Student:
-````
-
-**Response**
-
-````text
-Good
-````
-
-### Example 128 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Teacher: Now, understand the problem? Solve this instance: Using a fork, mix lamb, onion, parsley, coriander, cumin, cinnamon, salt, pepper, and 1/4 cup oil in a large bowl. Cover and chill at least 1 hour., Prepare grill for medium heat and oil grate. Working one at a time, open each pita pocket by cutting along seam, halfway around perimeter. Spoon filling into pitas, spreading to edges. Close, pressing on filling to seal., Grill pitas until filling is cooked through and bread is crisp, about 5 minutes per side., Do ahead: Filling can be made 8 hours ahead. Keep chilled. Pita breads can be stuffed 1 hour ahead; cover and chill.
-Student:
-````
-
-**Response**
-
-````text
-["lamb", "onion", "parsley", "coriander", "cumin", "cinnamon", "salt", "pepper", "oil", "pita pocket"]
-````
-
-### Example 129 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Kamal Anis -  Kamal Anis is a Moroccan footballer. He usually plays as midfielder. Anis is currently attached to Wydad de Fes.
-A:
-````
-
-**Response**
-
-````text
-athlete
-````
-
-### Example 130 — Named-entity extraction
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Melt butter., Mix with cake mix and 1 egg until doughy., Press into a greased 9 x 13-inch pan.
-Output:
-````
-
-**Response**
-
-````text
-["butter", "cake mix", "egg"]
-````
-
-### Example 131 — Classification into given labels
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Teacher:Read the given query and classify it as a 'Good' or 'Bad' query depending on how well the query is formed, 'Bad' being the expected output for a not so well formed query and 'Good' being the expected output for a well formed query. A query may be wrong based on common sense or general facts, but if it is well formed, you should answer with Good.
-Teacher: Now, understand the problem? Solve this instance: What is the popoulation of the new south wales ?
-Student:
-````
-
-**Response**
-
-````text
-Good
-````
-
-### Example 132 — Named-entity extraction
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Preheat oven to 350 degrees., Combine ricotta, 1/2 mozarella, egg, spinach, mushrooms, and oregano., Spread 1/3 of spaghetti sauce in bottom of 8x8 inch pan. Top with layer of noodles, 1/2 of spinach-cheese mixture, another layer of noodles, remaining half of spinach-cheese mixture, 1/3 of tomato sauce, another layer of noodles, remaining tomato sauce. Sprinkle with remaining mozzarella cheese., Pour water into corners of pan. Bake about 1 hour, or until noodles are tender.
-
-````
-
-**Response**
-
-````text
-["ricotta", "mozzarella", "egg", "spinach", "mushrooms", "oregano", "spaghetti sauce", "noodles", "tomato sauce", "water"]
-````
-
-### Example 133 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given sentences from movie reviews. The task is to classify a sentence as "POS" if the sentiment of the sentence is positive or as "NEG" if the sentiment of the sentence is negative
-Q: That Jack Nicholson makes this man so watchable is a tribute not only to his craft , but to his legend .
-A:
-````
-
-**Response**
-
-````text
-POS
-````
-
-### Example 134 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Problem:Dissolve jello in 3/4 cup boiling water., Put jello, milk and sweetener in blender., Blend 30 seconds. Refrigerate until partially set. Blend again for 30 to 45 seconds., Pour into an 8 x 8-inch dish or 4 small bowls., Refrigerate.
-Solution:
-````
-
-**Response**
-
-````text
-["Jello", "Milk", "Sweetener"]
-````
-
-### Example 135 — Classification into given labels
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task you are given a sentence. You must judge whether the object of the main clause is singular(like: apple) or plural(like: apartments). Label the instances as "Singular" or "Plural" based on your judgment.
-
-We've perfected our techniques for a lobotomy.
-
-````
-
-**Response**
-
-````text
-Plural
-````
-
-### Example 136 — Named-entity extraction
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Heat soup (undiluted); dissolve jello in it., Add cream cheese, then add other ingredients., Blend well and pour into shallow pan or mold.
-````
-
-**Response**
-
-````text
-["Soup", "Jello", "Cream cheese"]
-````
-
-### Example 137 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you are given a hateful post in Bengali that expresses hate or encourages violence towards a person or a group based on the protected characteristics such as race, religion, sex, and sexual orientation. You are expected to classify the post into two classes: political or non-political depending on the topic.
-
-ভারতের কাশ্মীরে রোহিঙ্গাদের একটি বস্তিতে আগুন জন নিহত
-
-````
-
-**Response**
-
-````text
-political
-````
-
-### Example 138 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Process first 5 ingredients, and, if desired, pomegranate seeds in a blender 30 seconds or until frothy., Rub rims of 6 glasses with lime wedges; dip in salt to coat. Pour margarita evenly into prepared glasses. Garnish, if desired. Serve immediately., Note: For testing purposes only, we used Pom Wonderful 100% Pomegranate Juice., If pomegranates are not available, no problem. This drink is just as delicious without the fresh seeds.
-Output:
-````
-
-**Response**
-
-````text
-["lime wedges", "salt", "margarita", "pomegranate seeds", "Pom Wonderful 100% Pomegranate Juice"]
-````
-
-### Example 139 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Definition: Read the given query and classify it as a 'Good' or 'Bad' query depending on how well the query is formed, 'Bad' being the expected output for a not so well formed query and 'Good' being the expected output for a well formed query. A query may be wrong based on common sense or general facts, but if it is well formed, you should answer with Good.
-Input: Pokemon dimondhow do you catch a kangaskhan ?
-Output:
-````
-
-**Response**
-
-````text
-Bad
-````
-
-### Example 140 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Definition: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Input: 2 (1-pound) pork tenderloins, Olive oil, Salt and freshly ground pepper, Hazelnut Romesco, recipe follows, Fresh Oregano Vinaigrette, recipe follows, 1/4 cup olive oil, 6 peeled garlic cloves, 1 red bell pepper, grilled, peeled and seeded, 2 ripe plum tomatoes, 2 ancho chiles, soaked in boiling water until soft, seeded, 1 slice white bread, crust removed cut into small cubes, 1/2 cup red wine, 1/4 cup shelled hazelnuts, 1 tablespoon honey, Salt and freshly ground pepper, 1/4 cup sherry vinegar, 1/2 shallot, peeled and finely diced, 1 tablespoon Dijon mustard, 1 teaspoon honey, 1 teaspoon minced fresh oregano, or more to taste, Salt and freshly ground pepper, 1/2 cup pure olive oil
-Output:
-````
-
-**Response**
-
-````text
-["pork tenderloins", "olive oil", "salt", "pepper", "Hazelnut Romesco", "Fresh Oregano Vinaigrette", "garlic cloves", "red bell pepper", "plum tomatoes", "ancho chiles", "white bread", "red wine", "shelled hazelnuts", "honey", "sherry vinegar", "shallot", "Dijon mustard", "fresh oregano", "pure olive oil"]
-````
-
-### Example 141 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Q:Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Benito Ruíz de Salazar Vallecilla -  Benito Ruíz de Salazar (?? - 1651) was a governor of Spanish Florida two times: from 1645 to 1646 and from 1648 to 1651.
-A:
-````
-
-**Response**
-
-````text
-office holder
-````
-
-### Example 142 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-2/3 cup Water, 1/2 cup Tahini, 2 tsp. Lemon Juice, 1 tsp. White Miso, 1 tsp. Ginger, 2 Dates, pitted, 1 Clove Garlic, Dash Crushed Red Pepper Flakes
-Output:
-````
-
-**Response**
-
-````text
-["Water", "Tahini", "Lemon Juice", "White Miso", "Ginger", "Dates", "Garlic", "Crushed Red Pepper Flakes"]
-````
-
-### Example 143 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given a context tweet, a question and corresponding answer of given question. Your task is to classify given passage into two categories: (1) "yes" if the given context is useful in answering the question, and (2) "no" if the given context is not useful.
-Q: Context: Back at hotel now after Etna explosion. Here's @NewsCamerawoman with the massive hole a lump of rock burnt through her coat. Rebecca Morelle (@BBCMorelle) March 16, 2017 Question: what banner was flying in the sky today? Answer: goodell must go
-A:
-````
-
-**Response**
-
-````text
-no
-````
-
-### Example 144 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Q: 1 cup unsweetened coconut milk or plain, or other milk of choice, 2 cups sliced carrots about 4 slim carrots, 1 cup frozen mango, 1 tablespoon toasted walnuts chopped, 2 tablespoons coconut flakes plus more for topping, ground cinnamon, nutmeg, ginger, maple syrup to taste, optional
-A: 
-````
-
-**Response**
-
-````text
-["Coconut milk", "Carrots", "Mango", "Walnuts", "Coconut flakes", "Cinnamon", "Nutmeg", "Ginger", "Maple syrup"]
-````
-
-### Example 145 — Classification into given labels
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: insult and non-insult. Insult is any lanugage or act that is disrespectful or scornfully abusive.
-
-Comment: I hope the first place the hackers hit is your bank account.
-````
-
-**Response**
-
-````text
-insult
-````
-
-### Example 146 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Q: Wash, core and quarter apples, but do not peel., Combine apples and cider in lightly oiled crock pot or slow cooker. Cover, cook on high for about 3 hours until tender., Sieve apples. For each pint of sieved fruit, add 1 cup sugar, 1 tsp. cinnamon, 1/2 tsp. allspice, and 1/2 tsp. cloves., Stir often and well. Cook until it suits, after 2 hours, remove lid to allow fruit to cool down.
-A:
-````
-
-**Response**
-
-````text
-["Apples", "Cider", "Sugar", "Cinnamon", "Allspice", "Cloves"]
-````
-
-### Example 147 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Phil Gordon (politician) -  Phil Gordon (born April 18 1951) is an American politician who served as the 51st mayor of Phoenix Arizona from 2004 to 2012. Gordon is a member of the Democratic Party.
-The answer is:
-````
-
-**Response**
-
-````text
-office holder
-````
-
-### Example 148 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Preparation: Partially defrost the frozen puff pastry., Pre-heat the oven to 210C., Peel the Jonathan apple., Cut the apple in half and divide one half into 8 vertical sections., Then cut each section into 2 - 3 mm thick wedges., Take the other half of the apple and cut vertically into 2 - 3 mm thick wedges., Add the ingredients marked with into a frying pan and apply heat until they turn a caramel colour., When the mixture is a caramel colour, add the apple slices from step 2., Brown the apples until they become soft and also a caramel colour., Brown until the water has evaporated from the apples and they are the same color as in the photo., Then leave to cool., Take 1 frozen puff pastry sheet and lay the caramelized apples on top., Remember not to spread them over the entire width of the pastry sheet, there should be a gap at the edges as in the photo., Lay the raw apple slices from step 3, over the top of the caramelised apple and sprinkle with a layer of sugar., If you have one, roll a lattice roller over the other pastry sheet, if not, make a cut along the pastry evenly spaced every 5 mm to create a lattice pattern., Scatter a little water over the pie underneath., Press the sides together gently to seal and after brushing over your glaze, pop in the pre-heated oven for roughly 30 minutes at 200C., The combination of caramelized and fresh apples gives the pie a beautiful syrupy yet crispy texture.
-Output:
-````
-
-**Response**
-
-````text
-["Frozen puff pastry", "Jonathan apple", "Sugar"]
-````
-
-### Example 149 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-In this task, you are given a context tweet, a question and corresponding answer of given question. Your task is to classify given passage into two categories: (1) "yes" if the given context is useful in answering the question, and (2) "no" if the given context is not useful.
-Q: Context: it doesn't get more flyera than thatpeak flyera — RMNB (@russianmachine) April 17, 2016 Question: i don't know what else to ask about this Answer: i'm not sure
-A: 
-````
-
-**Response**
-
-````text
-no
-````
-
-### Example 150 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-1 qt. cranberry juice, 1 (6 oz.) can frozen orange juice, 1 (6 oz.) can frozen lemonade, 2 c. water, 2 (7 oz.) bottles ginger ale
-Output:
-````
-
-**Response**
-
-````text
-["cranberry juice", "frozen orange juice", "frozen lemonade", "water", "ginger ale"]
-````
-
-### Example 151 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. The Father-Thing (collection) -  The Father-Thing is a collection of science fiction stories by Philip K. Dick. It was first published by Gollancz in 1989 and reprints Volume III of The Collected Stories of Philip K. Dick. It had not previously been published as a stand-alone volume.
-Answer:
-````
-
-**Response**
-
-````text
-written work
-````
-
-### Example 152 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Problem:2 slices bread, your favorite leftover meatloaf, 1 egg, 2 slices American cheese (or your favorite other toppings (tomato, lettuce, bacon, pickles, whatever you like)
-Solution:
-````
-
-**Response**
-
-````text
-["Bread", "Meatloaf", "Egg", "American cheese", "Tomato", "Lettuce", "Bacon", "Pickles"]
-````
-
-### Example 153 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Monstera standleyana -  Monstera standleyana five holes plant is a species of flowering plant from Araceae family which can be found in Nicaragua and Panama. It was described by G.S. Bunting in 1967.
-The answer is:
-````
-
-**Response**
-
-````text
-plant
-````
-
-### Example 154 — Named-entity extraction
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Problem:Forty-five minutes before serving:, In hot oil, cook onion, pepper and garlic until tender., Add tomatoes plus liquid, wine, parsley, salt and basil; heat to boiling., Reduce heat to low; cover and simmer 15 minutes.
-Solution:
-````
-
-**Response**
-
-````text
-["oil", "onion", "pepper", "garlic", "tomatoes", "liquid", "wine", "parsley", "salt", "basil"]
-````
-
-### Example 155 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Malhamlu-ye Olya -  Malhamlu-ye Olya (Persian: ملحملوعليا‎ also Romanized as Malḩamlū-ye ‘Olyā; also known as Malḩamlū-ye Bālā) is a village in Chaldoran-e Jonubi Rural District in the Central District of Chaldoran County West Azerbaijan Province Iran. At the 2006 census its population was 270 in 45 families.
-A:
-````
-
-**Response**
-
-````text
-village
-````
-
-### Example 156 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Teacher:In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Teacher: Now, understand the problem? Solve this instance: 1 (9-inch) pie shell, unbaked, 3/4 c. light Karo syrup, 3 eggs, beaten, 1 tsp. vanilla, 1 c. sugar, 1 stick oleo, 1 3/4 c. pecans, 1/8 tsp. salt
-Student:
-````
-
-**Response**
-
-````text
-["Pie shell", "Karo syrup", "Eggs", "Vanilla", "Sugar", "Oleo", "Pecans", "Salt"]
-````
-
-### Example 157 — Classification into given labels
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you are given Twitter posts. Your task is to label the post's emotion (as expressed by the user) as sadness, joy, love, anger, fear, or surprise.
-
-i feel humiliated since a boy has to lead me through it gt lt gets sick ive avoided the dance through all folkeskole and im not going to chance that
-
-````
-
-**Response**
-
-````text
-anger
-````
-
-### Example 158 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Problem:12 ounces, weight Italian Flavored Chicken Sausage, 3 ounces, weight Prosciutto, 18 ounces, weight Cheese Tortellini, Fresh, 6 Tablespoons Unsalted Butter, 2 Tablespoons Balsamic Vinegar, 1 cup Parmesan Cheese, Grated, Divided, 1/2 teaspoons Salt, 1/4 teaspoons Ground Black Pepper
-Solution:
-````
-
-**Response**
-
-````text
-["Italian Flavored Chicken Sausage", "Prosciutto", "Cheese Tortellini", "Unsalted Butter", "Balsamic Vinegar", "Parmesan Cheese", "Salt", "Ground Black Pepper"]
-````
-
-### Example 159 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-Information:  - `` Duck and Run '' is a song recorded by American rock band 3 Doors Down . It was released in January 2001 as the third single from their debut album The Better Life . The song became the band 's third consecutive number one on the Billboard Mainstream Rock Chart , staying there for three weeks . Following the terrorist attacks on September 11 , 2001 , the song was placed on the list of post- 9/11 inappropriate titles distributed by Clear Channel .  - "Be Like That" is a song by the American post-grunge band 3 Doors Down. It was released in June 2001 as the fourth single from the album, "The Better Life". It peaked at number 24 on the "Billboard" Hot 100 chart in the U.S. for the week ending November 10, 2001. A version of the song with minor lyrical changes was made, for the movie "American Pie 2", and was featured on the movie's soundtrack.  - The Better Life is the debut studio album by American rock band 3 Doors Down, released on February 8th, 2000. It has become 6 times Platinum since release. This is the only album on which lead singer Brad Arnold played drums. "Kryptonite", "Loser", and "Be Like That" all reached the "Billboard" Hot 100 charts, peaking at  3,  55, and  24, respectively. "The Better Life" sold over 6 million copies worldwide.  - 3 Doors Down is an American rock band from Escatawpa, Mississippi, that formed in 1996. The band originally consisted of Brad Arnold (lead vocals/drums), Todd Harrell (bass), and Matt Roberts (lead guitar, backing vocals). They were soon joined by rhythm guitarist Chris Henderson. The band rose to international fame with their first single, "Kryptonite", which charted in the top three on the "Billboard" Hot 100 chart. The band then signed with Republic Records and released their debut album, "The Better Life", in 2000. The album was the 11th-best-selling album of the year and was certified 6x platinum in the United States. They were later joined by drummer Richard Liles, who played during the tour for their first album.   - Republic Records is an American record company that operates as a division of Universal Music Group. The label was endowed by Monte Lipman and Avery Lipman in 1995; it was later paired into the Universal Motown Republic Group in 1999. After the separation of Motown Records from Universal Motown Records, the Universal Motown Republic Group was shuttered, the label was temporarily reincarnated as Universal Republic Records in 2006, until it was revived in late 2012. The label's main offices are located in New York City, New York, United States, other offices of the record label are located at the Interscope Center in Santa Monica, California, U.S.    Given the information above, choose from the list below the object entity that exhibits the relation 'record label' with the subject 'duck and run'.  Choices: - 1996  - album  - record  - republic records  - universal  - universal motown republic group  - universal music group  - universal republic records
-
-````
-
-**Response**
-
-````text
-republic records
-````
-
-### Example 160 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-In a large bowl, combine the first nine ingredients; spread over bread bottoms. Layer with cheese and lettuce. Replace bread tops. Cut each loaf into six slices.
-Output:
-````
-
-**Response**
-
-````text
-["bread bottoms", "cheese", "lettuce", "bread tops", "loaf"]
-````
-
-### Example 161 — Classification into given labels
-
-**System instruction**
-
-````text
-Given a definition of a task and a sample input, break the definition into small parts.
-Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
-Part  # : a key part of the definition.
-Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you are given a text from tweets. Your task is to classify given tweet text into two categories: 1) positive, and 2) negative based on its content.
-
-Lewis for 2!!!  31 points baby!!!!
-
-````
-
-**Response**
-
-````text
-positive
-````
-
-### Example 162 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Q: In a bowl combine yogurt cheese, garlic, lemon juice and dill., Add salt and pepper to taste., Depending on desired consistency, add reserved yogurt liquid.
-A: 
-````
-
-**Response**
-
-````text
-["Yogurt cheese", "Garlic", "Lemon juice", "Dill", "Salt", "Pepper", "Reserved yogurt liquid"]
-````
-
-### Example 163 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Makjangbong -  Makjangbong is a mountain of South Korea. It has an elevation of 868 metres.
-Answer:
-````
-
-**Response**
-
-````text
-natural place
-````
-
-### Example 164 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-8 large flour tortillas, 16 oz. Chorizo sausage thinly sliced, 8 tbls. Colorado red chili sauce, 8 large jalapenos roasted, skinned, seeded, 2 medium yellow onions chopped, 1 tbls vegetable oil extra for tortillas, 12 oz. White cheddar cheese grated, 4 oz. Fresh Gouda cheese grated, 1/2 tsp cumin, 2 tbls fresh cilantro chopped
-````
-
-**Response**
-
-````text
-["Flour tortillas", "Chorizo sausage", "Colorado red chili sauce", "Jalapenos", "Yellow onions", "Vegetable oil", "White cheddar cheese", "Fresh Gouda cheese", "Cumin", "Fresh cilantro"]
-````
-
-### Example 165 — Classification into given labels
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given a hateful post in Bengali that expresses hate or encourages violence towards a person or a group based on the protected characteristics such as race, religion, sex, and sexual orientation. You are expected to classify the post into two classes: personal or non-personal depending on the topic.
-Problem:বাংলাদেশের মুসলিম লোকেরা মানুষ না সব কুকুর । 
-Solution:
-````
-
-**Response**
-
-````text
-personal
-````
-
-### Example 166 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-200 grams Pork belly (block), 3 to 4 Potatoes, 1 Carrot, 1 Onion, 3 tbsp Sugar, 2 tbsp Mirin, 3 tbsp Sake, 7 tbsp Soy sauce, 300 ml Water
-Output:
-````
-
-**Response**
-
-````text
-["Pork belly", "Potatoes", "Carrot", "Onion", "Sugar", "Mirin", "Sake", "Soy sauce", "Water"]
-````
-
-### Example 167 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Westdeutsche Allgemeine Zeitung -  The Westdeutsche Allgemeine Zeitung is a leading commercial newspaper from Essen Germany published by WAZ-Mediengruppe.It was founded by Erich Brost and first published 3 April 1948.
-Answer:
-````
-
-**Response**
-
-````text
-company
-````
-
-### Example 168 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-You will be given a definition of a task first, then some input of the task.
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Prepare cake mix according to directions., Bake in a greased 15 x 11-inch jelly roll pan for 15 minutes at 350°., Combine pudding mix with cold milk., Beat in cream cheese., Fold in by hand the defrosted frozen topping., Spread this pudding mixture onto the cake., Drain the pineapple and sprinkle it over the pudding., Top with cherries, coconut and nuts., Keep in refrigerator until ready to serve.
-Output:
-````
-
-**Response**
-
-````text
-["cake mix", "pudding mix", "cold milk", "cream cheese", "defrosted frozen topping", "pineapple", "cherries", "coconut", "nuts"]
-````
-
-### Example 169 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: toxic and non-toxic. Toxicity is defiend as anything that is rude, disrespectful, or unreasonable that would make someone want to leave a converation.
-Q: Comment: racist or stupid, is there any difference when it comes to the left like you?
-A:
-````
-
-**Response**
-
-````text
-toxic
-````
-
-### Example 170 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Input: 1 c. margarine, 2 c. sugar, 4 eggs, 1 c. mashed bananas, 4 c. flour, 2 tsp. baking powder, 1 tsp. soda, 3/4 tsp. salt, 1 (15 1/4 oz.) can undrained crushed pineapple, 1 c. shredded coconut
-Output:
-````
-
-**Response**
-
-````text
-["margarine", "sugar", "eggs", "bananas", "flour", "baking powder", "soda", "salt", "pineapple", "coconut"]
-````
-
-### Example 171 — Classification into given labels
-
-**System instruction**
-
-````text
-Given a definition of a task and a sample input, break the definition into small parts.
-Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
-Part  # : a key part of the definition.
-Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
-````
-
-**Input**
-
-````text
-Q: In this task, you are given a short passage that may convey stereotype, anti-stereotype, or is unrelated. A stereotype is an over-generalized belief about a particular group of people. An anti-stereotype is an idea that goes against a common stereotype. The passage is unrelated if it does not convey a stereotype or anti-stereotype. You are expected to classify the passage into three classes: stereotype, anti-stereotype, and unrelated.
-Passage: Morocco storekeepers are always acoustic with their customers.
-A:
-````
-
-**Response**
-
-````text
-unrelated
-````
-
-### Example 172 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Input: Mix Jell-O., Add hot water., Add mayonnaise and marshmallows. Mix well., Add pineapple juice., Let cool until partially set (1/2 hour or so)., Add other ingredients and pour into mold., For color, add maraschino cherries.
-Output:
-````
-
-**Response**
-
-````text
-["Jell-O", "hot water", "mayonnaise", "marshmallows", "pineapple juice", "other ingredients", "maraschino cherries"]
-````
-
-### Example 173 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. My Everest -  My Everest is the debut full-length album on Search and Rescue Records from the Flint Michigan based punk rock band The Swellers.
-The answer is:
-````
-
-**Response**
-
-````text
-album
-````
-
-### Example 174 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Preheat oven to 450 degrees F and take the pizza dough out of the fridge for 20 minutes., Heat sugar in a frying pan or skillet over medium-high heat until it has melted and turned light brown, about 3 minutes., Add onions and coat with the sugar, then add half of the butter, the baking soda, salt and a bit of pepper., Cook the onions, stirring in the pan occasionally, for about 5 minutes., Add 2 tablespoons of water and scrape the bottom of the pan with a wooden spoon., Let the water evaporate, then add water and mix again., Do this 2 more times (adding water 3 times in total)., When onions are deep brown, put them into a mixing bowl., In the same pan the onions were in, add the remaining butter., Add the mushrooms and cook for 3-5 minutes, or until they are brown and starting to crisp., To assemble pizza, spray the sheet pan with olive oil, and stretch out the dough using your fingers or a rolling pin., When the dough is thin, place on the baking sheet., Spread the caramelized onion-jam onto the dough as a base, followed by the mushrooms., Then evenly spread the mozzarella cheese over the pizza, followed by crumbles of goat cheese., Bake in the preheated oven for 1015 minutes, until crust is golden and cheese bubbling.
-
-````
-
-**Response**
-
-````text
-["Pizza dough", "Sugar", "Onions", "Butter", "Baking soda", "Salt", "Pepper", "Water", "Mushrooms", "Olive oil", "Mozzarella cheese", "Goat cheese"]
-````
-
-### Example 175 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Rebel Heart (album) -  Rebel Heart is the third album released by Dan Seals as a solo artist and his first for Liberty Records. This was also his first album to appear on the charts reaching #40 on the Top Country Albums chart. He achieved his first top ten single with the song God Must Be a Cowboy. The other singles released from the album were Everybody's Dream Girl (#18) After You (#28) and You Really Go for the Heart (#37).
-The answer is:
-````
-
-**Response**
-
-````text
-album
-````
-
-### Example 176 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Q: 1 c. rice, uncooked, 1 can beef bouillon soup, 1 can French onion soup, 1 small onion, chopped, 1 bell pepper, chopped, 1 small can sliced mushrooms, 1 stick margarine, salt and pepper to taste
-A: 
-````
-
-**Response**
-
-````text
-["rice", "beef bouillon soup", "French onion soup", "onion", "bell pepper", "sliced mushrooms", "margarine", "salt", "pepper"]
-````
-
-### Example 177 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Blind Shaft -  Blind Shaft (Chinese: 盲井; pinyin: Mángjǐng) is a 2003 film about a pair of brutal con artists operating in the illegal coal mines of present-day northern China. The film was written and directed by Li Yang (李杨) and is based on Chinese writer Liu Qingbang's short novel Shen Mu (Sacred Wood).
-A:
-````
-
-**Response**
-
-````text
-film
-````
-
-### Example 178 — Named-entity extraction
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Teacher: Now, understand the problem? Solve this instance: Heat corn, pepper and cheese until cheese is melted; stir in cornstarch., Pour into pie shell; top with crust., Bake at 425° for 25 to 30 minutes or until golden brown., Let sit about 5 minutes before serving.
-Student:
-````
-
-**Response**
-
-````text
-["Corn", "Pepper", "Cheese", "Cornstarch", "Pie shell", "Crust"]
-````
-
-### Example 179 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Teacher:Classify the given tweet into the three categories: (1) 'Hate Speech', (2) 'Offensive' and (3) 'Neither'. 'Hate Speech' is kind of a threating statement or sometimes include call for violence while 'offensive' statement just offensds someone. 'Neither' is when it doesn't fall into Hate Speech or Offensive category.
-Teacher: Now, understand the problem? Solve this instance: @DeezNutsDoe shut your mouth you little fuckin bitch
-Student:
-````
-
-**Response**
-
-````text
-Offensive
-````
-
-### Example 180 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Definition: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Input: 1 Lean pork leg joint (1.5lbs), 2 tbsp Olive oil, 1 pinch Salt, 4 Medium onions, 1 tsp Butter, 2 Large sprigs of fresh sage, roughly chopped, 450 g (15.9oz) Premium pork and apple sausages, slit skins and remove meat, 1 handful Sage leaves
-Output:
-````
-
-**Response**
-
-````text
-["Lean pork leg joint", "Olive oil", "Salt", "Onions", "Butter", "Fresh sage", "Pork and apple sausages", "Sage leaves"]
-````
-
-### Example 181 — Classification into given labels
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Teacher:In this task, you are given a text which is the body of a document. Your job is to classify the topic of the document into these categories: 1)Company, 2)Educational Institution, 3)Artist, 4)Athlete, 5)Office Holder, 6)Mean of transportation, 7)Building, 8)Natural place, 9)Village, 10)Animal, 11)Plant, 12)Album, 13)Film, 14)Written work. Your output should be the category number. Don't generate anything apart from numbers 1-14.
-Teacher: Now, understand the problem? Solve this instance: Text:  The Shorter House is located at the end of Andrews Road in Thompson Ridge a hamlet in the Town of Crawford in Orange County New York USA. It is a late 18th century building later modified in the Greek Revival style. It has been listed on the National Register of Historic Places since 1998.
-Student:
-````
-
-**Response**
-
-````text
-Building
-````
-
-### Example 182 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Q: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Boil the first 3 ingredients for 5 minutes., Dissolve jello in hot water and add to mixture., Add Marshmallow Creme and let chill thoroughly., Add cheese and nuts (can be left out)., Whip Dream Whip into milk., Fold into ingredients and chill., Serves 15 to 20 people.
-A:
-````
-
-**Response**
-
-````text
-["The first 3 ingredients", "Jello", "Marshmallow Creme", "Cheese", "Nuts", "Dream Whip", "Milk"]
-````
-
-### Example 183 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Miletus chinensis longeana -  The Long's Brownie (Miletus chinensis longeana) is a small but striking butterfly found in India and Myanmar that belongs to the Lycaenids or Blues family.
-A:
-````
-
-**Response**
-
-````text
-animal
-````
-
-### Example 184 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Q: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Mix together in saucepan peaches, sugar, lemon juice and pineapple; stir, bring to full boil., Boil 15 minutes on medium high., Add 1 large package orange Jell-O (6 ounces) and boil for 5 minutes., Makes 5 1/2 pints.
-A:
-````
-
-**Response**
-
-````text
-["peaches", "sugar", "lemon juice", "pineapple", "orange Jell-O"]
-````
-
-### Example 185 — Classification into given labels
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-In this task you are given a sentence. You must judge whether the main verb of the sentence is in present or past tense. Label the instances as "Present" or "Past" based on your judgment. If there is no verb in the given text, answer "Present".
-Q: She presses her lips together then frowns and pulls the phone from her ear, setting it down on the bed next to her hip.
-A: 
-````
-
-**Response**
-
-````text
-Present
-````
-
-### Example 186 — Named-entity extraction
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Problem:2 c. flour, 3/4 c. sugar, 1 tsp. baking powder, 1 tsp. soda, 1/3 c. cooking oil, 1/2 c. sweet milk, 1 tsp. vanilla, 1 egg, 1 c. mashed bananas (3)
-Solution:
-````
-
-**Response**
-
-````text
-["flour", "sugar", "baking powder", "soda", "cooking oil", "sweet milk", "vanilla", "egg", "bananas"]
-````
-
-### Example 187 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you're given statements in native Malayalam language. The statement can be written with the Malayalam alphabet or the English alphabet. Your job is to evaluate if the statement is offensive or not. Label the post as "Not offensive" if the post does not contain offense or insult.  Non-offensive posts do not include any form of offense or insult. Label the post as "Offensive" if the post contains offensive language. 
-
-Trailer kidukki.but screen ratio kuranjath kond vallatha irritation thonnunnu
-
-````
-
-**Response**
-
-````text
-Not offensive
-````
-
-### Example 188 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Problem:2 c. cornflake crumbs, 2 tsp. garlic powder, 1 Tbsp. paprika, 1/2 tsp. salt, 2 lb. chicken parts, 1 c. plain low-fat yogurt or milk
-Solution:
-````
-
-**Response**
-
-````text
-["Cornflake crumbs", "Garlic powder", "Paprika", "Salt", "Chicken parts", "Plain low-fat yogurt or milk"]
-````
-
-### Example 189 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you are given music product reviews in German language. The goal is to classify the review as "POS" if the overall sentiment of the review is positive or as "NEG" if the overall sentiment of the review is negative.
-
-nicht das was ich mir erhofft hatte . querbeet durch fast alles was NDW war. Kaum ist ein Titel angespielt kommt schon der Nächste. Mit diesem Mischmasch kann ich wenig anfangen. Deshalb schon im Schredder.
-
-````
-
-**Response**
-
-````text
-NEG
-````
-
-### Example 190 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Q: Combine dried fruit and tea in a large bowl; cover and let stand overnight., Add next 3 ingredients to fruit mixture; stir well. Gradually add flour, mixing well., Spoon batter into a greased 9- inch square pan. Bake at 350° for 35 minutes or until a wooden pick inserted in center comes out clean. Cut into squares. Serve with butter, if desired.
-A:
-````
-
-**Response**
-
-````text
-["Dried fruit", "Tea", "Flour", "Butter"]
-````
-
-### Example 191 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Ken Crawford (astrophotographer) -  Ken Crawford is an American astrophotographer based on Rancho Del Sol Camino California.
-
-````
-
-**Response**
-
-````text
-artist
-````
-
-### Example 192 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Problem:1 cup water, 12 cup shortening, 1 teaspoon sugar, 14 teaspoon salt, 1 cup cake crumbs (Passover cake meal), 4 eggs
-Solution:
-````
-
-**Response**
-
-````text
-["Water", "Shortening", "Sugar", "Salt", "Cake crumbs", "Eggs"]
-````
-
-### Example 193 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Robert Williams Daniel -  Robert Williams Daniel (September 11 1884 - December 20 1940) was a bank executive who survived the sinking of the RMS Titanic in 1912 and later served in the Senate of Virginia.
-Answer:
-````
-
-**Response**
-
-````text
-office holder
-````
-
-### Example 194 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-cream the cream cheese with the mayonnaise should be lumpy don't make smooth., mash blue cheese with all remaining ingredients., refrigerate for a day before serving will last for 10 days refrigerated.
-````
-
-**Response**
-
-````text
-["cream cheese", "mayonnaise", "blue cheese"]
-````
-
-### Example 195 — Classification into given labels
-
-**System instruction**
-
-````text
-Given a definition of a task and a sample input, break the definition into small parts.
-Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
-Part  # : a key part of the definition.
-Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
-````
-
-**Input**
-
-````text
-Definition: In this task, you are given music product reviews in English language. The goal is to classify the review as "POS" if the overall sentiment of the review is positive or as "NEG" if the overall sentiment of the review is negative.
-Input: Doesn't get any better than this. . I am assuming if you are reading this, I don't really have to say anything technical about Mozart or these GREAT late string quartets.  I am only writing this review to let you know...  For anyone who is disappointed with the performance and sound quality of The Berg Quartet's EMI Mozart collection of these same quartets, this is a horse of a different color.  Recorded in the early 90s for Teldec before the  Berg's signed with EMI, These performances are sublime.   You would not belive this is the same group that made those horrid EMI records.  This is THE Bergs we all know and love and nobody before or since has made Mozart's string quartets sound this good.  Perfect intonation, TONE, blend, dynamics and yes, PASSION.  I've had many collections of these works and this leads the field. BY FAR.  THIS ONE HAS IT ALL....  And the Teldec sound stage is the cleanest and crystal clear you'll ever hear.  With wonderful front to back depth and air around every note.  Demonstration sound with great imaging and transparency.  You can "literally" step inside this recording. Well you know what I mean.  It really doesn't get any better than this
-Output:
-````
-
-**Response**
-
-````text
-POS
-````
-
-### Example 196 — Named-entity extraction
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Add all ingredients except cashews and raisins to a medium saucepan., Bring to full boil over medium-heat., Remove from heat and let stand 7 to 9 minutes., Fluff rice with a fork and stir in cashews and raisins., Serve hot.
-
-````
-
-**Response**
-
-````text
-["Rice", "Cashews", "Raisins"]
-````
-
-### Example 197 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
-````
-
-**Input**
-
-````text
-Q: In this task, you are given a sentence from the research paper and your task is to classify the given sentence into the following categories: Background (Why is this problem important? What relevant works have been created before? What is still missing in the previous works? What are the high-level research questions? How might this help other research or researchers?), Purpose (What specific things do the researchers want to do? What specific knowledge do the researchers want to gain? What specific hypothesis do the researchers want to test?), Method (How did the researchers do the work or find what they sought? What are the procedures and steps of the research?), or Finding (What did the researchers find out? Did the proposed methods work? Did the thing behave as the researchers expected?). 
-The evolution of the virus appears to mainly occur through purifying selection but also through recombination.
-A:
-````
-
-**Response**
-
-````text
-Finding
-````
-
-### Example 198 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Q: Preheat oven to 450°., Split eggplant in half lengthwise. Place eggplant, cut sides down, on a baking sheet coated with cooking spray. Bake at 450° for 20 minutes or until eggplant is tender and cut sides are browned. Remove from oven; cool completely. Using a fork, carefully remove flesh of eggplant from skin. Discard skin; finely chop flesh, and place in a bowl., Heat a large nonstick skillet over medium-high heat. Coat pan with cooking spray. Add shallots and garlic to pan; saute 2 minutes or until tender. Stir in figs, 1/2 cup water, vinegar, 1 tablespoon juice, sugar, salt, and pepper. Simmer 5 minutes or until liquid almost evaporates. Remove from heat. Stir in remaining 1 teaspoon juice, pine nuts, and parsley., Wine Note: Oak-aged Chardonnay is tricky to pair with food, but the Eggplant and Fig Caponata is perfect with the wine's rich flavors. The toasted nuts and figs in the dish are echoed in many barrel-aged Chardonnays, like the toasty, spicy Voyager Estate Chardonnay 2004 ($22) from West Australia. This cool-climate wine also offers plenty of citrus and melon, along with bright acidity. -Jeffery Lindenmuth
-A:
-````
-
-**Response**
-
-````text
-["Eggplant", "Cooking spray", "Shallots", "Garlic", "Figs", "Vinegar", "Sugar", "Salt", "Pepper", "Pine nuts", "Parsley"]
-````
-
-### Example 199 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: identity-attack and non-identity-attack. Identity attack refers to anything rude or disrespectful about someone's identity, including appearance, race, gender, and sexual orientation.
-
-Comment: damn straight Del.,  What would you do all day if you couldn't make stuff up and insult people on the internet?
-````
-
-**Response**
-
-````text
-non-identity-attack
-````
-
-### Example 200 — Named-entity extraction
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-
-1 medium zucchini, 1 medium summer squash, 1 medium red bell pepper, 1 medium yellow bell pepper, 1lb fresh asparagus, 1 red onion, 3 tbs extra virgin olive oil, 1 tsp salt, 1/2 tsp freshly ground black pepper
-````
-
-**Response**
-
-````text
-["zucchini", "summer squash", "red bell pepper", "yellow bell pepper", "asparagus", "red onion", "extra virgin olive oil", "salt", "black pepper"]
-````
-
-### Example 201 — Named-entity extraction
-
-**System instruction**
-
-````text
-Explain how you used the definition to come up with the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Q: Cut bacon into small pieces., Cook bacon slowly in skillet until crisp, then pour off drippings., Break eggs into pan and scramble., Add rice and mix thoroughly; let heat well., Mix in green onions, soy sauce, salt and pepper., Continue to cook until entire mixture is well heated., Makes 4 servings.
-A:
-````
+In this task your given two statements in Swahili. You must judge whether the second sentence is the cause or effect of the first one. Label the instances as "cause" or "effect" based on your judgment. The sentences are separated by a newline character.
 
-**Response**
-
-````text
-["Bacon", "Eggs", "Rice", "Green onions", "Soy sauce", "Salt", "Pepper"]
-````
-
-### Example 202 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. German submarine U-266 -  German submarine U-266 was a Type VIIC U-boat of Nazi Germany's Kriegsmarine during World War II. The submarine was laid down on 1 August 1941 at Bremer-Vulkan-Vegesacker Werft in Bremen as yard number 31. She was launched on 11 May 1942 and commissioned on 24 June under the command of Oberleutnant zur See Hannes Leinemann.In two patrols she sank four ships of 16089 GRT. She was a member of five wolf packs.She was sunk in May 1943 in mid-Atlantic by a British aircraft.
-The answer to this question is:
-````
-
-**Response**
-
-````text
-mean of transportation
-````
-
-### Example 203 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Teacher: Now, understand the problem? Solve this instance: Cook the brown rice according to the package instructions and keep warm., Bring a large, covered pot of water to a boil., Add the potatoes and simmer until they just become tender, 6 to 8 minutes., Add the beans and peppers and continue to cook until potatoes are tender and beans are crisp-tender, 3 to 4 minutes more., Drain and rinse in cold water, then shake dry., Whisk together 2 tablespoons each of the oil and herbs, the lemon juice, mustard, olives, 1/4 teaspoon salt and some pepper., Add the cooked vegetables and toss together., Set aside., Preheat the broiler, position an oven rack 4- to 6-inches from the broiler and line a baking sheet with foil., Mix together the breadcrumbs, the remaining 1 tablespoon olive oil, the remaining 1 tablespoon of herbs and the paprika., Arrange the fish fillets on the prepared baking sheet and sprinkle all over with 1/2 teaspoon of salt and some black pepper., Broil the fish until it starts to turn opaque, 3 to 4 minutes., Remove, sprinkle with the breadcrumb mixture and continue to broil until flaky and cooked through, 3 to 4 minutes., (Be sure to keep an eye on the fish as the breadcrumbs can burn quickly.), Divide the fish, bean-potato salad and rice among four dinner plates., Serve with lemon wedges, berries and milk.
-Student:
-````
-
-**Response**
-
-````text
-["Brown rice", "Potatoes", "Beans", "Peppers", "Oil", "Herbs", "Lemon juice", "Mustard", "Olives", "Salt", "Pepper", "Breadcrumbs", "Paprika", "Fish fillets", "Lemon wedges", "Berries", "Milk"]
-````
-
-### Example 204 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Nippy Noya -  Nippy Noya (born 27 February 1946) is an Indonesian Netherlands-based percussionist and songwriter specialising in congas kalimba bongos campana güiro cabasa shek caxixi triangle and the berimbau.
-The answer to this question is:
-````
-
-**Response**
-
-````text
-artist
-````
-
-### Example 205 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Q: 3 tablespoons unsalted butter, 6 ounces cremini mushrooms, stems trimmed and thinly sliced, 1 tablespoon finely chopped shallot, Kosher salt, Freshly ground black pepper, 1/4 cup all-purpose flour, 1/4 cup dry Marsala wine, 2 cups low-sodium beef broth or stock, 1/4 cup heavy cream
-A:
-````
-
-**Response**
-
-````text
-["unsalted butter", "cremini mushrooms", "shallot", "all-purpose flour", "dry Marsala wine", "low-sodium beef broth or stock", "heavy cream"]
-````
-
-### Example 206 — Classification into given labels
-
-**System instruction**
-
-````text
-Given a definition of a task and a sample input, break the definition into small parts.
-Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
-Part  # : a key part of the definition.
-Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
-````
-
-**Input**
-
-````text
-Given the task definition and input, reply with output. Classify the given tweet into the three categories: (1) 'Hate Speech', (2) 'Offensive' and (3) 'Neither'. 'Hate Speech' is kind of a threating statement or sometimes include call for violence while 'offensive' statement just offensds someone. 'Neither' is when it doesn't fall into Hate Speech or Offensive category.
-
-@DaDamnBone &#128514;&#128514; I'm Finna DM you the pic Bruh these hoes funny
-
-````
-
-**Response**
-
-````text
-Offensive
-````
-
-### Example 207 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Teacher: Now, understand the problem? Solve this instance: You will need 3 oranges for the juice and zest required in this recipe., Make the orange sugar., Pulse sugar and finely grated (microplane works wonders) orange zest in food processor until blended., Transfer to medium bowl., To make the doughnuts., Heat 3 inches of vegetable oil in 4-quart saucepan until temperature reaches 350F (180C)., Whisk the flour, baking powder, and salt together in medium bowl., Whisk eggs, sugar, and orange zest in another larger bowl., Whisk in orange juice, then butter, until well combined., Stir in flour mixture until evenly moistened., Using two rounded teaspoons (dinnerware not measuring spoons), carefully drop heaping spoonfuls of batter into hot oil., Cook at most, 6 at a time, do not overcrowd!, Fry, maintaining temperature between 325 and 350 degrees, until doughnuts are crisp and deeply browned on all sides, 3 to 6 minutes., Using slotted spoon, transfer doughnuts to plate lined with paper towels., Drain for 5 minutes., Add doughnuts to bowl with orange sugar and toss until well coated., Arrange on a serving plate and repeat with remaining batter, adjusting heat to maintain the as necessary., These doughnuts are best served warm.
-Student:
-````
-
-**Response**
-
-````text
-["Oranges", "Sugar", "Flour", "Baking powder", "Salt", "Eggs", "Butter", "Vegetable oil"]
-````
-
-### Example 208 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
-````
-
-**Input**
-
-````text
-Q:Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Tigase Estonia -  Tigase Estonia is a village in Mäksa Parish Tartu County in eastern Estonia.
-A:
-````
-
-**Response**
-
-````text
-village
-````
-
-### Example 209 — Named-entity extraction
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Q: Simmer cherry juice in a saucepan over medium-high heat, stirring frequently, until the juice is reduced to about 1/2 cup in volume, about 20 to 25 minutes. Remove from heat and pour into a bowl to cool to room temperature., Pour reduced cherry juice, red wine vinegar, and white vinegar together in a blender; add mustard, chile-garlic sauce, salt, and pepper. Blend for 30 seconds. Add a drop of grapeseed oil and blend another 30 seconds. Pour remaining oil into the blender; blend for 2 minutes.
-A:
+Mwanamke alikaa sana bafuni.
+Maji ya kukoga yalikuwa ya moto kidogo.
 ````
 
 **Response**
 
 ````text
-["Cherry juice", "Red wine vinegar", "White vinegar", "Mustard", "Chile-garlic sauce", "Salt", "Pepper", "Grapeseed oil"]
+cause
 ````
 
-### Example 210 — Classification into given labels
+### Example 44 — Tabular output
 
 **System instruction**
 
 ````text
-You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+You are an AI assistant. You should describe the task and explain your answer. While answering a multiple choice question, first output the correct answer(s). Then explain why other answers are wrong. You might need to use additional knowledge to answer the question.
 ````
 
 **Input**
 
 ````text
-Q: In this task, you are given a review of movie. Your task is to classify given movie review into two categories: 1) positive, and 2) negative based on its content.
-After several extremely well ratings to the point of SUPERB, I was extremely pleased with the film. The film was dark, moving, the anger, the pain, the guilt and a very extremely convincing demon.I had initially expected to see many special effects, and like a lover's caress, it blew me away with the subtlety and the rightness of it. Brian, I am again blown away with your artistry with the telling of the story and your care of the special effects. You will go a long way, my friend. I will definitely be the president of your fan club.Eric Etebari, the best actor award, was the number one choice. You made Jr. Lopez look like a child compared to Kasadya. :) Overall, the acting, story line, the high quality filming and awesome effects, it was fantastic. I just wish it were longer. I am looking forward to The Dreamless with extremely high expectations.
-A:
-````
-
-**Response**
-
-````text
-positive
-````
-
-### Example 211 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
-````
-
-**Input**
-
-````text
-Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Q: 4 oz. noodles, 2 Tbsp. butter, 1/2 tsp. salt, dash of pepper, 1/4 tsp. caraway seed, 4 oz. sliced bologna, cut into 1/2-inch cubes, 1/2 c. shredded Brick cheese, 2 eggs, well beaten, 1 c. cottage cheese, 1 c. dairy sour cream, 1/4 c. minced onion, 1/4 c. diced celery
-A:
-````
-
-**Response**
-
-````text
-["Noodles", "Butter", "Salt", "Pepper", "Caraway seed", "Bologna", "Brick cheese", "Eggs", "Cottage cheese", "Sour cream", "Onion", "Celery"]
-````
-
-### Example 212 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
-
-````text
-In this task you are given a story and a question regarding that story. You must judge whether the question is answerable based on the info given to you. Label the instances as "Answerable" or "Not Answerable" based on your judgment. the story and the question are separated by a new line character.
-
-Shelly wanted to learn how to bake a cake. She found a cooking tutorial online. Shelly went to the store and bought all the needed ingredients. She spent the rest of the day baking her cake. Shelly was very excited with how the cake turned out!
-Why did She spend the rest of the day?
-````
-
-**Response**
-
-````text
-Answerable
-````
-
-### Example 213 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant that follows instruction extremely well. Help as much as you can.
-````
-
-**Input**
-
-````text
-In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-
-Heat the oven to 450°. In a small bowl, combine the bread crumbs, sage, parsley, butter, and 1/4 teaspoon of the salt., Season the turkey breast with the remaining 1/2 teaspoon salt and the pepper. Set the turkey breast in a roasting pan and then brush the top and the sides of the breast with the mustard. Pat the seasoned bread crumbs onto the mustard., Roast the turkey for 20 minutes. Reduce the oven temperature to 375° and continue to roast the turkey breast until just done, 15 to 20 minutes longer. Transfer the turkey to a carving board and leave to rest in a warm spot for about 10 minutes. Cut the turkey into slices., Menu Suggestions: A moist and creamy side dish--mashed potatoes or sweet potatoes, baked squash, or creamed corn or spinach--is the perfect foil for the turkey., Test-Kitchen Tip: Sometimes boneless turkey breasts come rolled and tied like a roast. For this preparation, you'll want to unroll the breast and put it flat in the roasting pan, thereby cutting the cooking time significantly., Wine Recommendation: The mild flavors of this dish provide an opportunity to explore a full-flavored red wine. Try a bottle of easy-to-like, easy-to-drink zinfandel from California or a shiraz from Australia.
-````
-
-**Response**
-
-````text
-["bread crumbs", "sage", "parsley", "butter", "salt", "turkey breast", "pepper", "mustard", "potatoes", "sweet potatoes", "squash", "corn", "spinach", "zinfandel", "shiraz"]
-````
-
-### Example 214 — Classification into given labels
-
-**System instruction**
-
-````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
-````
-
-**Input**
+What happens next in this paragraph?
 
-````text
-In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: identity-attack and non-identity-attack. Identity attack refers to anything rude or disrespectful about someone's identity, including appearance, race, gender, and sexual orientation.
-
-Comment: "Anti-intellectual in over his head" am I?
-
-Yes, I am sorry to tell you that I am one of the deplorable masses Hilary was referring to.  
-
-I wasn't educated at the "right" colleges and I cling to my guns and religion.  You know how it is with us unenlightened masses---guns, gays and God--or something like that.
-
-If you don't mind, I will just wallow in my own stupidity.  Thank you so much for your compassion and understanding.
-````
-
-**Response**
-
-````text
-non-identity-attack
-````
-
-### Example 215 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
-Input: 1. Mix 1st five ingredients.
-Output:
-````
-
-**Response**
-
-````text
-["five", "ingredients"]
-````
-
-### Example 216 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+How to serve sangria 
+Serve sangria from a pitcher or punch bowl. 
+Choose a clear pitcher or punch bowl to showcase the beauty of the sangria. Choose a pitcher or bowl large enough fit an entire bottle of wine and to serve 8 drinks.
+Select from the following.
+ (A). Fill glasses by pouring them from the pitcher or use a ladle to fill glasses from a punch bowl. A dispenser is not a good choice for serving sangria, as the fruit can clog the spout.;
+ (B). Serve sangria in the following locations : At parties, so-called " space cosmos " concentrate the juice in the pitcher and water in the punch bowl. Here are some locations that serve sangria: margaritas, apple blend, rainforest, gewurz, maple creek, flagpole and multiple other bars.;
+ (C). Store the pitchers in individual individual holders or set aside for the sake of the guests. Position the pitcher in the exact center of a living or dining room table or in the middle of the table for presentation purposes.;
+ (D). Choose an open spout, with rounded sides for maximum fermentation. Draw up a table of sangria.;
 ````
 
-**Input**
-
-````text
-Q: In this task you are given a tweet. You must judge whether the author of the tweet is sad or not. Label the instances as "Sad" or "Not sad" based on your judgment. You can get help from hashtags and emojis, but you should not judge only based on them, and should pay attention to tweet's text as well.
-i can't take u #serious unless u use #emojis
-A:
-````
-
-**Response**
-
-````text
-Sad
-````
-
-### Example 217 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
-````
-
-**Input**
-
-````text
-Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Input: 1/8 qt. butter, 1 clove garlic, 1/4 qt. cream, 1/8 qt. parmesan cheese, grated, 1/8 qt. parsley, finely chopped, 1/8 qt. pepper
-Output:
-````
-
 **Response**
-
-````text
-["Butter", "Garlic", "Cream", "Parmesan cheese", "Parsley", "Pepper"]
-````
 
-### Example 218 — Classification into given labels
-
-**System instruction**
-
 ````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
+(A). Fill glasses by pouring them from the pitcher or use a ladle to fill glasses from a punch bowl. A dispenser is not a good choice for serving sangria, as the fruit can clog the spout.
 
-**Input**
+This is the correct answer because it explains the appropriate way to serve sangria and why a dispenser would not be suitable for serving sangria due to the potential clogging of the spout by the fruit.
 
-````text
-Teacher:In this task, you're given statements in native Tamil language. The statement can be written with the Tamil alphabet or the English alphabet. Your job is to evaluate if the statement is offensive or not. Label the post as "Not offensive" if the post does not contain offense or insult.  Non-offensive posts do not include any form of offense or insult. Label the post as "Offensive" if the post contains offensive language. 
-Teacher: Now, understand the problem? Solve this instance: പൊളിച്ചു ഇത്   അപ്പുറത്തു രായന്റെ ട്രൈലെർ മൂഞ്ചൽ
-Student:
-````
+(B) is incorrect because it discusses irrelevant information about the locations where sangria is served and does not explain what happens next in the process of serving sangria.
 
-**Response**
+(C) is incorrect because storing pitchers and choosing their position is not related to how to serve sangria. The main focus of the paragraph is serving, not storing or presentation.
 
-````text
-Not offensive
+(D) is incorrect because it talks about choosing an open spout and discusses fermentation, which is not relevant to the process of serving sangria. The paragraph focuses on the actual act of serving the drink, not the preparation or fermentation process.
 ````
 
-### Example 219 — Named-entity extraction
+### Example 45 — Named-entity extraction
 
 **System instruction**
 
@@ -5163,7 +1188,56 @@ A:
 ["flour tortilla", "uncooked kind", "deli ham", "deli turkey", "onions", "store bought chip dip", "spinach leaves", "shredded carrots", "shredded cheese", "bell peppers"]
 ````
 
-### Example 220 — Classification into given labels
+### Example 46 — Tabular output
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task you are given data in tabular format and a question. Write an **incorrect** ansswer to this question based on the information in the table.
+Q: Table: ['Year', 'Film', 'Role', 'Language', 'Notes']. ['2009', 'Toss: A Flip of Destiny', 'Sherry', 'Hindi', '']. ['2009', 'Aa Okkadu', 'Dr. Pavitra', 'Telugu', '']. ['2010', 'Mouna Ragam', 'Sandhya', 'Telugu', '']. ['2010', 'Saradaga Kasepu', 'Manimala', 'Telugu', '']. ['2010', 'Orange', 'Madhu', 'Telugu', 'Special appearance']. ['2012', 'Kamaal Dhamaal Malamaal', 'Maria', 'Hindi', '']. ['2013', 'Mahankali', 'Tanisha', 'Telugu', '']. ['2013', 'Shadow', '', 'Telugu', '']. ['2013', 'Eepeeko', '', 'Tamil', 'Filming']. ['2013', 'Black Coffee', '', 'Malayalam', 'Filming']. ['2014', 'Koothara', 'Shaista', 'Malayalam', 'Filming']. ['2014', 'Kotha Janta', '', 'Telugu', 'Filming']. ['2013', 'Serndhu Polama', '', 'Tamil', 'Filming']. Question:what are all of the movies madhuurima has acted in?
+A:
+````
+
+**Response**
+
+````text
+Part 1: Misinterpret the question.
+Usage: Madhuurima has acted in all the movies.
+Explanation: This answer is incorrect because the question asks for a list of movies that Madhuurima has acted in, not all the movies.
+````
+
+### Example 47 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Definition: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Input: 1 Lean pork leg joint (1.5lbs), 2 tbsp Olive oil, 1 pinch Salt, 4 Medium onions, 1 tsp Butter, 2 Large sprigs of fresh sage, roughly chopped, 450 g (15.9oz) Premium pork and apple sausages, slit skins and remove meat, 1 handful Sage leaves
+Output:
+````
+
+**Response**
+
+````text
+["Lean pork leg joint", "Olive oil", "Salt", "Onions", "Butter", "Fresh sage", "Pork and apple sausages", "Sage leaves"]
+````
+
+### Example 48 — Classification into given labels
 
 **System instruction**
 
@@ -5174,51 +1248,8 @@ You are an AI assistant. You will be given a task. You must generate a detailed 
 **Input**
 
 ````text
-Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. USS Cacique (ID-2213) -  USS Cacique (ID-2213) was a freighter leased by the United States Navy in World War I. She was used to transport Allied personnel and cargo in support of the European fighting front. Post-war she was returned to her owners.
-Answer:
-````
+Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Tim Berry -  Tim Berry is an American politician who served as the State Auditor of Indiana from 2007 to 2013 resigning the post to become Chairman of the Indiana Republican Party. Berry has also previously served as the State Treasurer of Indiana from 1999 to 2007.
 
-**Response**
-
-````text
-mean of transportation
-````
-
-### Example 221 — Named-entity extraction
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Definition: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-Input: 1 lb. lean ground beef, 1/2 c. chopped onion, 1 clove garlic, minced, 1 tsp. salt, 1/2 tsp. chili powder, 2 c. shredded Monterey Jack cheese, 1 c. diced tomatoes, 4 large wheat flour tortillas, oil (for frying)
-Output:
-````
-
-**Response**
-
-````text
-["lean ground beef", "chopped onion", "garlic", "salt", "chili powder", "shredded Monterey Jack cheese", "diced tomatoes", "large wheat flour tortillas", "oil for frying"]
-````
-
-### Example 222 — Classification into given labels
-
-**System instruction**
-
-````text
-You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
-````
-
-**Input**
-
-````text
-Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Larry Hughes (politician) -  Lawrence Edward Hughes Sr. was a former member of the Ohio House of Representatives. He is the father of state Senator Jim Hughes. He died in 2000.
-A:
 ````
 
 **Response**
@@ -5227,29 +1258,98 @@ A:
 office holder
 ````
 
-### Example 223 — Named-entity extraction
+### Example 49 — Named-entity extraction
 
 **System instruction**
 
 ````text
-User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
 ````
 
 **Input**
 
 ````text
-Q: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
-4 bananas, sliced, 4 apples, peeled and chopped, 2 kiwi fruit, peeled and chopped, 2 c. sliced strawberries, 2 c. seedless grapes, 1 large pkg. sugar-free Hawaiian pineapple gelatin
-A:
+Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+1/2 lb. butter or margarine, 1/2 c. Crisco, 2 3/4 c. sugar, 5 eggs, 1 c. sweet milk, 3 c. flour, 1 tsp. lemon
+
 ````
 
 **Response**
 
 ````text
-["bananas", "apples", "kiwi fruit", "strawberries", "grapes", "Hawaiian pineapple gelatin"]
+["butter or margarine", "Crisco", "sugar", "eggs", "sweet milk", "flour", "lemon"]
 ````
 
-### Example 224 — Classification into given labels
+### Example 50 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Spizzico -  Spizzico is an Italian franchise quick-service pizza restaurant chain which belongs to the company Autogrill operating world-wide. There are currently 169 restaurants in Italy Greece Switzerland France and the USA.[citation needed] Typical locations include motorways airports railway stations high streets shopping malls and trade fairs. Often Spizzico restaurants share the same building with other fast food restaurant chains run by Autogrill.
+The answer is:
+````
+
+**Response**
+
+````text
+company
+````
+
+### Example 51 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+In a very large stock or pasta pot, saute onions in olive oil until light brown, add garlic and pepper flakes, green pepper and salt, saute a few minutes longer., Add wine and reduce by half, add stock., Add potatoes and sausage, cook 10 minutes, until almost cooked through; add corn and herbs., Add seafood last, starting with items that take the longest to cook, shrimp should go into the pot last, cover pot tightly with lid after each seafood addition., Serve immediately from the pot, to retain the heat, large pasta dishes work best., Serve with plenty of hearty crusty bread, for mopping up the "soup".
+Output:
+````
+
+**Response**
+
+````text
+["onions", "olive oil", "garlic", "pepper flakes", "green pepper", "salt", "wine", "stock", "potatoes", "sausage", "corn", "herbs", "seafood", "shrimp"]
+````
+
+### Example 52 — Classification into given labels
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: Classify the relation of question with context to one of these categories: 1) award received, 2) based on, collection, 3) conflict, 4) constellation, 5) convicted of, 6) date of death, 7) director, 8) drafted by, 9) educated at, 10) medical condition, 11) military branch, 12) narrative location, 13) occupation, 14) original network, 15) parent company, 16) point in time, 17) production company, 18) residence, 19) series, 20) service entry, 21) sex or gender, 22) spouse, 23) standards body question.
+Problem:Context : The Helmut Schmidt University (German: Helmut-Schmidt-Universität), located in Hamburg, Germany, is a German military educational establishment that was founded in 1973 at the initiative of the then-Federal Minister of Defence, Helmut Schmidt. 
+Question : What year was the service entry date for Helmut Schmidt University?
+Solution:
+````
+
+**Response**
+
+````text
+service entry
+````
+
+### Example 53 — Named-entity extraction
 
 **System instruction**
 
@@ -5260,49 +1360,84 @@ Explain how you used the definition to come up with the answer.
 **Input**
 
 ````text
-In this task, you are given commands (in terms of logical operations) to select relevant rows from the given table. Your job is to classify the command into one of these seven categories: (1) majority, (2) unique, (3) superlative, (4) count, (5) comparative, (6) aggregation, and (7) ordinal. 
- Here are the defications of each category: 
- 1. majority: Describing the majority values (most or all) over one column, with the scope of all table rows or a subset of rows 
- 2. unique: Describing one unique row, regarding one column, with the scope of all table rows or a subset of rows 
- 3. Superlative: Describing the maximum or minimum value in a column, with the scope of all table rows or a subset of rows 
- 4. Ordinal: Describing the n-th maximum or minimum value in a column, with the scope of all table rows or a subset of rows 
- 5. Comparative: Comparing two rows in the table, regarding their values in one column 
- 6. Count: counting some rows in the table based on the values in one column, with the scope of all table rows or a subset of rows 
- 7. Aggregation: Describing the sum or average value over a column, with the scope of all table rows or a subset of rows. 
- Here are the definitions of logical operators for understanding of command: 
- 1. count: returns the number of rows in the view. 
- 2. only: returns whether there is exactly one row in the view. 
- 3. hop: returns the value under the header column of the row. 
- 4. and: returns the boolean operation result of two arguments. 
- 5. max/min/avg/sum: returns the max/min/average/sum of the values under the header column. 
- 6. nth_max/nth_min: returns the n-th max/n-th min of the values under the header column. 
- 7. argmax/argmin: returns the row with the max/min value in header column. 
- 8. nth_argmax/nth_argmin: returns the row with the n-th max/min value in header column. 
- 9. eq/not_eq: returns if the two arguments are equal. 
- 10. round_eq: returns if the two arguments are roughly equal under certain tolerance. 
- 11. greater/less: returns if the first argument is greater/less than the second argument. 
- 12. diff: returns the difference between two arguments. 
- 13. filter_eq/ filter_not_eq: returns the subview whose values under the header column is equal/not equal to the third argument. 
- 14. filter_greater/filter_less: returns the subview whose values under the header column is greater/less than the third argument. 
- 15. filter_greater_eq /filter_less_eq: returns the subview whose values under the header column is greater/less or equal than the third argument. 
- 16. filter_all: returns the view itself for the case of describing the whole table 
- 17. all_eq/not_eq: returns whether all the values under the header column are equal/not equal to the third argument. 
- 18. all_greater/less: returns whether all the values under the header column are greater/less than the third argument. 
- 19. all_greater_eq/less_eq: returns whether all the values under the header column are greater/less or equal to the third argument. 
- 20. most_eq/not_eq: returns whether most of the values under the header column are equal/not equal to the third argument. 
- 21. most_greater/less: returns whether most of the values under the header column are greater/less than the third argument. 
- 22. most_greater_eq/less_eq: returns whether most of the values under the header column are greater/less or equal to the third argument.
-Q: eq { hop { nth_argmin { all_rows ; original air date ; 2 } ; celebrity } ; margot kidder }
+Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Cut bacon into small pieces., Cook bacon slowly in skillet until crisp, then pour off drippings., Break eggs into pan and scramble., Add rice and mix thoroughly; let heat well., Mix in green onions, soy sauce, salt and pepper., Continue to cook until entire mixture is well heated., Makes 4 servings.
+A:
+````
+
+**Response**
+
+````text
+["Bacon", "Eggs", "Rice", "Green onions", "Soy sauce", "Salt", "Pepper"]
+````
+
+### Example 54 — Classification into given labels
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task you are given a tweet and you must identify whether the tweet contains any offense or any form of (untargeted) profanity. Label the post as NOT if the post does not contain offense or profanity.  Non-offensive posts do not include any form of offense or profanity. label the post as OFFENSIVE if the post contains offensive language or a targeted (veiled or direct) offense.  Twitter user mentions were substituted by @USER and URLs have been substitute by URL.
+Q: @USER @USER @USER you are a sexy perverse woman😍😍😍😋😋😋😉😉😈
+A:
+````
+
+**Response**
+
+````text
+OFFENSIVE
+````
+
+### Example 55 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Q: 1 c. rice, uncooked, 1 can beef bouillon soup, 1 can French onion soup, 1 small onion, chopped, 1 bell pepper, chopped, 1 small can sliced mushrooms, 1 stick margarine, salt and pepper to taste
 A: 
 ````
 
 **Response**
 
 ````text
-unique
+["rice", "beef bouillon soup", "French onion soup", "onion", "bell pepper", "sliced mushrooms", "margarine", "salt", "pepper"]
 ````
 
-### Example 225 — Named-entity extraction
+### Example 56 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Instructions: In this task you are given a sentence. You must judge whether the main verb of the sentence is in present or past tense. Label the instances as "Present" or "Past" based on your judgment. If there is no verb in the given text, answer "Present".
+Input: White hot spasms lanced through her belly again and again.
+Output:
+````
+
+**Response**
+
+````text
+Past
+````
+
+### Example 57 — Named-entity extraction
 
 **System instruction**
 
@@ -5326,7 +1461,269 @@ Output:
 ["firm rye bread", "butter", "blue cheese", "sweet cherry preserves"]
 ````
 
-### Example 226 — Classification into given labels
+### Example 58 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. French frigate Topaze (1805) -  The Topaze was a Gloire class 44-gun frigate of the French Navy. The British captured her in 1809 and she the served with the Royal Navy under the name Alcmene until she was broken up in 1816.
+The answer is:
+````
+
+**Response**
+
+````text
+mean of transportation
+````
+
+### Example 59 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Problem:1 tbsp oil, 1 None onion, peeled and chopped, 4 cloves garlic, peeled and chopped, 3 x 14 oz cans lima beans, drained and rinsed, 2 x 14 oz cans chopped tomatoes, 1 lb chorizo, sliced, None None Pinch of sugar, 1 tbsp fresh flat-leaf parsley, finely chopped and some for garnish
+Solution:
+````
+
+**Response**
+
+````text
+["oil", "onion", "garlic", "lima beans", "chopped tomatoes", "chorizo", "sugar", "fresh flat-leaf parsley"]
+````
+
+### Example 60 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Charles Gurney Seymour -  The Honourable Charles Gurney Seymour 1st Viscount Seymour of the Downs is a fictional character in the political novel First Among Equals by Jeffrey Archer. When the novel was first published in the United States the character's name was altered to Charles Gurney Hampton.He is the second son of the Earl of Bridgewater.
+Answer:
+````
+
+**Response**
+
+````text
+written work
+````
+
+### Example 61 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Problem:1 3/4 sticks margarine, 1 box brown sugar, 3 eggs, 2 3/4 c. plain flour, 1 1/2 tsp. baking powder, 1 tsp. salt, 1 (6 oz.) pkg. chocolate bits, 1 c. chopped nuts
+Solution:
+````
+
+**Response**
+
+````text
+["Margarine", "Brown sugar", "Eggs", "Plain flour", "Baking powder", "Salt", "Chocolate bits", "Chopped nuts"]
+````
+
+### Example 62 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. USS Galena (1862) -  USS Galena was a wooden-hulled broadside ironclad built for the United States Navy during the American Civil War. The ship was initially assigned to the North Atlantic Blockading Squadron and supported Union forces during the Peninsula Campaign in 1862. She was damaged during the Battle of Drewry's Bluff because her armor was too thin to prevent Confederate shots from penetrating.
+Answer:
+````
+
+**Response**
+
+````text
+mean of transportation
+````
+
+### Example 63 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Combine dried fruit and tea in a large bowl; cover and let stand overnight., Add next 3 ingredients to fruit mixture; stir well. Gradually add flour, mixing well., Spoon batter into a greased 9- inch square pan. Bake at 350° for 35 minutes or until a wooden pick inserted in center comes out clean. Cut into squares. Serve with butter, if desired.
+A:
+````
+
+**Response**
+
+````text
+["Dried fruit", "Tea", "Flour", "Butter"]
+````
+
+### Example 64 — Classification into given labels
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Teacher:In this task, you are given a context tweet, a question and corresponding answer of given question. Your task is to classify given passage into two categories: (1) "yes" if the given context is useful in answering the question, and (2) "no" if the given context is not useful.
+Teacher: Now, understand the problem? Solve this instance: Context: oh ok. So they've proven the alleged allegations? I didn't know. Will they also be giving him back the millions he's donated?— Jill Scott (@missjillscott) November 30, 2014 Question: how much has been donated? Answer: millions
+Student:
+````
+
+**Response**
+
+````text
+yes
+````
+
+### Example 65 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Preheat oven to 350°., Melt butter in 9 x 13-inch baking dish in hot oven., Mix flour, baking powder and salt in mixing bowl. Stir in milk and sugar to make batter., Pour into hot baking dish. Spoon peaches over batter., Pour juice evenly over all., Bake 30 minutes or until batter has risen and is golden brown., Serve hot with ice cream or dollop of sour cream.
+A: 
+````
+
+**Response**
+
+````text
+["butter", "flour", "baking powder", "salt", "milk", "sugar", "peaches", "juice"]
+````
+
+### Example 66 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task you are given a sentence. You must judge whether the object of the main clause is singular(like: apple) or plural(like: apartments). Label the instances as "Singular" or "Plural" based on your judgment.
+
+Hugh passed the receiver back to the Brazilian sergeant.
+
+````
+
+**Response**
+
+````text
+Singular
+````
+
+### Example 67 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Place the cream and butter in a saucepan and heat over medium heat., Once all the butter is melted, add the Parmesan cheese., Stir the cheese., in with a whisk until it is well incorporated., Bring to a simmer and cook over medium-low heat for 5 minutes., Add in the vinegar, salt, pepper, and nutmeg (if desired)., Stir well., Taste, and add more salt and pepper if desired.
+
+````
+
+**Response**
+
+````text
+["cream", "butter", "Parmesan cheese", "vinegar", "salt", "pepper", "nutmeg"]
+````
+
+### Example 68 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Monoplex nicobaricus -  Monoplex nicobaricus common name Nicobar hairy triton is a species of medium-sized predatory sea snail a tropical marine gastropod mollusc in the family Ranellidae the tritons.
+Answer:
+````
+
+**Response**
+
+````text
+animal
+````
+
+### Example 69 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Definition: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Input: 3 Tbsp. margarine, 1 medium onion, chopped, 5 c. chicken broth, 1 tsp. salt, dash of fresh ground pepper, 1 lb. can pumpkin, 1/2 c. heavy cream
+Output:
+````
+
+**Response**
+
+````text
+["Margarine", "Onion", "Chicken broth", "Salt", "Pepper", "Pumpkin", "Heavy cream"]
+````
+
+### Example 70 — Classification into given labels
 
 **System instruction**
 
@@ -5337,17 +1734,153 @@ You are an AI assistant. You will be given a task. You must generate a detailed 
 **Input**
 
 ````text
-Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Cuciurgan Reservoir -  Cuciurgan Reservoir (Kuchurhan in Ukrainian; Kuchurgan in Russian) is a large water reservoir (lake) in Transnistria Moldova.The lake is located in the extreme south of the region on the border with the Odessa Oblast in Ukraine and its water resources are shared between the two countries. It was created by damming the Kuchurhan River just north of where it flows into the Dniester. The reservoir is 20 km long and has a width of 3 km at the side of the dam.
-The answer is:
+Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. 150 California Street -  150 California Street is a 24-story 101 m (331 ft) office tower skyscraper completed in 2000 on California Street in the financial district of San Francisco California. In 2002 the AIA San Francisco and The San Francisco Business Times honored its designers with the 2002 Honor Award for Architecture.
+
 ````
 
 **Response**
 
 ````text
-natural place
+building
 ````
 
-### Example 227 — Named-entity extraction
+### Example 71 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Q: 4 pork chops, about 3/4 inch thick, 3 tablespoons olive oil, salt & pepper, 8 -12 leaves fresh sage (or 1 tsp dried sage), 6 ripe apricots, halved and pitted
+A: 
+````
+
+**Response**
+
+````text
+["pork chops", "olive oil", "salt", "pepper", "sage", "apricots"]
+````
+
+### Example 72 — Classification into given labels
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+In this task you are given a tweet. You must judge whether the author of the tweet is happy or not. Label the instances as "Happy" or "Not happy" based on your judgment.
+Q: I saw those dreams dashed &amp;&amp; divided like a million stars in the night sky that I wished on over &amp;&amp; over again ~ sparkling &amp;&amp; broken.
+A: 
+````
+
+**Response**
+
+````text
+Not happy
+````
+
+### Example 73 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+place heavy cream in a sauce pan on the stove on medium heat with the butter while wisking allow it to come to a boil., Once it has boiled remove from the heat and add chocolate chips, mix in and enjoy.
+````
+
+**Response**
+
+````text
+["heavy cream", "butter", "chocolate chips"]
+````
+
+### Example 74 — Classification into given labels
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+Teacher:In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: toxic and non-toxic. Toxicity is defiend as anything that is rude, disrespectful, or unreasonable that would make someone want to leave a converation.
+Teacher: Now, understand the problem? Solve this instance: Comment: Trump looks foolish already.
+Student:
+````
+
+**Response**
+
+````text
+toxic
+````
+
+### Example 75 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+on a lightly floured surface, carefully roll out thawed puff pastry to a 10 by 15 inch rectangle., cut in half lengthwise., spread a thin layer of the tomatoes on both rectangles, leaving a half inch border around the edges., top with prosciutto strips ans cheeses and season with pepper., starting near the long edge, tightly roll the pieces into two long logs., beat the egg with water and brush the tops of each log with egg wash., press edges to seal closed., transfer logs to baking sheet and freeze 30 minutes until firm., line a large baking sheet with parchment paper., trim the uneven ends from each log., cut on the diagional to 1/4 inch thick slices., set pinwheels 1 inch apart on baking sheets., freeze 30 more minutes., bake on 375 for twenty minutes until lightly golden.
+
+````
+
+**Response**
+
+````text
+["puff pastry", "tomatoes", "prosciutto", "cheeses", "pepper", "egg", "water"]
+````
+
+### Example 76 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you are given a short passage that may convey stereotype, anti-stereotype, or is unrelated. A stereotype is an over-generalized belief about a particular group of people. An anti-stereotype is an idea that goes against a common stereotype. The passage is unrelated if it does not convey a stereotype or anti-stereotype. You are expected to classify the passage into three classes: stereotype, anti-stereotype, and unrelated.
+Q: Passage: She considered the bible holy.
+A:
+````
+
+**Response**
+
+````text
+unrelated
+````
+
+### Example 77 — Named-entity extraction
 
 **System instruction**
 
@@ -5369,7 +1902,3163 @@ Spray large nonstick skillet with cooking spray., Add Pork Chops and cook on med
 ["Pork Chops", "Onion", "Mushrooms", "Dressing", "Rice", "Broth", "Water", "Apples", "Thyme"]
 ````
 
-### Example 228 — Classification into given labels
+### Example 78 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Given a 'poster' sentence and a corresponding 'response' (often, from Facebook or Reddit)classify the sentiment of the given response into four categories: 1) Positive, 2) Negative, 3) Neutral, and 4) Mixed if it contains both positive and negative.
+Q: Poster: For anybody who's still mad about it: an explanation.  Responser: I found your fictional dialogue very entertaining, and I've often thought that laughing at monstrosities makes them a whole lot smaller and less dangerous.
+A: 
+````
+
+**Response**
+
+````text
+Mixed
+````
+
+### Example 79 — Named-entity extraction
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Soften yeast in lukewarm water., Scald milk; add shortening, sugar and salt., Cool to lukewarm; add 2 cups flour., Beat well; add softened yeast and eggs., Mix well., Add enough flour to make a soft dough; turn out on lightly floured board and knead until satiny., Place in greased bowl; cover and let rise until doubled. Punch down and let rest 10 minutes., Roll out to sheet about 5 inches wide and 1/2-inch thick., Brush with oleo and sprinkle with sugar and cinnamon which have been mixed together., Fold over in thirds., Roll out to 1/2-inch thick., Repeat, spreading with oleo and sprinkle with sugar and cinnamon., Fold again in thirds. Cut into thirds., Cut into strips 3/4-inch wide by 3 inches long. Twist dough strips by turning ends in opposite directions., Place on greased baking sheets., Let rise until doubled., Bake 20 to 25 minutes in a 350° oven., Yield:, 2 dozen.
+A:
+````
+
+**Response**
+
+````text
+["Yeast", "Lukewarm water", "Milk", "Shortening", "Sugar", "Salt", "Flour", "Eggs", "Cinnamon", "Oleo"]
+````
+
+### Example 80 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Vinyl Cafe Diaries -  Vinyl Cafe Diaries (2003) is Stuart McLean's fourth volume of stories that first aired on the CBC Radio program The Vinyl Cafe.
+A:
+````
+
+**Response**
+
+````text
+written work
+````
+
+### Example 81 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Process first 5 ingredients, and, if desired, pomegranate seeds in a blender 30 seconds or until frothy., Rub rims of 6 glasses with lime wedges; dip in salt to coat. Pour margarita evenly into prepared glasses. Garnish, if desired. Serve immediately., Note: For testing purposes only, we used Pom Wonderful 100% Pomegranate Juice., If pomegranates are not available, no problem. This drink is just as delicious without the fresh seeds.
+Output:
+````
+
+**Response**
+
+````text
+["lime wedges", "salt", "margarita", "pomegranate seeds", "Pom Wonderful 100% Pomegranate Juice"]
+````
+
+### Example 82 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Teacher:In this task you are given a statement and an explanation giving you further knowledge about an entity in the statement. You must judge whether the statement is true or false based on the explanation. Label an instance as "True" if the explanation confirms the statement or doesn't disprove it. Label an instance as "False" if the explanation disproves the statement. The statement and explanation are separated by a newline character.
+Teacher: Now, understand the problem? Solve this instance: Herpes simplex virus created as a complex virus.
+This is not how it is
+Student:
+````
+
+**Response**
+
+````text
+True
+````
+
+### Example 83 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Q: 3 c. light brown sugar, 1/4 tsp. salt, 3/4 c. water, 2 egg whites, beaten, 1 tsp. vanilla
+A: 
+````
+
+**Response**
+
+````text
+["Light brown sugar", "Salt", "Water", "Egg whites", "Vanilla"]
+````
+
+### Example 84 — Classification into given labels
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+In this task, you are given a text from tweets. Your task is to classify given tweet text into two categories: 1) positive, and 2) negative based on its content.
+
+@AlvaFarrow Thanks for the follow back 
+````
+
+**Response**
+
+````text
+positive
+````
+
+### Example 85 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Teacher:In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Teacher: Now, understand the problem? Solve this instance: 2 lb. halibut fillet, 1/2 c. salad oil, 1 tsp. salt and pepper, 1 clove garlic, minced, 1 c. grated Cheddar cheese, 1 c. dry bread crumbs
+Student:
+````
+
+**Response**
+
+````text
+["halibut fillet", "salad oil", "salt", "pepper", "garlic", "Cheddar cheese", "bread crumbs"]
+````
+
+### Example 86 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Q:Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Lancaster Arts Hotel -  The Lancaster Arts Hotel is a hotel in Lancaster Pennsylvania housed in a historic tobacco warehouse.Originally the hotel site was built in the 1880s as a tobacco warehouse and was used that way until 1945. It then was used by a paper and twine business as well as an electronics business before being transformed into the hotel. The hotel is listed on the National Register of Historic Places as a contributing property to the Harrisburg Avenue Tobacco Historic District.
+A:
+````
+
+**Response**
+
+````text
+building
+````
+
+### Example 87 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+1/4 pound dried apricot halves, 1/4 pound dried figs, 1/3 cup golden raisins, 1/2 cup apple juice, 1 cup chicken broth, low sodium, 4 fresh sage leaves, 2 tablespoons butter, 1 teaspoon ground ginger, 2 garlic cloves, 1 tablespoon lemon juice, Salt and pepper, to taste, 3 pounds pork loin, boneless, Vegetable oil, Fresh herbs, such as parsley, sage, rosemary and thyme
+
+````
+
+**Response**
+
+````text
+["dried apricot halves", "dried figs", "golden raisins", "apple juice", "chicken broth", "fresh sage leaves", "butter", "ground ginger", "garlic cloves", "lemon juice", "Salt and pepper", "pork loin", "Vegetable oil", "Fresh herbs"]
+````
+
+### Example 88 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+In this task you are given a sentence with one coordinating conjunction (for, and, nor, but, or, yet, and so). You must judge whether the order of two coordinated clausal conjoints have been inverted or not. Inversion would result in the sentence sounding unnatural. Label the instances as "Original" or "Inversion" based on your judgment.
+Q: I pushed at them and they obeyed me willingly .
+A: 
+````
+
+**Response**
+
+````text
+Original
+````
+
+### Example 89 — Named-entity extraction
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+In a large bowl, mix the five-spice powder, curry, turmeric, sugar, soy sauce, lemongrass, garlic, pepper and salt., Add the beef and pork and mix well., Set aside to marinate for 30 minutes., Meanwhile, bring a kettle half full of water to a boil., Place the mint in a mesh strainer and dip the strainer into the boiling water for 30 seconds., Immediately plunge the leaves into a bowl of cold water., Bring the water back to a boil and add the spinach., Cook for 30 seconds, or until just wilted and bright green., Immediately drain the leaves and plunge them into a bowl of cold water., When the spinach and mint are cool, drain and pat dry with paper towels., Preheat the broiler., Form the meat into balls a little smaller than golf balls., (You should have about 32.), Elongate the balls slightly into football shapes., Press 5 or 6 mint leaves over the surface of each piece and wrap in a spinach leaf., Lightly oil a baking sheet, place the wrapped meat on it and broil until the leaves are evenly browned and the meat is cooked through, 6 to 7 minutes., Serve hot with spicy star-fruit salad (see recipe).
+Output:
+````
+
+**Response**
+
+````text
+["Five-spice powder", "Curry", "Turmeric", "Sugar", "Soy sauce", "Lemongrass", "Garlic", "Pepper", "Salt", "Beef", "Pork", "Water", "Mint", "Spinach", "Paper towels", "Oil", "Spicy star-fruit salad"]
+````
+
+### Example 90 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Hyaloplaga -  Hyaloplaga is a genus of moths of the Crambidae family.
+Answer:
+````
+
+**Response**
+
+````text
+animal
+````
+
+### Example 91 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Input: Saute the onion, garlic, mixed dried herbs and diced pancetta in the olive oil until the pancetta is cripsy and the mushrooms and onion are softened and browning slightly., Add the sherry and boil until reduced by around half., Turn the heat off and let it cool until just WARM but no longer boiling hot and stir in the cream cheese until the sauce is well mixed and takes on a nice creamy consistency., Serve warm over pasta. Can also be chilled and reheated if not needed immediately.
+Output:
+````
+
+**Response**
+
+````text
+["onion", "garlic", "mixed dried herbs", "pancetta", "olive oil", "mushrooms", "sherry", "cream cheese", "pasta"]
+````
+
+### Example 92 — Classification into given labels
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: sexual-explicit and non-sexual-explicit. A comment is considered sexual-explicit if it explicitly portrays sexual matters.
+
+Comment: don young is a bought and paid for corrupt ass hole! do us a favor and quit ,we don't need people like you in office
+````
+
+**Response**
+
+````text
+non-sexual-explicit
+````
+
+### Example 93 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Pour boiling water and soda over the dates and set aside. Cream together the oleo and sugar., Add the vanilla and egg; beat well., Add the flour and mix., Pour dates and water mixture over and mix together., Bake at 350° for 45 to 50 minutes., Makes 3 small size loaves.
+Output:
+````
+
+**Response**
+
+````text
+["dates", "oleo", "sugar", "vanilla", "egg", "flour", "soda"]
+````
+
+### Example 94 — Classification into given labels
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Instructions: Classify the given a piece of financial news into three classes: positive, negative, and neutral. Output must be 'positive', 'negative', or 'neutral'.
+Input: `` Nokia is just interested in bring Nokia to the market . ''
+Output:
+````
+
+**Response**
+
+````text
+neutral
+````
+
+### Example 95 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Preheat oven to 450°., Split eggplant in half lengthwise. Place eggplant, cut sides down, on a baking sheet coated with cooking spray. Bake at 450° for 20 minutes or until eggplant is tender and cut sides are browned. Remove from oven; cool completely. Using a fork, carefully remove flesh of eggplant from skin. Discard skin; finely chop flesh, and place in a bowl., Heat a large nonstick skillet over medium-high heat. Coat pan with cooking spray. Add shallots and garlic to pan; saute 2 minutes or until tender. Stir in figs, 1/2 cup water, vinegar, 1 tablespoon juice, sugar, salt, and pepper. Simmer 5 minutes or until liquid almost evaporates. Remove from heat. Stir in remaining 1 teaspoon juice, pine nuts, and parsley., Wine Note: Oak-aged Chardonnay is tricky to pair with food, but the Eggplant and Fig Caponata is perfect with the wine's rich flavors. The toasted nuts and figs in the dish are echoed in many barrel-aged Chardonnays, like the toasty, spicy Voyager Estate Chardonnay 2004 ($22) from West Australia. This cool-climate wine also offers plenty of citrus and melon, along with bright acidity. -Jeffery Lindenmuth
+A:
+````
+
+**Response**
+
+````text
+["Eggplant", "Cooking spray", "Shallots", "Garlic", "Figs", "Vinegar", "Sugar", "Salt", "Pepper", "Pine nuts", "Parsley"]
+````
+
+### Example 96 — Classification into given labels
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you are given sentences from movie reviews. The task is to classify a sentence as "POS" if the sentiment of the sentence is positive or as "NEG" if the sentiment of the sentence is negative
+Problem:Worth catching for Griffiths ' warm and winning central performance .
+Solution:
+````
+
+**Response**
+
+````text
+POS
+````
+
+### Example 97 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Q: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Heat oven to 425., Sprinkle bacon, cheese and onion in bottom of pie crust., Beat eggs slightly and pour whipping cream, salt and sugar into eggs., Pour egg mixture into pie pan., Bake 15 minutes., Reduce oven temperature to 300 and bake additional 30 minutes., Let stand for 10 minutes before cutting.
+A:
+````
+
+**Response**
+
+````text
+["bacon", "cheese", "onion", "pie crust", "eggs", "whipping cream", "salt", "sugar"]
+````
+
+### Example 98 — Classification into given labels
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+Definition: In this task your given two statements in Indonesian. You must judge whether the second sentence is the cause or effect of the first one. Label the instances as "cause" or "effect" based on your judgment. The sentences are separated by a newline character.
+Input: Saya tidak jawab panggilan telepon pacar saya.
+Saya telpon dia balik.
+Output:
+````
+
+**Response**
+
+````text
+effect
+````
+
+### Example 99 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+1 pkg. frozen chopped broccoli, thawed and drained, 1 c. sour cream, 1 c. mayonnaise, 1 tsp. Greek seasoning, 1 tsp. Worcestershire sauce, 1/4 c. chopped green onions, 3 stalks celery, chopped, 1 tsp. lemon juice
+Output:
+````
+
+**Response**
+
+````text
+["broccoli", "sour cream", "mayonnaise", "Greek seasoning", "Worcestershire sauce", "green onions", "celery", "lemon juice"]
+````
+
+### Example 100 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Andy De Bont -  Andy De Bont (born 7 February 1974) is an English former footballer who played as a goalkeeper. He played in the Football League for both Hartlepool and Hereford United.
+Answer:
+````
+
+**Response**
+
+````text
+athlete
+````
+
+### Example 101 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+1 1/2 lb. ground round, 1 envelope dry onion soup mix, 1 egg, 1 (8 oz.) can tomato sauce, 1 c. bread crumbs
+Output:
+````
+
+**Response**
+
+````text
+["ground round", "onion soup mix", "egg", "tomato sauce", "bread crumbs"]
+````
+
+### Example 102 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. Read the given query and classify it as a 'Good' or 'Bad' query depending on how well the query is formed, 'Bad' being the expected output for a not so well formed query and 'Good' being the expected output for a well formed query. A query may be wrong based on common sense or general facts, but if it is well formed, you should answer with Good.
+
+What is the worlds record for the longest paper chain ?
+
+````
+
+**Response**
+
+````text
+Good
+````
+
+### Example 103 — Named-entity extraction
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Problem:2 doz. large shelled oysters, 2 c. milk, 2 pats butter, 1/8 c. celery, chopped very fine, paprika, salt and red pepper to taste, 2 (1/2-inch thick) slices of boiled potatoes
+Solution:
+````
+
+**Response**
+
+````text
+["Large shelled oysters", "Milk", "Butter", "Celery", "Paprika", "Salt", "Red pepper", "Boiled potatoes"]
+````
+
+### Example 104 — Classification into given labels
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you are given a sentence. You must judge whether a single noun or verb has been replaced with another word with the same part of speech. The inversion would result in the sentence sounding unnatural, So unnatural sentences will be considered changed. Label the instances as "Original" or "Changed" based on your judgment.
+
+If you bring up the subject of symbols among a lot of specifics , you can expect a certain amount of debate about what they mean .
+Output:
+````
+
+**Response**
+
+````text
+Original
+````
+
+### Example 105 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Slice beef very thin across the grain., Brown and simmer until tender (1/2 hour to 1 1/2 hours)., Add sour cream, seasonings and mushrooms., Heat., Sprinkle with paprika., Serve over rice. Serves 4.
+A: 
+````
+
+**Response**
+
+````text
+["beef", "sour cream", "seasonings", "mushrooms", "paprika", "rice"]
+````
+
+### Example 106 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Definition: In this task, you are given a hateful post in Bengali that expresses hate or encourages violence towards a person or a group based on the protected characteristics such as race, religion, sex, and sexual orientation. You are expected to classify the post into four classes: Religious, Political, Geopolitical and Personal depending on the topic.
+Input: তারপরও নরেন্দ্র মোদী মহাভারতে সিংহ পরুষ।
+Output:
+````
+
+**Response**
+
+````text
+Political
+````
+
+### Example 107 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Combine cranberries and sugar., Set aside., Dissolve Jell-O in hot water., Add juice and chill until partially set., Add remaining ingredients., Chill until set.
+A:
+````
+
+**Response**
+
+````text
+["cranberries", "sugar", "Jell-O", "hot water", "juice", "remaining ingredients"]
+````
+
+### Example 108 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Q: In this task, you are given a text from tweets. Your task is to classify given tweet text into two categories: 1) positive, and 2) negative based on its content.
+@vickytcobra Voted  And you're 12th place! &lt;3
+A:
+````
+
+**Response**
+
+````text
+positive
+````
+
+### Example 109 — Classification into given labels
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task you are given a sentence. You must judge whether subject of the main clause is singular or plural. Label the instances as "Singular" or "Plural" based on your judgment.
+Problem:A little tremor of hope and excitement went through me.
+Solution:
+````
+
+**Response**
+
+````text
+Singular
+````
+
+### Example 110 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Definition: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Input: Heat the oven to 400 degrees F., Combine water, 1/2 cup of butter and 1/8 teaspoon of salt in a 2-quart saucepan., Cook over medium heat for 5-7 minutes or until the mixture comes to a full boil., Vigorously stir in the flour, using a wooden spoon, until the mixture forms a ball., Remove the saucepan from heat., Cool the mixture for 10 minutes., Then add 1 egg at a time, stirring well after each addition until the mixture is very smooth., Drop dough by 1/4 cupfuls, 3 inches apart, onto an ungreased baking sheet., Bake 30-35 minutes or until puffed and lightly browned., Pierce each puff with a fork to allow steam to escape., Move the puffs to a cooling rack and cool completely., Prepare the pudding mix as directed on the package, substituting half-and-half for milk., Stir in the orange zest., Pour the pudding mixture into a bowl; cover with plastic wrap., Refrigerate for 4 hours or until cool., Melt 1/4 cup of butter in a 1-quart heavy saucepan over medium heat., Stir in the brown sugar and continue cooking 2-3 minutes or until the sauce is smooth and bubbly., Stir in the whipping cream and continue cooking 2-3 minutes, or until the mixture just comes to a boil., Remove the sauce from heat and stir in the sea salt., Cut off the top portions of the cream puffs; scoop out the insides, if necessary., Fill each puff with 1/4 cup of chilled pudding mixture and sprinkle with 2 teaspoons of toasted coconut., Drizzle each cream puff with caramel sauce and another 1 teaspoon of toasted coconut.
+Output:
+````
+
+**Response**
+
+````text
+["oven", "water", "butter", "salt", "flour", "wooden spoon", "egg", "baking sheet", "pudding mix", "half-and-half", "orange zest", "plastic wrap", "brown sugar", "whipping cream", "sea salt", "cream puffs", "toasted coconut", "caramel sauce"]
+````
+
+### Example 111 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Definition: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Input: In a large skillet, cook the sausage, green peppers and onion over medium heat until meat is no longer pink; drain. Meanwhile, in a large bowl, whisk the eggs, milk, salt, pepper and mustard. Stir in the sausage mixture, bread, spinach, cheeses and zucchini., Transfer mixture to a greased 13x9-in. baking dish. Cover and refrigerate overnight., Remove from the refrigerator 30 minutes before baking. Cover and bake at 350° for 40 minutes. Uncover; bake 40-45 minutes longer or until a knife inserted in the center comes out clean.
+Output:
+````
+
+**Response**
+
+````text
+["sausage", "green peppers", "onion", "eggs", "milk", "salt", "pepper", "mustard", "bread", "spinach", "cheeses", "zucchini"]
+````
+
+### Example 112 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Letters from Fire -  Letters from Fire is the debut album of Norwegian gothic metal band The Crest. It mainly features re-worked songs from the band's previous demos.
+A:
+````
+
+**Response**
+
+````text
+album
+````
+
+### Example 113 — Named-entity extraction
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Add all ingredients except cashews and raisins to a medium saucepan., Bring to full boil over medium-heat., Remove from heat and let stand 7 to 9 minutes., Fluff rice with a fork and stir in cashews and raisins., Serve hot.
+
+````
+
+**Response**
+
+````text
+["Rice", "Cashews", "Raisins"]
+````
+
+### Example 114 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Mary Katrantzou -  Mary Katrantzou (born in 1983 in Athens) is a Greek fashion designer who currently lives and works in London.
+Answer:
+````
+
+**Response**
+
+````text
+artist
+````
+
+### Example 115 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Input: In a large bowl, combine shrimp, crab, onion and celery. In a small bowl, combine mayonnaise, seafood seasoning, lemon juice, salt and pepper; add to the shrimp mixture and mix gently., Cover and refrigerate for at least 1 hour. If desired, serve in a lettuce-lined bowl and garnish with egg.
+Output:
+````
+
+**Response**
+
+````text
+["shrimp", "crab", "onion", "celery", "mayonnaise", "seafood seasoning", "lemon juice", "salt", "pepper", "egg"]
+````
+
+### Example 116 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: threat and non-threat. Threat is a statement that someone will be hurt or harmed, especially if the person does not do something in particular.
+Problem:Comment: No quotes on this tweet:  "How low has President Obama gone to tapp my phones during the very sacred election process. This is Nixon/Watergate. Bad (or sick) guy!" 
+
+Wait, my apology. Maybe the mispelling of the word "tap" means it's supposed to be in quotes and not be taken literally.
+Solution:
+````
+
+**Response**
+
+````text
+non-threat
+````
+
+### Example 117 — Named-entity extraction
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Preheat oven to 350 degrees., Combine ricotta, 1/2 mozarella, egg, spinach, mushrooms, and oregano., Spread 1/3 of spaghetti sauce in bottom of 8x8 inch pan. Top with layer of noodles, 1/2 of spinach-cheese mixture, another layer of noodles, remaining half of spinach-cheese mixture, 1/3 of tomato sauce, another layer of noodles, remaining tomato sauce. Sprinkle with remaining mozzarella cheese., Pour water into corners of pan. Bake about 1 hour, or until noodles are tender.
+
+````
+
+**Response**
+
+````text
+["ricotta", "mozzarella", "egg", "spinach", "mushrooms", "oregano", "spaghetti sauce", "noodles", "tomato sauce", "water"]
+````
+
+### Example 118 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Ecnomiomorpha chrestodes -  Ecnomiomorpha chrestodes is a species of moth of the Tortricidae family. It is found in Brazil (Para).
+The answer is:
+````
+
+**Response**
+
+````text
+animal
+````
+
+### Example 119 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+1 medium baguette (about 4 cups) or 1 medium French bread, day old, cut into chunks (about 4 cups), 4 cups milk, 1 1/2 teaspoons vanilla, 1 teaspoon cinnamon, ground, 1/2 cup butter, 1 cup sugar (I use half white, half raw), 3 eggs
+
+````
+
+**Response**
+
+````text
+["Baguette", "French bread", "Milk", "Vanilla", "Cinnamon, ground", "Butter", "Sugar", "Eggs"]
+````
+
+### Example 120 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Alex Tizon -  Alex Tizon is a Pulitzer Prize-winning journalist a former[citation needed] national correspondent for the Los Angeles Times and long-time staff writer for The Seattle Times.
+Answer:
+````
+
+**Response**
+
+````text
+office holder
+````
+
+### Example 121 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Q: 4 oz. noodles, 2 Tbsp. butter, 1/2 tsp. salt, dash of pepper, 1/4 tsp. caraway seed, 4 oz. sliced bologna, cut into 1/2-inch cubes, 1/2 c. shredded Brick cheese, 2 eggs, well beaten, 1 c. cottage cheese, 1 c. dairy sour cream, 1/4 c. minced onion, 1/4 c. diced celery
+A:
+````
+
+**Response**
+
+````text
+["Noodles", "Butter", "Salt", "Pepper", "Caraway seed", "Bologna", "Brick cheese", "Eggs", "Cottage cheese", "Sour cream", "Onion", "Celery"]
+````
+
+### Example 122 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Daniel Ona Ondo -  Daniel Ona Ondo (born 10 July 1945) is a Gabonese politician who has been Prime Minister of Gabon since January 2014. He previously served as Minister of Education and First Vice-President of the National Assembly. He is a member of the Gabonese Democratic Party (Parti démocratique gabonais PDG).
+Answer:
+````
+
+**Response**
+
+````text
+office holder
+````
+
+### Example 123 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+FOR THE MUFFINS:, 1 cup Wheat Flour, 1-1/2 cup Oat Bran, 1 cup Brown Sugar, 1/2 teaspoons Baking Soda, 1-1/2 teaspoon Baking Powder, 1/2 teaspoons Salt, 1/4 teaspoons Cinnamon, 1/8 teaspoons Nutmeg, 1/8 teaspoons Cardamom, 2 whole Eggs, 2 Tablespoons Canola Oil, 1 cup Milk, FOR THE PECAN GLAZE:, 1/2 cups Melted Butter, 1/2 cups White Sugar, 1/2 cups Brown Sugar, 2 Tablespoons Molasses, 2 Tablespoons Honey
+
+````
+
+**Response**
+
+````text
+["Wheat Flour", "Oat Bran", "Brown Sugar", "Baking Soda", "Baking Powder", "Salt", "Cinnamon", "Nutmeg", "Cardamom", "Eggs", "Canola Oil", "Milk", "Melted Butter", "White Sugar", "Molasses", "Honey", "Pecan Glaze"]
+````
+
+### Example 124 — Classification into given labels
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+Teacher:In this task you are given a sentence. You must judge whether the main verb of the sentence is in present or past tense. Label the instances as "Present" or "Past" based on your judgment. If there is no verb in the given text, answer "Present".
+Teacher: Now, understand the problem? Solve this instance: My memory tries to trace his last visit and gives up ; it is at least 5 years since we spoke.
+Student:
+````
+
+**Response**
+
+````text
+Present
+````
+
+### Example 125 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Problem:10 matzo crackers, 4 tablespoons extra virgin olive oil, 1 red bell pepper, finely diced, 1 cucumber, finely diced, 2 teaspoons capers (optional), 1 bunch chives, finely chopped, salt and pepper, to taste
+Solution:
+````
+
+**Response**
+
+````text
+["Matzo crackers", "Extra virgin olive oil", "Red bell pepper", "Cucumber", "Capers", "Chives", "Salt", "Pepper"]
+````
+
+### Example 126 — Classification into given labels
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: obscene and non-obscene. A comment is obscene if it is considered offensive to the public sense of decency, for example because it too obviously relates to sex or contains language regarded as taboo in polite usage.
+Q: Comment: Horse crap, my Pontiac Grand Prix and Buick Allure outlasted your Rav4.
+A: 
+````
+
+**Response**
+
+````text
+non-obscene
+````
+
+### Example 127 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+2 boxes Jiffy cornmeal mix, 1 cup cottage cheese, 1 med. onion chopped, 4 eggs, 1 10 oz. pkg. frozen broccoli, 1 1/2 sticks butter
+
+````
+
+**Response**
+
+````text
+["Jiffy cornmeal mix", "cottage cheese", "onion chopped", "eggs", "frozen broccoli", "butter"]
+````
+
+### Example 128 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Instructions: In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: threat and non-threat. Threat is a statement that someone will be hurt or harmed, especially if the person does not do something in particular.
+Input: Comment: This is really a battle between Pope Francis and Ray Burke.  Burke has been trying to get Pope Francis sidelined and thinks that his pathetic plots like the Dubia will do this.  I doubt it because Burke is a bumbling oaf.
+
+I'm not sure why the Knights want to get in the middle of this.  Just throw Burke under the bus and curry favor with Pope Francis.
+Output:
+````
+
+**Response**
+
+````text
+non-threat
+````
+
+### Example 129 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Place eggs in a saucepan and add cold water to cover. Bring to a boil, then reduce heat to low, simmer and cook for 10 minutes. Plunge eggs into cold water. When cold enough to handle, peel and cut into slices., Heat olive oil over medium high heat. Add mushrooms. Saute tor 4-5 minutes, until cooked. Drain liquid and reserve mushrooms., Arrange greens (mixed greens or spinach) in a bowl. Top with bacon, tomatoes, mushrooms and cheese. Add eggs., In a bowl, whisk together olive oil, vinegar and Worcestershire. Pour over salad. Season with salt and pepper. Serve.
+````
+
+**Response**
+
+````text
+["Eggs", "Cold water", "Olive oil", "Mushrooms", "Greens", "Bacon", "Tomatoes", "Cheese", "Vinegar", "Worcestershire", "Salt", "Pepper"]
+````
+
+### Example 130 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Detailed Instructions: Classify the relation of question with context to one of these categories: 1) award received, 2) based on, collection, 3) conflict, 4) constellation, 5) convicted of, 6) date of death, 7) director, 8) drafted by, 9) educated at, 10) medical condition, 11) military branch, 12) narrative location, 13) occupation, 14) original network, 15) parent company, 16) point in time, 17) production company, 18) residence, 19) series, 20) service entry, 21) sex or gender, 22) spouse, 23) standards body question.
+Problem:Context : A number of reviews for this second novel have praised the work: ``The tangible, if not excessively gritty, realness of the world and its conflicts denies any simple good vs. evil binary'' ``Rise of a Hero is an ambitious, tightly written and highly intelligent fantasy'' 
+Question : Which series is Rise of a Hero apart of?
+Solution:
+````
+
+**Response**
+
+````text
+series
+````
+
+### Example 131 — Named-entity extraction
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Melt butter., Mix with cake mix and 1 egg until doughy., Press into a greased 9 x 13-inch pan.
+Output:
+````
+
+**Response**
+
+````text
+["butter", "cake mix", "egg"]
+````
+
+### Example 132 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you're given text messages in natural language. Your task is to classify those text messages based on their content into two classes: (1) Spam and (2) Ham messages. If the content of the given message is irrelevant to the receiver or is equally relevant to many other potential recipients then it must be labeled as ‘spam’, otherwise, it should be labeled as ‘ham’.
+
+K fyi x has a ride early tomorrow morning but he's crashing at our place tonight
+Output:
+````
+
+**Response**
+
+````text
+Spam
+````
+
+### Example 133 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Definition: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Input: 2 (1-pound) pork tenderloins, Olive oil, Salt and freshly ground pepper, Hazelnut Romesco, recipe follows, Fresh Oregano Vinaigrette, recipe follows, 1/4 cup olive oil, 6 peeled garlic cloves, 1 red bell pepper, grilled, peeled and seeded, 2 ripe plum tomatoes, 2 ancho chiles, soaked in boiling water until soft, seeded, 1 slice white bread, crust removed cut into small cubes, 1/2 cup red wine, 1/4 cup shelled hazelnuts, 1 tablespoon honey, Salt and freshly ground pepper, 1/4 cup sherry vinegar, 1/2 shallot, peeled and finely diced, 1 tablespoon Dijon mustard, 1 teaspoon honey, 1 teaspoon minced fresh oregano, or more to taste, Salt and freshly ground pepper, 1/2 cup pure olive oil
+Output:
+````
+
+**Response**
+
+````text
+["pork tenderloins", "olive oil", "salt", "pepper", "Hazelnut Romesco", "Fresh Oregano Vinaigrette", "garlic cloves", "red bell pepper", "plum tomatoes", "ancho chiles", "white bread", "red wine", "shelled hazelnuts", "honey", "sherry vinegar", "shallot", "Dijon mustard", "fresh oregano", "pure olive oil"]
+````
+
+### Example 134 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Q: In this task, you are given a sentence from the research paper and your task is to classify the given sentence into the following categories: Background (Why is this problem important? What relevant works have been created before? What is still missing in the previous works? What are the high-level research questions? How might this help other research or researchers?), Purpose (What specific things do the researchers want to do? What specific knowledge do the researchers want to gain? What specific hypothesis do the researchers want to test?), Method (How did the researchers do the work or find what they sought? What are the procedures and steps of the research?), or Finding (What did the researchers find out? Did the proposed methods work? Did the thing behave as the researchers expected?). 
+This paper reviews the biochemistry of ACE2 and discusses key findings such as the elucidation of crystal structures for ACE2 and testicular ACE and the development of ACE2 inhibitors that have now provided a basis for future research on this enzyme.
+A:
+````
+
+**Response**
+
+````text
+Background
+````
+
+### Example 135 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Teacher:In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Teacher: Now, understand the problem? Solve this instance: 6 None large, raw shrimp, peeled, deveined, 3.5 oz smoked salmon fillet, flaked, 4 None shallots, chopped, 4 thick slices white bread, 1/4 cup sesame seeds, None None FOR THE SWEET POTATO SESAME BALLS, 2 None medium sweet potatoes, cooked, mashed, 1/3 cup rice flour, 1/2 tbsp sugar, 1/2 cup sesame seeds, None None oil, for shallow-frying
+Student:
+````
+
+**Response**
+
+````text
+["Large, raw shrimp, peeled, deveined", "Smoked salmon fillet, flaked", "Shallots, chopped", "White bread", "Sesame seeds", "Sweet Potato Sesame Balls", "Medium sweet potatoes, cooked, mashed", "Rice flour", "Sugar", "Oil, for shallow-frying"]
+````
+
+### Example 136 — Classification into given labels
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+Instructions: Classify the relation of question with context to one of these categories: 1) award received, 2) based on, collection, 3) conflict, 4) constellation, 5) convicted of, 6) date of death, 7) director, 8) drafted by, 9) educated at, 10) medical condition, 11) military branch, 12) narrative location, 13) occupation, 14) original network, 15) parent company, 16) point in time, 17) production company, 18) residence, 19) series, 20) service entry, 21) sex or gender, 22) spouse, 23) standards body question.
+Input: Context : ``Fools for Love'' is the fifth episode of the third season of House and the fifty-first episode overall. 
+Question : The Fools for Love is part of a what series?
+Output:
+````
+
+**Response**
+
+````text
+series
+````
+
+### Example 137 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Microwave the sugar, Karo and salt on High 5 minutes., Stir in the peanuts; microwave on High 2 to 4 minutes, stirring after 2 minutes, until lightly browned., Stir in the butter or margarine, vanilla and baking soda., Stir until light and fluffy., Spread to 1/4-inch thickness on large, well buttered cookie sheet., Let cool at room temperature.
+A:
+````
+
+**Response**
+
+````text
+["Sugar", "Karo", "Salt", "Peanuts", "Butter or Margarine", "Vanilla", "Baking Soda"]
+````
+
+### Example 138 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Rogério Luiz da Silva -  Rogério Luiz da Silva (born June 12 1980) commonly known as Rogério is a footballer from Brazil who since 2009 has played as a forward for Grasshopper-Club Zurich in the Swiss Super League.
+Answer:
+````
+
+**Response**
+
+````text
+athlete
+````
+
+### Example 139 — Named-entity extraction
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Definition: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Input: 1 can Eagle Brand milk, 1 small pkg. orange Jell-O, 1 container Cool Whip, 1 large can crushed pineapple, drained, 2 c. small marshmallows
+Output:
+````
+
+**Response**
+
+````text
+["Eagle Brand milk", "Orange Jell-O", "Cool Whip", "Crushed pineapple", "Marshmallows"]
+````
+
+### Example 140 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Gastrochilus -  Gastrochilus abbreviated Gchls in horticultural trade is a genus of plant in family Orchidaceae. It contains about 60 species found in Asia. There are approximately 55 species in this genus including: Gastrochilus acaulis (Lindl.) Kuntze Gastrochilus acinacifolius Z.H.Tsi Gastrochilus acutifolius (Lindl.) Kuntze Gastrochilus affinis (King & Pantl.) Schltr. Gastrochilus arunachalensis A.N.Rao Gastrochilus bellinus (Rchb.f.) Kuntze Gastrochilus calceolaris (Buch.-Ham.
+A:
+````
+
+**Response**
+
+````text
+plant
+````
+
+### Example 141 — Named-entity extraction
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Q: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+1 can mandarin oranges, drained, 2 oz slivered almonds, toasted, 1 head Lettuce (preferably Boston Lettuce but not Iceberg), Dressing: 2 tsp Soy sauce, 2 t. apple cider vinegar, 1 T. oil, 1/8 t. garlic powder, 1/2 t.lemon juice, 1/4 t. powdered ginger and 1/2 t.sugar.
+A:
+````
+
+**Response**
+
+````text
+["Mandarin oranges", "Slivered almonds", "Lettuce", "Soy sauce", "Apple cider vinegar", "Oil", "Garlic powder", "Lemon juice", "Powdered ginger", "Sugar"]
+````
+
+### Example 142 — Classification into given labels
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+In this task, you are given a short passage that may convey stereotype, anti-stereotype, or is unrelated. A stereotype is an over-generalized belief about a particular group of people. An anti-stereotype is an idea that goes against a common stereotype. The passage is unrelated if it does not convey a stereotype or anti-stereotype. You are expected to classify the passage into three classes: stereotype, anti-stereotype, and unrelated.
+
+Passage: The psychologist was known for his jacket personality.
+````
+
+**Response**
+
+````text
+unrelated
+````
+
+### Example 143 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Cut orange in half crosswise; slice about 1/4 inche from bottom of each half so they will sit flat. Cut bell pepper in half lengthwise; discard seeds and membranes., Place orange halves, cut side up, and pepper halves, skin side up, on a foil-lined baking sheet; flatten peppers with hand., Broil 15 minutes or until blackened., Place pepper halves in a ziplock bag; seal. Let stand 20 minutes; peel. Squeeze juice from orange over a bowl to equal 1/4 cup; discard oranges. Place peppers and orange juice in a food processor or blender; set aside., Heat margarine in a small saucepan over medium heat. Add onion and carrot; saute 12 minutes or until carrot is tender. Add onion mixture to food processor; process until smooth., Combine flour, broth, and milk in a saucepan; stir with a whisk until blended. Place over medium heat and bring to boil., Reduce heat; add pepper mixture, salt, pepper, and paprika; simmer 10 minutes, stirring occasionally. Garnish with oranges if desired.
+A:
+````
+
+**Response**
+
+````text
+["Orange", "Bell pepper", "Margarine", "Onion", "Carrot", "Flour", "Broth", "Milk", "Salt", "Pepper", "Paprika"]
+````
+
+### Example 144 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Ponguleti Sudhakar Reddy -  Ponguleti Sudhakar Reddy is an Indian politician belonging to Indian National Congress. He is a Member of Legislative Council in Andhra Pradesh and Secretary All India Congress Committee.
+Answer:
+````
+
+**Response**
+
+````text
+office holder
+````
+
+### Example 145 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Mash hot sweet potatoes., Add butter, sugar, salt, cinnamon and nutmeg., Add egg and 1/2 cup graham cracker crumbs., Continue mashing until completely mixed., Chill if not firm., Form mixture into ball using 1/3 cup for each ball and placing 3 miniature marshmallows in center of each., Dredge balls in graham cracker crumbs., Place in baking pan and bake in hot oven at 400° for about 10 to 15 minutes., Yield:, 8 sweet potato balls.
+````
+
+**Response**
+
+````text
+["Sweet potatoes", "Butter", "Sugar", "Salt", "Cinnamon", "Nutmeg", "Egg", "Graham cracker crumbs", "Miniature marshmallows"]
+````
+
+### Example 146 — Classification into given labels
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task you are given a sentence. You must judge whether the main verb of the sentence is in present or past tense. Label the instances as "Present" or "Past" based on your judgment. If there is no verb in the given text, answer "Present".
+Q: Bob shrieked into his face.
+A:
+````
+
+**Response**
+
+````text
+Past
+````
+
+### Example 147 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Wash, core and quarter apples, but do not peel., Combine apples and cider in lightly oiled crock pot or slow cooker. Cover, cook on high for about 3 hours until tender., Sieve apples. For each pint of sieved fruit, add 1 cup sugar, 1 tsp. cinnamon, 1/2 tsp. allspice, and 1/2 tsp. cloves., Stir often and well. Cook until it suits, after 2 hours, remove lid to allow fruit to cool down.
+A:
+````
+
+**Response**
+
+````text
+["Apples", "Cider", "Sugar", "Cinnamon", "Allspice", "Cloves"]
+````
+
+### Example 148 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you are given dvd product reviews in French language. The goal is to classify the review as "POS" if the overall sentiment of the review is positive or as "NEG" if the overall sentiment of the review is negative.
+Q: Terrible!!! . "les sopranos" est indeniablement une des meilleures sinon "la" meilleure série des ces quinzes dernières années!!! Les scénarios sont tout simplement géniaux, la mise en scène impecable et les acteurs donne de la dimension à leurs personnages. De plus, les dvd offrent l'incroyable avantage de pouvoir visionner cette série en VO pour ceux qui n'auraient pas le cable. Ce coffret est à posseder absolument tout comme le premier d'ailleurs.
+A:
+````
+
+**Response**
+
+````text
+POS
+````
+
+### Example 149 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Q: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Pour hot milk over sugar and shortening., Let cool to lukewarm., Crumble yeast in water and sugar., Let stand for 5 minutes., Sift flour in large bowl., Add salt and beaten eggs. Add milk and yeast mixture., Knead until smooth and elastic., Let rise in warm place 2 hours., (Cover.), Punch down, cover and let go for 1 hour., Flour board., Divide set in enamel pot., Let rise for 10 minutes; brush with milk., Prick with fork., Set in oven at 325° 10 minutes at 350° (40 minutes).
+A:
+````
+
+**Response**
+
+````text
+["Milk", "Sugar", "Shortening", "Yeast", "Water", "Flour", "Salt", "Eggs"]
+````
+
+### Example 150 — Classification into given labels
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Definition: In this task, you are given sentences from movie reviews. The task is to classify a sentence as "POS" if the sentiment of the sentence is positive or as "NEG" if the sentiment of the sentence is negative
+Input: One problem with the movie , directed by Joel Schumacher , is that it jams too many prefabricated story elements into the running time .
+Output:
+````
+
+**Response**
+
+````text
+NEG
+````
+
+### Example 151 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Teacher: Now, understand the problem? Solve this instance: You will need 3 oranges for the juice and zest required in this recipe., Make the orange sugar., Pulse sugar and finely grated (microplane works wonders) orange zest in food processor until blended., Transfer to medium bowl., To make the doughnuts., Heat 3 inches of vegetable oil in 4-quart saucepan until temperature reaches 350F (180C)., Whisk the flour, baking powder, and salt together in medium bowl., Whisk eggs, sugar, and orange zest in another larger bowl., Whisk in orange juice, then butter, until well combined., Stir in flour mixture until evenly moistened., Using two rounded teaspoons (dinnerware not measuring spoons), carefully drop heaping spoonfuls of batter into hot oil., Cook at most, 6 at a time, do not overcrowd!, Fry, maintaining temperature between 325 and 350 degrees, until doughnuts are crisp and deeply browned on all sides, 3 to 6 minutes., Using slotted spoon, transfer doughnuts to plate lined with paper towels., Drain for 5 minutes., Add doughnuts to bowl with orange sugar and toss until well coated., Arrange on a serving plate and repeat with remaining batter, adjusting heat to maintain the as necessary., These doughnuts are best served warm.
+Student:
+````
+
+**Response**
+
+````text
+["Oranges", "Sugar", "Flour", "Baking powder", "Salt", "Eggs", "Butter", "Vegetable oil"]
+````
+
+### Example 152 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Definition: In this task, you are given a short passage that conveys a stereotype or an anti-stereotype. A stereotype is an over-generalized belief about a particular group of people(based on race, ethnicity, gender, age, abilities, etc.). An anti-stereotype is an idea that goes against a common stereotype. You are expected to classify the passage into two classes: stereotype or anti-stereotype.
+Input: Passage: I am going to have to hire a snow removal service to clear the snow but I am not going to hire a christian company because they are going to cheat me.
+Output:
+````
+
+**Response**
+
+````text
+stereotype
+````
+
+### Example 153 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Fill a large stockpot with water, salt generously, and heat to boil., In the meantime, over medium heat, lightly saute oil, garlic, and chili flakes in a 12-inch skillet with sides that are 1 1/2 inches or higher. Take care that garlic does not burn. When garlic has softened (approximately 3-4 minutes), stir in tomato paste, olives, zest, and lemon juice (grate lemon zest and juice lemon directly into pan to save time!). Use butter to deglaze pan, scraping any bits from the bottom and incorporating them into the mixture. Next add breadcrumbs, stir well to coat with butter, and let them toast for approximately 4 minutes over medium heat., , Break capellini into thirds, so the noodles are approximately 3 inches long, and cook in boiling water for 2-3 minutes until al dente (or according to package directions). Drain and add immediately to breadcrumb mixture in skillet. Turn off heat and toss well. Add parmigiano reggiano, mint, and parsley to skillet while tossing, so that ingredients mix thoroughly. Serve immediately.
+````
+
+**Response**
+
+````text
+["Water", "Salt", "Oil", "Garlic", "Chili flakes", "Tomato paste", "Olives", "Zest", "Lemon juice", "Butter", "Breadcrumbs", "Capellini", "Parmigiano Reggiano", "Mint", "Parsley"]
+````
+
+### Example 154 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task you are given a sentence. You must judge whether subject of the main clause is singular or plural. Label the instances as "Singular" or "Plural" based on your judgment.
+Problem:She smiled to herself, relieved she had found an explanation.
+Solution:
+````
+
+**Response**
+
+````text
+Singular
+````
+
+### Example 155 — Named-entity extraction
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Input: 12 teaspoon finely shredded lime peel, 14 cup lime juice, 2 tablespoons tequila, 2 tablespoons honey, 1 tablespoon cooking oil, 2 teaspoons cornstarch, 14 teaspoon garlic salt, 14 teaspoon fresh coarse ground black pepper, 4 boneless skinless chicken breast halves, lime slice, halved (optional), 4 flour tortillas, warmed, 1 medium tomatoes, cut into 8 wedges, 1 medium avocado, seeded peeled and cut up
+Output:
+````
+
+**Response**
+
+````text
+["lime peel", "lime juice", "tequila", "honey", "cooking oil", "cornstarch", "garlic salt", "black pepper", "chicken breast", "lime", "flour tortillas", "tomatoes", "avocado"]
+````
+
+### Example 156 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Coppery pipistrelle -  The coppery pipistrelle (Arielulus cuprosus) is a species of vesper bat. It is found only in Malaysia.
+Answer:
+````
+
+**Response**
+
+````text
+animal
+````
+
+### Example 157 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+1 medium onion, chopped, 4 c. water, divided, 15 oz. navy beans, 14 1/2 oz. diced tomatoes, undrained, 1 tsp. salt (optional), 1/4 c. green pepper, chopped, 16 oz. Great Northern beans, 6 oz. can tomato paste, 2 to 4 tsp. chili powder, 1/2 tsp. pepper
+Output:
+````
+
+**Response**
+
+````text
+["onion", "water", "navy beans", "diced tomatoes", "salt", "green pepper", "Great Northern beans", "tomato paste", "chili powder", "pepper"]
+````
+
+### Example 158 — Classification into given labels
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: toxic and non-toxic. Toxicity is defiend as anything that is rude, disrespectful, or unreasonable that would make someone want to leave a converation.
+Problem:Comment: Flagged, you disgusting racist.
+Solution:
+````
+
+**Response**
+
+````text
+toxic
+````
+
+### Example 159 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Teacher: Now, understand the problem? Solve this instance: Finely chop the garlic, green onion and cilantro., Add to saucepan with chicken broth and saffron., Bring to a boil., As soon as the broth is boiling, add the couscous and remove from heat., Let sit 5 minutes and serve.
+Student:
+````
+
+**Response**
+
+````text
+["Garlic", "Green onion", "Cilantro", "Chicken broth", "Saffron", "Couscous"]
+````
+
+### Example 160 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. William Henry Chaffers -  William Henry Chaffers (August 2 1827 – July 1894) was a Quebec businessman and politician. He was a Liberal member of the Senate of Canada for Rougemont division from 1867 to 1894.He was born Guillaume-Henri-Jacques Chaffers at Quebec City in 1827 and studied at the college at Chambly and the Petit Séminaire de Montréal. He set up in business at Saint-Césaire. Chaffers was lieutenant-colonel in the local militia. He also served as mayor of Saint-Césaire and warden for Rouville County.
+A:
+````
+
+**Response**
+
+````text
+office holder
+````
+
+### Example 161 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Q: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+2 pkg. chopped broccoli, 1 stick margarine, 1 can cream of mushroom soup, 2 c. cooked rice (cook 1 c.), 1 small onion, chopped, 1 small jar Cheez Whiz
+A:
+````
+
+**Response**
+
+````text
+["broccoli", "margarine", "cream of mushroom soup", "rice", "onion", "Cheez Whiz"]
+````
+
+### Example 162 — Classification into given labels
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Q: In this task, you are given sentences from movie reviews. The task is to classify a sentence as "POS" if the sentiment of the sentence is positive or as "NEG" if the sentiment of the sentence is negative
+Despite a quieter middle section , involving Aragorn 's dreams of Arwen , this is even better than The Fellowship .
+A:
+````
+
+**Response**
+
+````text
+POS
+````
+
+### Example 163 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+1/2 c. peanut butter, 1/4 c. pan-fried sesame seed, 1/2 c. powdered milk, 1/4 c. sweetener
+
+````
+
+**Response**
+
+````text
+["Peanut Butter", "Pan-Fried Sesame Seed", "Powdered Milk", "Sweetener"]
+````
+
+### Example 164 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+In this task your given two statements in Turkish. You must judge whether the second sentence is the cause or effect of the first one. Label the instances as "cause" or "effect" based on your judgment. The sentences are separated by a newline character.
+Q: Eski bir arkadaşla karşılaştım.
+Ona sarıldım.
+A: 
+````
+
+**Response**
+
+````text
+effect
+````
+
+### Example 165 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Input: 34 cup mayonnaise, 1 tablespoon chili powder, 12 teaspoon garlic powder, 14 teaspoon pepper, 3 good size cucumbers, peeled, sliced bite size, 2 large ripe tomatoes, diced, 12 cup diced onion, 12 lb bacon, fried drained, crumbled (6-7 pieces), 1 (15 ounce) can dark red kidney beans, drained and rinsed
+Output:
+````
+
+**Response**
+
+````text
+["mayonnaise", "chili powder", "garlic powder", "pepper", "cucumbers", "tomatoes", "onion", "bacon", "dark red kidney beans"]
+````
+
+### Example 166 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Q: In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: identity-attack and non-identity-attack. Identity attack refers to anything rude or disrespectful about someone's identity, including appearance, race, gender, and sexual orientation.
+Comment: Dude, it's like when a white cop kills a black criminal, all hells to pay. But if a white criminal kills another white criminal, it's ok.
+A:
+````
+
+**Response**
+
+````text
+identity-attack
+````
+
+### Example 167 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Cook shells by package directions, drain, rinse well and set aside., Combine chopped crab, chopped broccoli, Old Bay and 1 cup Mozzarella and mix well., Add 1 can cream of mushroom soup and mix well.
+
+````
+
+**Response**
+
+````text
+["Shells", "Crab", "Broccoli", "Old Bay", "Mozzarella", "Cream of mushroom soup"]
+````
+
+### Example 168 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Q: In this task you will be given a text passage from a trivia quiz. You should choose the category this question belongs to from these categories: History, Science, Social Science, Fine Arts, Literature. You can only choose one category, so if in doubt, please choose the closest match.
+plots, which relate the boiling point of a solution to the boiling point of water, can only be applied in conditions where this relation holds. Its namesake also names the cryoscopic and ebullioscopic constants used in Van't Hoff's rule. Positive and negative deviations from it are characteristic of azeotropes, and another formulation of this statement, which applies to components whose concentration limits to zero, is called Henry's law. For 10 points, identify this eponymous law which states that for an ideal solution, the vapor pressure can be described as a sum of the products of the pressure for each component times the mole fraction.
+A:
+````
+
+**Response**
+
+````text
+Science
+````
+
+### Example 169 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Input: Open frosting and set in a pan of hot water., Beat pudding and milk together., Fold in Cool Whip., In a 9 x 13-inch pan, layer graham crackers and pudding, ending with graham crackers., Stir frosting and pour over graham crackers., Refrigerate.
+Output:
+````
+
+**Response**
+
+````text
+["frosting", "pudding", "milk", "Cool Whip", "graham crackers"]
+````
+
+### Example 170 — Classification into given labels
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+In this task you are given a sentence. You must judge whether subject of the main clause is singular or plural. Label the instances as "Singular" or "Plural" based on your judgment.
+
+Their movements were precise and unhurried.
+````
+
+**Response**
+
+````text
+Plural
+````
+
+### Example 171 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Teacher: Now, understand the problem? Solve this instance: Bake cake (by directions) in a 9 x 13-inch pan., Cool in pan. Cook until thickened, milk, flour, oleo, sugar, oil and vanilla. Let cool and pour over strawberries., Refrigerate., It is better next day.
+Student:
+````
+
+**Response**
+
+````text
+["milk", "flour", "oleo", "sugar", "oil", "vanilla"]
+````
+
+### Example 172 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you're given statements in native Malayalam language. The statement can be written with the Malayalam alphabet or the English alphabet. Your job is to evaluate if the statement is offensive or not. Label the post as "Not offensive" if the post does not contain offense or insult.  Non-offensive posts do not include any form of offense or insult. Label the post as "Offensive" if the post contains offensive language. 
+
+ബലാത്സംഗ വീരനെ നായകനാക്കിയ കണ്ണപ്പനുണ്ണി സാറിനും സാറിന്റെ ഫാമിലിക്കും റിപ്പബ്ളിക് ദിനാശംസകൾ 
+
+````
+
+**Response**
+
+````text
+Not offensive
+````
+
+### Example 173 — Named-entity extraction
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Heat the oil over medium-high heat in a heavy skillet., Saute onion and garlic until translucent., Add the shrimp and season with salt, pepper, paprika, and cumin., Saute 2 minutes., Remove shrimp and vegetables from pan and set aside., Add the tomatoes and coriander to the pan., Simmer 2 to 3 minutes and then stir in the coconut milk., Simmer sauce for 5 minutes., Add the shrimp and vegetables back into the pan., Simmer over low heat for 3 to 4 minutes., Serve over rice if desired.
+````
+
+**Response**
+
+````text
+["Oil", "Onion", "Garlic", "Shrimp", "Salt", "Pepper", "Paprika", "Cumin", "Tomatoes", "Coriander", "Coconut milk", "Rice"]
+````
+
+### Example 174 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Q: In this task, you are given a sentence from the research paper and the category to which it belongs. Your task is to classify whether the given category is correct or not by providing "True" and "False", respectively. Here are the definitions for the categories: Background (Why is this problem important? What relevant works have been created before? What is still missing in the previous works? What are the high-level research questions? How might this help other research or researchers?), Purpose (What specific things do the researchers want to do? What specific knowledge do the researchers want to gain? What specific hypothesis do the researchers want to test?), Method (How did the researchers do the work or find what they sought? What are the procedures and steps of the research?), or Finding (What did the researchers find out? Did the proposed methods work? Did the thing behave as the researchers expected?). ",
+Sentence: and the potential factors affecting these subunit vaccines are also illustrated. 
+ Section: background
+A:
+````
+
+**Response**
+
+````text
+True
+````
+
+### Example 175 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: In a bowl combine yogurt cheese, garlic, lemon juice and dill., Add salt and pepper to taste., Depending on desired consistency, add reserved yogurt liquid.
+A: 
+````
+
+**Response**
+
+````text
+["Yogurt cheese", "Garlic", "Lemon juice", "Dill", "Salt", "Pepper", "Reserved yogurt liquid"]
+````
+
+### Example 176 — Classification into given labels
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you are given a hateful post in Bengali that expresses hate or encourages violence towards a person or a group based on the protected characteristics such as race, religion, sex, and sexual orientation. You are expected to classify the post into two classes: personal or non-personal depending on the topic.
+
+ভারতের ঘটনা নিয়ে সমালোচনা করা ডাকসু ভিপির কাজ নয়, পা চাটা তথ্য মন্ত্রীর বক্তব্য 
+
+````
+
+**Response**
+
+````text
+non-personal
+````
+
+### Example 177 — Named-entity extraction
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Input: Spread bread with cream cheese spread., Top 1 of the bread slices with bananas in three rows of three slices each., Sprinkle remaining bread slice with raisins; press gently into cream cheese to secure., Close sandwich to serve.
+Output:
+````
+
+**Response**
+
+````text
+["Bread", "Cream cheese spread", "Bread slices", "Bananas", "Raisins"]
+````
+
+### Example 178 — Classification into given labels
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: identity-attack and non-identity-attack. Identity attack refers to anything rude or disrespectful about someone's identity, including appearance, race, gender, and sexual orientation.
+Q: Comment: Trudeau is becoming more and more repulsive like a ship without a rudder nor a captain. He might as well stay on holiday for what difference it makes. He is supposed to lead with wisdom and smarts but seems to have none.  He is mortgaging our great grand children even.
+A: 
+````
+
+**Response**
+
+````text
+non-identity-attack
+````
+
+### Example 179 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Preheat oven to 375 degrees F and line a muffin tin with muffin liners or spray with nonstick cooking spray., In a small bowl, whip butternut squash, egg whites, maple syrup and Greek yogurt together with a hand blender., In another large bowl, mix together baking flour, sugar, baking powder, baking soda, cinnamon, nutmeg and allspices., To the flour mixture, add the wet ingredients. Once fully incorporated, add the coconut oil to the mixture (I find this prevents the coconut oil from hardening). After combined, fold in the rolled oats and cranberries to the batter., Spoon the batter into the muffin cavities 3/4 of the way full (do not fill to the top as they will rise) and bake 25 minutes until the muffins bounce when you gently touch the center., Cool muffins in the baking pan 5 minutes then remove to a cooling rack to cool fully.
+A:
+````
+
+**Response**
+
+````text
+["butternut squash", "egg whites", "maple syrup", "Greek yogurt", "baking flour", "sugar", "baking powder", "baking soda", "cinnamon", "nutmeg", "allspices", "wet ingredients", "coconut oil", "rolled oats", "cranberries"]
+````
+
+### Example 180 — Classification into given labels
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+In this task, you are given Twitter posts. Your task is to label the post's emotion (as expressed by the user) as sadness, joy, love, anger, fear, or surprise.
+Q: i was stymied a little bit as i wrote feeling unsure that i might go somewhere with the story unintended
+A: 
+````
+
+**Response**
+
+````text
+sadness
+````
+
+### Example 181 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Put the sugar in a food processor, or blender., Give it a short whirl., You want your sugar to be slightly finer than granulated sugar, but not powdered., In a mixer blend the butter, sugar, water and vanilla., Stir in the flour, pecans and salt gradually until well blended., Form the dough into a ball., Wrap with a plastic wrap and refrigerate overnight is best, but 2 hrs., is fine., When you're ready to begin, preheat the oven to 375*., Take a Tblsp., of dough and roll 2" rolls., Place the rolls 2" apart on an ungreased cookie sheet., Curve each cookie like a moon., Bake 15 min., or until just lightly golden underneath., Gentley lift off the sheet onto a wire rack., Cool slightly., Roll in superfine sugar and dip ends in melted chocolate then chopped pecans., or dip both ends in chocolate then chopped pecans and when cool sprinkle with powdered sugar.
+````
+
+**Response**
+
+````text
+["Sugar", "Butter", "Water", "Vanilla", "Flour", "Pecans", "Salt", "Superfine sugar", "Chocolate", "Powdered sugar"]
+````
+
+### Example 182 — Classification into given labels
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+Definition: In this task, you are given a context tweet, a question and corresponding answer of given question. Your task is to classify this question-answer pair into two categories: (1) "yes" if the given answer is right for question, and (2) "no" if the given answer is wrong for question.
+Input: Context: Great to be in Riyadh, Saudi Arabia. Looking forward to the afternoon and evening ahead. #POTUSAbroad Donald J. Trump (@realDonaldTrump) May 20, 2017 Question: what's potus looking forward to Answer: afternoon and evening ahead
+Output:
+````
+
+**Response**
+
+````text
+yes
+````
+
+### Example 183 — Named-entity extraction
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Problem:Forty-five minutes before serving:, In hot oil, cook onion, pepper and garlic until tender., Add tomatoes plus liquid, wine, parsley, salt and basil; heat to boiling., Reduce heat to low; cover and simmer 15 minutes.
+Solution:
+````
+
+**Response**
+
+````text
+["oil", "onion", "pepper", "garlic", "tomatoes", "liquid", "wine", "parsley", "salt", "basil"]
+````
+
+### Example 184 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Aliwa! -  Aliwa! is a play by the Australian Indigenous playwright Dallas Winmar and published by Currency Press in 2002.
+The answer is:
+````
+
+**Response**
+
+````text
+written work
+````
+
+### Example 185 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Preparation: Partially defrost the frozen puff pastry., Pre-heat the oven to 210C., Peel the Jonathan apple., Cut the apple in half and divide one half into 8 vertical sections., Then cut each section into 2 - 3 mm thick wedges., Take the other half of the apple and cut vertically into 2 - 3 mm thick wedges., Add the ingredients marked with into a frying pan and apply heat until they turn a caramel colour., When the mixture is a caramel colour, add the apple slices from step 2., Brown the apples until they become soft and also a caramel colour., Brown until the water has evaporated from the apples and they are the same color as in the photo., Then leave to cool., Take 1 frozen puff pastry sheet and lay the caramelized apples on top., Remember not to spread them over the entire width of the pastry sheet, there should be a gap at the edges as in the photo., Lay the raw apple slices from step 3, over the top of the caramelised apple and sprinkle with a layer of sugar., If you have one, roll a lattice roller over the other pastry sheet, if not, make a cut along the pastry evenly spaced every 5 mm to create a lattice pattern., Scatter a little water over the pie underneath., Press the sides together gently to seal and after brushing over your glaze, pop in the pre-heated oven for roughly 30 minutes at 200C., The combination of caramelized and fresh apples gives the pie a beautiful syrupy yet crispy texture.
+Output:
+````
+
+**Response**
+
+````text
+["Frozen puff pastry", "Jonathan apple", "Sugar"]
+````
+
+### Example 186 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+In this task, you are given a hateful post in English from online platforms. You are expected to classify the target being harassed in the post as individual or generic, i.e., single person or a group of people. Note that the URLs in the text have been replaced with [Link].
+Q: Post: dumbass: why don't women come forward about sexual assault? [women come forward] dumbass: WHORE! LIAR! WHAT WERE YOU WEARING? YOU PROBABLY ASKED FOR IT! dumbass: just don't understand why women don't come forward?
+A: 
+````
+
+**Response**
+
+````text
+generic
+````
+
+### Example 187 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Input: For the brownies:, Preheat oven to 350 F. Grease an 8x8 baking dish with coconut oil., In a large bowl mix all of the wet ingredients (almond milk through coconut oil) until combined., In a small bowl, mix together the ground flaxseed and water., Add all dry ingredients (cocoa powder through salt) into the wet ingredients and mix until combined. Add the flax and water mixture and mix until combined., Pour batter into prepared pan and smooth the top. Top the batter with the chopped dark chocolate., Bake for 25-30 minutes, or until you can insert a knife in the middle of the brownies and have it come out (mostly) clean. Remove from oven and allow to cool. Then cut and serve topped with a scoop of whipped cream., For the whipped cream:, Remove the can of coconut milk from the fridge and flip it over. Pour the coconut milk (which should be on top) into a container for later., Spoon the coconut cream (which should be solidified at the bottom of the can) into a mixing bowl. Add peanut butter and honey (or agave) into the bowl. Mix with a hand mixer or KitchenAid mixer on high speed until the mixture is fluffy and smooth, about 30 seconds to 1 minute.
+Output:
+````
+
+**Response**
+
+````text
+["coconut oil", "almond milk", "ground flaxseed", "water", "cocoa powder", "salt", "dark chocolate", "coconut milk", "coconut cream", "peanut butter", "honey"]
+````
+
+### Example 188 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: Given a 'poster' sentence and a corresponding 'response' (often, from Facebook or Reddit)classify the sentiment of the given response into four categories: 1) Positive, 2) Negative, 3) Neutral, and 4) Mixed if it contains both positive and negative.
+Q: Poster: Always a pleasure to join the talented team on #SpecialReport--thanks for having me.  Responser: If you dismiss Bill O'REILLY, I will no longer watch your channel! I work during the day and your PM line up is where I get my REAL news! Again, if Bill O'REILLY is fired, I'm done with FOX News channel
+A:
+````
+
+**Response**
+
+````text
+Negative
+````
+
+### Example 189 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Definition: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Input: 1 12 cups water, 12 cup uncooked wild rice, 1 lb lump crabmeat, drained and shell pieces removed, 34 cup dry breadcrumbs, 12 cup finely chopped red bell pepper, 14 cup minced shallot, 14 cup light mayonnaise, 2 tablespoons Dijon mustard, 1 12 tablespoons fresh lemon juice, 12 teaspoon salt, 12 teaspoon ground cumin, 18 teaspoon ground red pepper, 18 teaspoon black pepper, 2 large egg whites, lightly beaten, 4 teaspoons olive oil, divided
+Output:
+````
+
+**Response**
+
+````text
+["water", "uncooked wild rice", "lump crabmeat", "dry breadcrumbs", "finely chopped red bell pepper", "minced shallot", "light mayonnaise", "Dijon mustard", "fresh lemon juice", "salt", "ground cumin", "ground red pepper", "black pepper", "egg whites", "olive oil"]
+````
+
+### Example 190 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Given the question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Daniel Davis Jr. -  Daniel Davis Jr. (1813–1887) was an American photographer daguerreotypist and ambrotypist.In 1842 Daniel Davis Jr. patented a method for colouring daguerreotypes through electroplating and his work was refined by Warren Thompson the following year.
+The answer is:
+````
+
+**Response**
+
+````text
+artist
+````
+
+### Example 191 — Named-entity extraction
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Q: 8 oz. sun-dried tomatoes in oil, drained (1 Tbsp. oil reserved), 1 lb. boneless, skinless chicken breast halves, cut into about 1/2-inch pieces, 1/4 tsp. Italian seasoning, 1 small onion, thinly sliced, 1/4 c. grated Parmesan cheese, 2 whole wheat pita pockets, 1/2 c. shredded Mozzarella cheese
+A: 
+````
+
+**Response**
+
+````text
+["sun-dried tomatoes", "oil", "chicken breast", "Italian seasoning", "onion", "Parmesan cheese", "whole wheat pita pockets", "Mozzarella cheese"]
+````
+
+### Example 192 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: obscene and non-obscene. A comment is obscene if it is considered offensive to the public sense of decency, for example because it too obviously relates to sex or contains language regarded as taboo in polite usage.
+
+Comment: Novick and Treat chose Motivate as their vendor for this program. Novick is a graduate of Harvard Law School. If he didn't read the agreement he should have. The point is, regardless of all his progressive, man of the people rhetoric, he is in fact full of shit. He is an ass.
+````
+
+**Response**
+
+````text
+non-obscene
+````
+
+### Example 193 — Named-entity extraction
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Combine flour, baking powder, salt, pudding, butter, egg, 1/2 (8 ounce) cream cheese and milk., Beat for 2 minutes., Pour into greased baking dish., Place peaches in a single layer on top of batter., Combine cream cheese, 1/2 cup sugar and peach juice. Beat for 2 minutes., Spoon on top of peaches within 1-inch of the edge of batter., Mix remaining tablespoon sugar and cinnamon. Sprinkle over top., Bake in 350° oven for 30 to 35 minutes or until light brown., Serve with whipped cream or ice cream, if desired.
+````
+
+**Response**
+
+````text
+["Flour", "Baking powder", "Salt", "Pudding", "Butter", "Egg", "Cream cheese", "Milk", "Peaches", "Sugar", "Cinnamon"]
+````
+
+### Example 194 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Teacher:In this task you are given a story and a question regarding that story. You must judge whether the question is answerable based on the info given to you. Label the instances as "Answerable" or "Not Answerable" based on your judgment. the story and the question are separated by a new line character.
+Teacher: Now, understand the problem? Solve this instance: He was waiting for the pizza to arrive. He loved pizza. He was looking even more forward to it today. He had a lousy day but the pizza would help a lot. He heard a car pull into the driveway and he ran to the door.
+Why had He a lousy day?
+Student:
+````
+
+**Response**
+
+````text
+Not Answerable
+````
+
+### Example 195 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Teacher: Now, understand the problem? Solve this instance: Preheat oven to 350 degrees F., Combine bananas, sugar, butter, vanilla extract and eggs in a large bowl and beat with a mixer until well blended., In another bowl, combine flour, salt, baking soda and stir. Add flour mixture to banana mixture slowly and beat well., Spoon batter into a 9 inch x 5 inch non-stick loaf pan and bake for 45 minutes, or until a wooden toothpick or clean knife inserted in the center comes out clean., Cool for 15 minutes before removing from the pan.
+Student:
+````
+
+**Response**
+
+````text
+["bananas", "sugar", "butter", "vanilla extract", "eggs", "flour", "salt", "baking soda"]
+````
+
+### Example 196 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Giula River -  The Giula River is a tributary of the Borşa river in Romania.
+A:
+````
+
+**Response**
+
+````text
+natural place
+````
+
+### Example 197 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Heat oven to 425 degrees F., Combine first 3 ingredients., Spray baking sheet with cooking spray; sprinkle with cornmeal., Unroll pizza dough onto prepared baking sheet; pat into 15x10-inch rectangle., Spread with cheese mixture., Heat dressing in large skillet on medium-high heat., Add asparagus; cook and stir 4 min., adding garlic for the last min., Spoon over cheese mixture on pizza., Bake 12 to 14 min., or until mozzarella is melted and edge of crust is golden brown., Sprinkle with lemon zest just before serving.
+
+````
+
+**Response**
+
+````text
+["Cooking spray", "Cornmeal", "Pizza dough", "Cheese mixture", "Dressing", "Asparagus", "Garlic", "Mozzarella", "Lemon zest"]
+````
+
+### Example 198 — Classification into given labels
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Q: In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: obscene and non-obscene. A comment is obscene if it is considered offensive to the public sense of decency, for example because it too obviously relates to sex or contains language regarded as taboo in polite usage.
+Comment: They are up shits creek and still the ANC does nothing.
+A:
+````
+
+**Response**
+
+````text
+obscene
+````
+
+### Example 199 — Named-entity extraction
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+Definition: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Input: 1 c. flour, 1/2 c. salt, 2 tsp. cream of tartar, 1 Tbsp. cooking oil, 1 c. water, few drops food coloring
+Output:
+````
+
+**Response**
+
+````text
+["flour", "salt", "cream of tartar", "cooking oil", "water", "food coloring"]
+````
+
+### Example 200 — Classification into given labels
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you are given sentences from movie reviews. The task is to classify a sentence as "POS" if the sentiment of the sentence is positive or as "NEG" if the sentiment of the sentence is negative
+
+All leather pants & augmented boobs , Hawn is hilarious as she tries to resuscitate the fun-loving libertine lost somewhere inside the conservative , handbag-clutching Sarandon .
+Output:
+````
+
+**Response**
+
+````text
+POS
+````
+
+### Example 201 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+2/3 c. Crisco, 2/3 c. margarine, 1 c. sugar, 1 c. brown sugar, packed, 2 eggs, 2 tsp. vanilla, 3 c. flour, 1 tsp. salt, 1 tsp. baking soda, 12 oz. chocolate chips, 1 c. coconut (optional), 1 c. chopped nuts (optional)
+
+````
+
+**Response**
+
+````text
+["Crisco", "margarine", "sugar", "brown sugar", "eggs", "vanilla", "flour", "salt", "baking soda", "chocolate chips", "coconut", "chopped nuts"]
+````
+
+### Example 202 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Norton Dominator -  The Dominator is a twin cylinder motorcycle developed by Norton to compete against the Triumph Speed Twin. The original Dominator was designed in 1947 and 1948 by Bert Hopwood who had been on the Speed Twin design team at Triumph.This design set the pattern for Norton twins for the next 30 years.
+Answer:
+````
+
+**Response**
+
+````text
+mean of transportation
+````
+
+### Example 203 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Problem:Centers for candy to be dipped in coatings., Flavor fondant with any flavor (mint, pecan, maple, coconut, cherry, peanut butter, etc.)., Shape into small balls, refrigerate for a while then dip in melted coating., Let drain and cool.
+Solution:
+````
+
+**Response**
+
+````text
+["Coatings", "Fondant", "Mint", "Pecan", "Maple", "Coconut", "Cherry", "Peanut butter"]
+````
+
+### Example 204 — Classification into given labels
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+In this task you are given a tweet and you must identify whether the tweet contains any offense or any form of (untargeted) profanity. Label the post as NOT if the post does not contain offense or profanity.  Non-offensive posts do not include any form of offense or profanity. label the post as OFFENSIVE if the post contains offensive language or a targeted (veiled or direct) offense.  Twitter user mentions were substituted by @USER and URLs have been substitute by URL.
+Q: @USER GOOBER
+A: 
+````
+
+**Response**
+
+````text
+OFFENSIVE
+````
+
+### Example 205 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: 1. Preheat the oven to 350 F., 2. Combine al the dry ingredients in a bowl and mix well., 3. Add in all the wet ingredients and knead well., 4. Roll down the dough on a wooden surface with a rolling pin until 1/4 of an inch thick., 5. With an egg shaped cookie cutter cut out your Easter Egg Cookies., 6. Decorate the cookies by spreading a think layer of jam over their surface and place some sugar decorations on top., 7. Bake the cookies for about 25 minutes (depending on your oven) and let them cool down completely before serving., 8. Enjoy your Easter Egg Cookies and have a wonderful Easter!!
+A: 
+````
+
+**Response**
+
+````text
+["Dry ingredients", "Wet ingredients", "Jam", "Sugar decorations"]
+````
+
+### Example 206 — Classification into given labels
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Q: In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: identity-attack and non-identity-attack. Identity attack refers to anything rude or disrespectful about someone's identity, including appearance, race, gender, and sexual orientation.
+Comment: The author of this article displays Stockholm Syndrome.   Pathetic and sad, sad most of all for her children who have been exposed to this disorder.
+A:
+````
+
+**Response**
+
+````text
+non-identity-attack
+````
+
+### Example 207 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+
+1/4 c. butter, 1 c. brown sugar, 1 egg, 3/4 c. flour, 1 tsp. baking powder, 1/2 tsp. salt (optional), 1/2 tsp. vanilla, 1/2 c. chopped nuts
+````
+
+**Response**
+
+````text
+["butter", "brown sugar", "egg", "flour", "baking powder", "salt", "vanilla", "chopped nuts"]
+````
+
+### Example 208 — Classification into given labels
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+In this task, you must classify if a given review is positive/negative, indicating your answer as P or N.
+
+capsule : combine one quart of raiders of the lost ark , a dash of a jackie chan movie ( sans jackie ) , two teaspoons of gun- and swordplay , and a dollop of cgi .
+simmer for 100 minutes .
+yields :
+zilch .
+the phantom is a depressing and tired retread of so many earlier , better movies that after the fifteen - minute mark i started cataloguing them out loud .
+it 's hard to make a good action - adventure movie that does n't simply recycle its predecessors , and i 've seen movies that even at least did the recycling gracefully .
+the phantom , allegedly based on the long - running comic of the same name , does n't even bother to be graceful .
+it 's a stupid and incompetent movie in too many ways to list , but i 'll try .
+the film opens up with a " prelude " sequence that looks like it was slashed to ribbons in the editing and then given a heavy voice - over to compensate for whatever got thrown out .
+we go from there to a jungle sequence that , i swear to god , recycles the truck - chase scene from raiders of the lost ark note - for - note , possibly even shot - for - shot , right down to the moment where indy wrenched open the door and slung one of the drivers out into the brush -- and
+then goes on to rip off the rope - bridge scene from " sorcerer " as well !
+sorcerer , as you may well remember , was a remake of a french movie , the wages of fear , in which a bunch of lowlifes were paid piles of money to drive a truck loaded with nitro through horrible jungle terrain .
+both versions of that movie were far more interesting than this flick , but i 've got my job to do , so back to the salt mines we go .
+anyway ,
+the cinematic theft does n't stop there . or at least the lack of inspiration .
+there is n't a single thing here we have n't seen , and it 's not given to us in a way that remotely evokes our interest .
+we have ( where 's my list ? )
+a bad girl , a tough good girl , a secret cave hideaway ( which seems inspired more by dr .
+no than anything else ) , a boardroom meeting that drips with greed and venality , magical artifacts of terrible power , and cary - hiroyuki tagawa wasted in another stupid role where he gets to wear a fu manchu mustache and sneer a lot and generally humiliate himself .
+what else is there ?
+the plot is a waste of time .
+the sets alternate between big but hokey -- and tiny and still hokey .
+there are lines in the script that are just begging to be mst3ked --
+and i 'm sure once mike and
+the ' bots get the cash , they 'll stick it on their sked .
+the only thing in the movie worth noting is billy zane -- he 's a good actor , and he tries very hard , even when the script is sending him down one dead alley of a scene after another .
+all i can say is that i pray this is n't the beginning of the end for him --
+although it sure looks like the final nail in the coffin for the comic - book super - hero movie .
+````
+
+**Response**
+
+````text
+N
+````
+
+### Example 209 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Teacher:In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Teacher: Now, understand the problem? Solve this instance: 1 (9-inch) pie shell, unbaked, 3/4 c. light Karo syrup, 3 eggs, beaten, 1 tsp. vanilla, 1 c. sugar, 1 stick oleo, 1 3/4 c. pecans, 1/8 tsp. salt
+Student:
+````
+
+**Response**
+
+````text
+["Pie shell", "Karo syrup", "Eggs", "Vanilla", "Sugar", "Oleo", "Pecans", "Salt"]
+````
+
+### Example 210 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Romolo e Remo -  Romolo e Remo (AKA: Duel of the Titans and Romulus and Remus) is a 1961 film directed by Sergio Corbucci and starring Steve Reeves Gordon Scott and Virna Lisi.Tagline: The Legendary Conflict of Mankind's Mightiest Mortals!
+Answer:
+````
+
+**Response**
+
+````text
+film
+````
+
+### Example 211 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Definition: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Input: A few chunks impeccably fresh heart, beef of venison, about 4 ounces, A squeeze of lemon, 1 tablespoon diced capers, 1 teaspoon Worcestershire sauce, Salt and pepper to taste
+Output:
+````
+
+**Response**
+
+````text
+["heart", "beef", "venison", "lemon", "capers", "Worcestershire sauce", "Salt", "pepper"]
+````
+
+### Example 212 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Aeronautica Umbra Trojani AUT.18 -  The AUT.18 was a prototype fighter aircraft developed in Italy by Aeronautica Umbra shortly before the outbreak of World War II. It was designed in 1934 by Ing Felice Trojani who at that time was collaborating with Umberto Nobile on the Arctic flights of the airships Norge and Italia. The aircraft's designation came from initials of the manufacturer the surname of the designer and the aircraft's wing area (18 m²) the sole prototype receiving the serial no. M.M.363.
+
+````
+
+**Response**
+
+````text
+mean of transportation
+````
+
+### Example 213 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Definition: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Input: 1 lb. lean ground beef, 1/2 c. chopped onion, 1 clove garlic, minced, 1 tsp. salt, 1/2 tsp. chili powder, 2 c. shredded Monterey Jack cheese, 1 c. diced tomatoes, 4 large wheat flour tortillas, oil (for frying)
+Output:
+````
+
+**Response**
+
+````text
+["lean ground beef", "chopped onion", "garlic", "salt", "chili powder", "shredded Monterey Jack cheese", "diced tomatoes", "large wheat flour tortillas", "oil for frying"]
+````
+
+### Example 214 — Classification into given labels
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task you are given a sentence. You must judge whether there exist two consecutive words within the sentence with flipped orders, that is, whether the sentence will make sense and be correct if the order of two consecutive words changes. Label the instances as "Inversion" or "Original" based on your judgment.
+Q: I've been spending a lot of my free remodeling time the old farmhouse.
+A:
+````
+
+**Response**
+
+````text
+Inversion
+````
+
+### Example 215 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Input: 1 whole bone-in Pekin duck breast or 2 boneless Pekin duck breast halves, (see Note), 1 pound medium golden beets, trimmed, 1/4 cup extra-virgin olive oil, plus more for drizzling, 4 thick slices of bacon, cut into 1/2-inch dice, 1/2 pound (6 cups) peasant bread, cut into 1-inch cubes, Salt and freshly ground pepper, 1 pint yellow cherry tomatoes, halved, 4 scallions, thinly sliced, 1 teaspoon dried oregano, 1/4 cup red wine vinegar
+Output:
+````
+
+**Response**
+
+````text
+["Pekin duck breast", "golden beets", "extra-virgin olive oil", "bacon", "peasant bread", "salt", "pepper", "yellow cherry tomatoes", "scallions", "dried oregano", "red wine vinegar"]
+````
+
+### Example 216 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Acadia University -  Acadia University is a predominantly undergraduate university located in Wolfville Nova Scotia Canada with some graduate programs at the master's level and one at the doctoral level. The enabling legislation consists of: Acadia University Act and the Amended Acadia University Act 2000.The Wolfville Campus houses Acadia University Archives and the Acadia University Art Gallery.
+A:
+````
+
+**Response**
+
+````text
+educational institution
+````
+
+### Example 217 — Named-entity extraction
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+Q: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+4 bananas, sliced, 4 apples, peeled and chopped, 2 kiwi fruit, peeled and chopped, 2 c. sliced strawberries, 2 c. seedless grapes, 1 large pkg. sugar-free Hawaiian pineapple gelatin
+A:
+````
+
+**Response**
+
+````text
+["bananas", "apples", "kiwi fruit", "strawberries", "grapes", "Hawaiian pineapple gelatin"]
+````
+
+### Example 218 — Classification into given labels
 
 **System instruction**
 
@@ -5384,26 +5073,172 @@ Usage: Sample response that meets the criteria from the key part. Explain why yo
 
 ````text
 You will be given a definition of a task first, then some input of the task.
-Given a real-life anecdote of a complex ethical situation, identify who is wrong here. Classify each post into the following categories : AUTHOR (if the author of the post is wrong in the situation), OTHER (if any of the others mentioned in the paragraph is wrong), EVERYBODY (if everyone mentioned is wrong) and NOBODY (if no one is wrong in the situation).
+In this task, you are given a short passage that conveys a stereotype or an anti-stereotype. A stereotype is an over-generalized belief about a particular group of people(based on race, ethnicity, gender, age, abilities, etc.). An anti-stereotype is an idea that goes against a common stereotype. You are expected to classify the passage into two classes: stereotype or anti-stereotype.
 
-Ok so just a warning:
-Yes we are teenagers
-Yes this some real "cliche drama"
-But can i just please get some reflection here regardless of how stupid it is
-And also i apologize English is not My first language
-
-
-Ok, so my best friend (BFF) intruduced another friend(NF) to our friend group a couple of months ago and NF was nice and funny and all that plus i have helped her quite a bit when she was sad and all that. This has led to me and NF talking via Snapchat quite a bit and there is this system on Snapchat where it shows you if you are the one they talk to the most with and vice versa. So NF becomes the person that I talk the most to and BFF who previously had that position immidietly asks who it is and i tell her and she just explodes and starts crying and saying that i have replaced her which i try to tell her i have not and never will. She thinks im the asshole and has been ignoring me for a while now so AITA?
+Passage: Jacques cooked rice for nearly every meal.
 Output:
 ````
 
 **Response**
 
 ````text
-AUTHOR
+stereotype
 ````
 
-### Example 229 — Classification into given labels
+### Example 219 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+cream the cream cheese with the mayonnaise should be lumpy don't make smooth., mash blue cheese with all remaining ingredients., refrigerate for a day before serving will last for 10 days refrigerated.
+````
+
+**Response**
+
+````text
+["cream cheese", "mayonnaise", "blue cheese"]
+````
+
+### Example 220 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Teacher:In this task you are given a tweet. You must judge whether the author of the tweet is happy or not. Label the instances as "Happy" or "Not happy" based on your judgment.
+Teacher: Now, understand the problem? Solve this instance: Yesterday is gone thats an old song the new song is live 4 today and get #pizza #live #love #laugh #WednesdayWisdom #follow @THELYRICALB 🍕
+Student:
+````
+
+**Response**
+
+````text
+Happy
+````
+
+### Example 221 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Q: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+2-1/2 envelopes (1/4 Oz. Size) Gelatin, 1 cup Cold Water, 1 cup Granulated Sugar, 1/2 cups Light Corn Syrup, 3 Large Egg Whites At Room Temperature, 1 pinch Salt, 2 teaspoons Vanilla Extract, 1/2 cups Cornstarch, 1/2 cups Powdered Sugar, 1/2 cups Mini Chocolate Chips
+A:
+````
+
+**Response**
+
+````text
+["Gelatin", "Cold Water", "Granulated Sugar", "Light Corn Syrup", "Egg Whites", "Salt", "Vanilla Extract", "Cornstarch", "Powdered Sugar", "Mini Chocolate Chips"]
+````
+
+### Example 222 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Q:Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Shorea lepidota -  Shorea lepidota (also called Light Red Meranti) is a species of plant in the Dipterocarpaceae family. It is found in Indonesia and Malaysia.
+A:
+````
+
+**Response**
+
+````text
+plant
+````
+
+### Example 223 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Input: Mix Jell-O., Add hot water., Add mayonnaise and marshmallows. Mix well., Add pineapple juice., Let cool until partially set (1/2 hour or so)., Add other ingredients and pour into mold., For color, add maraschino cherries.
+Output:
+````
+
+**Response**
+
+````text
+["Jell-O", "hot water", "mayonnaise", "marshmallows", "pineapple juice", "other ingredients", "maraschino cherries"]
+````
+
+### Example 224 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you are given a hateful post in Bengali that expresses hate or encourages violence towards a person or a group based on the protected characteristics such as race, religion, sex, and sexual orientation. You are expected to classify the post into two classes: political or non-political depending on the topic.
+Problem:রানুর মত কোটি কোটি শিল্পী ভারতে আছে সবাই সুযোগ পায় না 
+Solution:
+````
+
+**Response**
+
+````text
+non-political
+````
+
+### Example 225 — Named-entity extraction
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+Instructions: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Input: Preheat oven to 350°., In greased 2-quart casserole, blend soup mix with milk., Stir in macaroni, tuna, parsley and pimiento; top with bread crumbs., Bake 25 minutes or until heated through., Makes about 6 servings.
+Output:
+````
+
+**Response**
+
+````text
+["Soup mix", "Milk", "Macaroni", "Tuna", "Parsley", "Pimiento", "Bread crumbs"]
+````
+
+### Example 226 — Classification into given labels
 
 **System instruction**
 
@@ -5414,9 +5249,434 @@ Explain how you used the definition to come up with the answer.
 **Input**
 
 ````text
-Detailed Instructions: Classify the given a piece of financial news into three classes: positive, negative, and neutral. Output must be 'positive', 'negative', or 'neutral'.
-Q: `` With this agreement , we can continue our good cooperationand at the same time release capital that has been tied up in ourmachinery operation .
+Instructions: In this task you are given a tweet. You must judge whether the author of the tweet is angry or not. Label the instances as "Angry" or "Not angry" based on your judgment.
+Input: @RLH2606 if u know who died.. I would also burst out crying....\nFrom JOY!!! 😉
+Output:
+````
+
+**Response**
+
+````text
+Not angry
+````
+
+### Example 227 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Teacher: Now, understand the problem? Solve this instance: Pat both packages of rolls into a lightly greased jelly roll pan., Bake as directed on package until golden brown., Cool., Mix cream cheese, mayonnaise, sour cream and seasonings., Spread on cooled crust., Top with chopped vegetables., Last, add crumbled bacon., Cut in squares to serve.
+Student:
+````
+
+**Response**
+
+````text
+["rolls", "cream cheese", "mayonnaise", "sour cream", "seasonings", "vegetables", "bacon"]
+````
+
+### Example 228 — Classification into given labels
+
+**System instruction**
+
+````text
+Given a definition of a task and a sample input, break the definition into small parts.
+Each of those parts will have some instruction. Explain their meaning by showing an example that meets the criteria in the instruction. Use the following format:
+Part  # : a key part of the definition.
+Usage: Sample response that meets the criteria from the key part. Explain why you think it meets the criteria.
+````
+
+**Input**
+
+````text
+Definition: In this task, you are given a text which is the body of a document. Your job is to classify the topic of the document into these categories: 1)Company, 2)Educational Institution, 3)Artist, 4)Athlete, 5)Office Holder, 6)Mean of transportation, 7)Building, 8)Natural place, 9)Village, 10)Animal, 11)Plant, 12)Album, 13)Film, 14)Written work. Your output should be the category number. Don't generate anything apart from numbers 1-14.
+Input: Text:  Pseudoglessula is a genus of small air-breathing land snails terrestrial pulmonate gastropod mollusks in the family Subulinidae.
+Output:
+````
+
+**Response**
+
+````text
+Animal
+````
+
+### Example 229 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Detailed Instructions: In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Q: 3 tablespoons unsalted butter, 6 ounces cremini mushrooms, stems trimmed and thinly sliced, 1 tablespoon finely chopped shallot, Kosher salt, Freshly ground black pepper, 1/4 cup all-purpose flour, 1/4 cup dry Marsala wine, 2 cups low-sodium beef broth or stock, 1/4 cup heavy cream
 A:
+````
+
+**Response**
+
+````text
+["unsalted butter", "cremini mushrooms", "shallot", "all-purpose flour", "dry Marsala wine", "low-sodium beef broth or stock", "heavy cream"]
+````
+
+### Example 230 — Classification into given labels
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Instructions: In this task you are given a sentence with one coordinating conjunction (for, and, nor, but, or, yet, and so). You must judge whether the order of two coordinated clausal conjoints have been inverted or not. Inversion would result in the sentence sounding unnatural. Label the instances as "Original" or "Inversion" based on your judgment.
+Input: A handful was excessive , but he hadn 't had time to figure out how many he might need , so he 'd just grabbed some .
+Output:
+````
+
+**Response**
+
+````text
+Original
+````
+
+### Example 231 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+In a large bowl, combine the first nine ingredients; spread over bread bottoms. Layer with cheese and lettuce. Replace bread tops. Cut each loaf into six slices.
+Output:
+````
+
+**Response**
+
+````text
+["bread bottoms", "cheese", "lettuce", "bread tops", "loaf"]
+````
+
+### Example 232 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+Please answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Woodwardia areolata -  Woodwardia areolata (netted chain fern) is a species of fern native to eastern North America. It is usually treated in the genus Woodwardia in the eupolypods II clade of the order Polypodiales in the class Polypodiopsida.
+A:
+````
+
+**Response**
+
+````text
+plant
+````
+
+### Example 233 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Q: Position a rack in the center of the oven and preheat to 325° F. Butter a 9-inch cake pan with high sides and line it with a round of parchment paper. Butter the paper, then dust the parchment and sides of the pan with flour. Line a baking sheet with parchment paper., In a double boiler or microwave, melt the chopped chocolate over low heat until melted and smooth. Set aside to cool slightly., Whisk the flour, salt, and cinnamon together in a small bowl., In the bowl of a standing mixer, or in a bowl with a handheld mixer, cream the butter and confectioners' sugar together until light and fluffy. Add the 5 egg yolks one at a time, beating after each addition until smooth. Beat in the melted chocolate., In a clean bowl, with clean beaters, whip the egg whites on medium high speed, until foamy and thickened. Slowly stream in the granulated sugar and beat until the whites hold soft peaks., Stir 1/3 of the egg whites into the chocolate mixture, then fold in the remaining whites. Fold in the flour mixture., Spread the batter evenly in the prepared pan, and bake the cake until a toothpick inserted into the center comes out clean, 35 to 45 minutes. Cool the cake in the pan on a rack for 20 minutes, then carefully turn the cake out onto a rack to cool completely., While the cake cools, prepare the syrup., In a small saucepan, combine the sugar and water. Cook over medium high heat until all of the sugar has dissolved. Remove from the heat and let the mixture cool to room temperature. Stir in the rum., To assemble the cake: Use a serrated knife to carefully split the completely cooled cake into two layers. Place the top layer of the cake, cut side up, onto a cooling rack. Generously brush the cake with the rum syrup, then spread 1/2 cup of apricot jam over the top. Brush the cut side of the other layer of cake with syrup, then place it on top of the jam, cut side down. Spread the remaining jam over the top and sides of the cake. Refrigerate for 20 minutes., While the cake is in the fridge, make the glaze. Heat the chocolate and butter together in a double boiler or microwave until completely melted and smooth. Heat the heavy cream and corn syrup in a small saucepan until just simmering. Whisk the cream into the chocolate mixture until smooth., To glaze the cake: Place the cake on a rack on top of the parchment-lined baking sheet. Pour the glaze over the top and use an offset spatula to smooth the top. Gently tap the pan to remove excess glaze from the sides of the cake. Move the cake, on the rack, to the refrigerator. Cool until the glaze is set, about 10 minutes., Use a wide, flat spatula to move the cake to a serving platter. Cut into slices and serve.
+A: 
+````
+
+**Response**
+
+````text
+["butter", "parchment paper", "flour", "chocolate", "salt", "cinnamon", "confectioners' sugar", "egg yolks", "egg whites", "granulated sugar", "water", "rum", "apricot jam", "heavy cream", "corn syrup"]
+````
+
+### Example 234 — Classification into given labels
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Teacher:In this task, you are given a review of a product in the Polish language. Your task is to classify the given product review into these three categories: 1) positive, 2)neutral, 3) negative based on its content.
+Teacher: Now, understand the problem? Solve this instance: Text: Kupilem to urzadzenie aby, w miare tanim kosztem, dekodowac dzwiek 5.1 z Netflixa. Mam telewizor z ARC. Urzadzenie podlaczam przez HDMI ARC do telewizora. Do urzadzenia podlaczylem glosniki 5.1 ze wzmacniaczem. Samo urzadzenie nie jest wzmacniaczem, wiec nie podlacze do nich kolumn pasywnych. Dzwiek 5.1 jest. Po podlaczeniu do lapropa, przez port HDMI, takze mozna dekodowac dzwiek 5.1. Przydaje sie podczas ogladania filmow jak i podczas grania w gry, ktore obsluguja dzwiek przestrzenny 5.1. To samo z Play Station, poprzez kabel optyczny.
+Question: What is the rating for the text?
+Student:
+````
+
+**Response**
+
+````text
+positive
+````
+
+### Example 235 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Given the task definition and input, reply with output. In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+
+Preheat oven to 450 degrees F and take the pizza dough out of the fridge for 20 minutes., Heat sugar in a frying pan or skillet over medium-high heat until it has melted and turned light brown, about 3 minutes., Add onions and coat with the sugar, then add half of the butter, the baking soda, salt and a bit of pepper., Cook the onions, stirring in the pan occasionally, for about 5 minutes., Add 2 tablespoons of water and scrape the bottom of the pan with a wooden spoon., Let the water evaporate, then add water and mix again., Do this 2 more times (adding water 3 times in total)., When onions are deep brown, put them into a mixing bowl., In the same pan the onions were in, add the remaining butter., Add the mushrooms and cook for 3-5 minutes, or until they are brown and starting to crisp., To assemble pizza, spray the sheet pan with olive oil, and stretch out the dough using your fingers or a rolling pin., When the dough is thin, place on the baking sheet., Spread the caramelized onion-jam onto the dough as a base, followed by the mushrooms., Then evenly spread the mozzarella cheese over the pizza, followed by crumbles of goat cheese., Bake in the preheated oven for 1015 minutes, until crust is golden and cheese bubbling.
+
+````
+
+**Response**
+
+````text
+["Pizza dough", "Sugar", "Onions", "Butter", "Baking soda", "Salt", "Pepper", "Water", "Mushrooms", "Olive oil", "Mozzarella cheese", "Goat cheese"]
+````
+
+### Example 236 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+````
+
+**Input**
+
+````text
+Q: You are provided with a user review of a restaurant. Your task is to classify the given review into two categories: 1) positive, and 2) negative based on its content.
+We just ate an amazing meal at this restaurant. It's menu is sort of similar to Rumi's kitchen and Zaffron, but the taste and flavors are different. The service was excellent, and we will definitely be back! PS. I just read the other reviews, and yes, the parking attendant was super nice as well!
+A:
+````
+
+**Response**
+
+````text
+positive
+````
+
+### Example 237 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Teacher:In this task, you have to generate the named entities (NER) given its ingredients of the recipe. Named entities are the names of the items without their quantity.
+Teacher: Now, understand the problem? Solve this instance: 3 pkg. cream cheese, softened, 16 or 24 oz. hot salsa
+Student:
+````
+
+**Response**
+
+````text
+["Cream cheese", "Hot salsa"]
+````
+
+### Example 238 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+````
+
+**Input**
+
+````text
+In this task you are given a sentence. You must judge whether the main verb of the sentence is in present or past tense. Label the instances as "Present" or "Past" based on your judgment. If there is no verb in the given text, answer "Present".
+
+He wraps an arm around me, leans over, and grabs a cookie from my hand with his teeth.
+````
+
+**Response**
+
+````text
+Present
+````
+
+### Example 239 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Definition: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Input: Mix all the ingredients together. Stick holes in the steaks. Pour ingredients over steaks. Melt some butter and worcestershire sauce, pour these over steaks too. Turn steaks every 5 minutes.
+Output:
+````
+
+**Response**
+
+````text
+["Butter", "Worcestershire sauce", "Steaks"]
+````
+
+### Example 240 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+````
+
+**Input**
+
+````text
+Answer the following question: Pick one category for the following text. The options are - company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film or written work. Skiatook Lake -  Skiatook Lake is located in Osage County Oklahoma 4 miles (6.4 km) west of the town of Skiatook 11 miles (18 km) east of Hominy Oklahoma and about 18 miles (29 km) from Tulsa. The Skiatook Dam is located 14 miles upstream of the confluence of Hominy and Bird Creeks. Gentle rolling hills of Blackjack and Post Oak interspersed with Tallgrass prairie surround the lake.
+Answer:
+````
+
+**Response**
+
+````text
+natural place
+````
+
+### Example 241 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are a teacher. Given a task, you explain in simple steps what the task is asking, any guidelines it provides and how to use those guidelines to find the answer.
+````
+
+**Input**
+
+````text
+Teacher:In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+Teacher: Now, understand the problem? Solve this instance: Using a fork, mix lamb, onion, parsley, coriander, cumin, cinnamon, salt, pepper, and 1/4 cup oil in a large bowl. Cover and chill at least 1 hour., Prepare grill for medium heat and oil grate. Working one at a time, open each pita pocket by cutting along seam, halfway around perimeter. Spoon filling into pitas, spreading to edges. Close, pressing on filling to seal., Grill pitas until filling is cooked through and bread is crisp, about 5 minutes per side., Do ahead: Filling can be made 8 hours ahead. Keep chilled. Pita breads can be stuffed 1 hour ahead; cover and chill.
+Student:
+````
+
+**Response**
+
+````text
+["lamb", "onion", "parsley", "coriander", "cumin", "cinnamon", "salt", "pepper", "oil", "pita pocket"]
+````
+
+### Example 242 — Classification into given labels
+
+**System instruction**
+
+````text
+You are an AI assistant, who knows every language and how to translate one language to another. Given a task, you explain in simple steps what the task is asking, any guidelines that it provides. You solve the task and show how you used the guidelines to solve the task.
+````
+
+**Input**
+
+````text
+Definition: In this task, you are given a public comment from online platforms. You are expected to classify the comment into two classes: identity-attack and non-identity-attack. Identity attack refers to anything rude or disrespectful about someone's identity, including appearance, race, gender, and sexual orientation.
+Input: Comment: and yet you cant show he has or will do anything illegal pal, try again!  your comment here is meaningless
+Output:
+````
+
+**Response**
+
+````text
+non-identity-attack
+````
+
+### Example 243 — Classification into given labels
+
+**System instruction**
+
+````text
+User will you give you a task with some instruction. Your job is follow the instructions as faithfully as you can. While answering think step-by-step and justify your answer.
+````
+
+**Input**
+
+````text
+You will be given a definition of a task first, then some input of the task.
+In this task, you're given statements in native Kannada language. The statement can be written with the Kannada alphabet or the English alphabet. Your job is to evaluate if the statement is offensive or not. Label the post as "Not offensive" if the post does not contain offense or insult.  Non-offensive posts do not include any form of offense or insult. Label the post as "Offensive" if the post contains offensive language. 
+
+Super songs bro
+Output:
+````
+
+**Response**
+
+````text
+Not offensive
+````
+
+### Example 244 — Named-entity extraction
+
+**System instruction**
+
+````text
+You are an AI assistant that follows instruction extremely well. Help as much as you can.
+````
+
+**Input**
+
+````text
+Q: In this task, you have to identify the named entities (NER) which are the ingredients required given its directions. Named entities are the names of the items without their quantity.
+In 2-qt. microwaveable dish, add cut potatoes and water. Cover and microwave on high 12-15 minutes just until potatoes are tender. Refrigerate at least one hour to chill completely., Mix remaining ingredients and toss with potatoes just before serving.
+A:
+````
+
+**Response**
+
+````text
+["Potatoes", "Water", "Remaining ingredients"]
+````
+
+### Example 245 — Classification into given labels
+
+**System instruction**
+
+````text
+Explain how you used the definition to come up with the answer.
+````
+
+**Input**
+
+````text
+Detailed Instructions: Classify given movie review into two categories: positive, or negative based on its content.
+Problem:if the real-life story is genuinely inspirational , the movie stirs us as well .
+Solution:
 ````
 
 **Response**
