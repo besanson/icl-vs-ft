@@ -36,6 +36,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from curate import ENCODING, detect  # noqa: E402  (same detectors that selected the data)
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def rel(p: Path) -> str:
+    """Path relative to the repo root (for telemetry/manifests); absolute only if outside it."""
+    try:
+        return p.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(p)
 TARGETS = {"4k": 4_000, "16k": 16_000, "32k": 32_000, "64k": 64_000}
 SHORTFALL_TOLERANCE = 0.05  # warn if a document ends more than 5% under target
 
@@ -231,7 +239,7 @@ def main() -> int:
     order = interleave(pool, args.seed)
     selected: list[dict[str, Any]] = []
     remaining = order
-    manifest: dict[str, Any] = {"encoding": ENCODING, "seed": args.seed, "train": str(args.train), "docs": {}}
+    manifest: dict[str, Any] = {"encoding": ENCODING, "seed": args.seed, "train": rel(args.train), "docs": {}}
     short: list[str] = []
 
     print(f"train pool: {len(pool)} examples, {sum(r['tokens'] for r in pool):,} tokens rendered")
@@ -242,7 +250,7 @@ def main() -> int:
         exact = len(enc.encode(path.read_text(encoding="utf-8"), disallowed_special=()))
         fams = Counter(r["family"] for r in selected)
         manifest["docs"][size] = {
-            "path": str(path),
+            "path": rel(path),
             "target_tokens": target,
             "tokens": exact,
             "examples": len(selected),
@@ -267,7 +275,7 @@ def main() -> int:
             "git_commit": git_commit(),
             "encoding": ENCODING,
             "seed": args.seed,
-            "train": str(args.train),
+            "train": rel(args.train),
             "train_examples": len(pool),
             "docs": {k: {"target": v["target_tokens"], "tokens": v["tokens"], "examples": v["examples"]}
                      for k, v in manifest["docs"].items()},

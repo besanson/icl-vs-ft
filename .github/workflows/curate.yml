@@ -3,8 +3,43 @@ name: curate
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write # push the curation-run commit
+
 jobs:
   curate:
     runs-on: [self-hosted, m4max]
     steps:
-      - run: echo "curate"
+      - uses: actions/checkout@v4
+
+      # .venv is gitignored, and checkout's clean step removes ignored files,
+      # so it has to be created on every run before it can be activated.
+      - name: Create virtualenv
+        run: python3 -m venv .venv
+
+      - name: Install requirements
+        run: source .venv/bin/activate && pip install -r requirements.txt
+
+      - name: Curate
+        run: source .venv/bin/activate && python scripts/curate.py
+
+      - name: DQ gate
+        run: source .venv/bin/activate && python gates/dq_gate.py
+
+      - name: Reference documents
+        run: source .venv/bin/activate && python scripts/synth_docs.py
+
+      # Only telemetry, refdocs, the manifest and rejected records are committed.
+      # train/valid/test/raw/clean .jsonl stay out (data/*.jsonl is gitignored;
+      # rejected.jsonl is the single exception, with PII masked by the gate).
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          git add telemetry/ data/refdoc_*.md data/refdoc_manifest.json data/rejected.jsonl
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "curation run"
+            git push
+          fi

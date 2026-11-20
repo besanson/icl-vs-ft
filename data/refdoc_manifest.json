@@ -1,10 +1,10 @@
 {
   "encoding": "cl100k_base",
   "seed": 42,
-  "train": "/Users/besanson/icl-vs-ft/data/train.jsonl",
+  "train": "data/train.jsonl",
   "docs": {
     "4k": {
-      "path": "/Users/besanson/icl-vs-ft/data/refdoc_4k.md",
+      "path": "data/refdoc_4k.md",
       "target_tokens": 4000,
       "tokens": 3932,
       "examples": 16,
@@ -32,7 +32,7 @@
       ]
     },
     "16k": {
-      "path": "/Users/besanson/icl-vs-ft/data/refdoc_16k.md",
+      "path": "data/refdoc_16k.md",
       "target_tokens": 16000,
       "tokens": 15973,
       "examples": 65,
@@ -109,7 +109,7 @@
       ]
     },
     "32k": {
-      "path": "/Users/besanson/icl-vs-ft/data/refdoc_32k.md",
+      "path": "data/refdoc_32k.md",
       "target_tokens": 32000,
       "tokens": 26457,
       "examples": 116,
@@ -237,7 +237,7 @@
       ]
     },
     "64k": {
-      "path": "/Users/besanson/icl-vs-ft/data/refdoc_64k.md",
+      "path": "data/refdoc_64k.md",
       "target_tokens": 64000,
       "tokens": 26457,
       "examples": 116,

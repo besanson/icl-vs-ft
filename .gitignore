@@ -26,3 +26,4 @@ venv/
 # Project
 data/*.jsonl
 adapters/
+!data/rejected.jsonl

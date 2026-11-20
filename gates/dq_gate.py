@@ -43,7 +43,7 @@ Normalization (after the gate, before the split):
 
 Outputs:
   data/clean.jsonl      records that passed every constraint (+ `rationale` if normalized)
-  data/rejected.jsonl   failed records, with `reason` (first fired constraint, in
+  data/rejected.jsonl   failed records (emails/phones/cards masked), with `reason` (first fired constraint, in
                         spec order, or no_extractable_answer) and `reasons`
   data/{train,valid,test}.jsonl   80/10/10 seeded split of clean, mlx-lm chat format;
                         normalized records also carry a top-level `rationale` field
@@ -67,6 +67,14 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def rel(p: Path) -> str:
+    """Path relative to the repo root (for telemetry/manifests); absolute only if outside it."""
+    try:
+        return p.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(p)
 FIELDS = ("id", "system", "question", "response")
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -242,6 +250,23 @@ def no_pii(rec: Record, params: dict[str, Any], ctx: Context) -> PredicateResult
                 hits.append(f"{k}:card")
                 break
     return PredicateResult("no_pii", not hits, ",".join(hits))
+
+
+def redact_pii(text: str) -> str:
+    """Mask the patterns c_no_pii detects. rejected.jsonl is committed to git, so
+    records rejected *because* they hold PII must not carry it there verbatim."""
+    text = _EMAIL.sub("[EMAIL]", text)
+    text = _PHONE.sub("[PHONE]", text)
+
+    def card(m: re.Match[str]) -> str:
+        digits = re.sub(r"\D", "", m.group(0))
+        return "[CARD]" if 13 <= len(digits) <= 19 and _luhn(digits) else m.group(0)
+
+    return _CARD.sub(card, text)
+
+
+def redact_record(row: dict[str, Any]) -> dict[str, Any]:
+    return {k: redact_pii(v) if isinstance(v, str) and k in (*FIELDS, "_raw") else v for k, v in row.items()}
 
 
 # --- constraint spec (sarc-governance style) ---------------------------------
@@ -748,7 +773,7 @@ def main() -> int:
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     write_jsonl(args.out_dir / "clean.jsonl", clean)
-    write_jsonl(args.out_dir / "rejected.jsonl", rejected, ascii_escape=True)
+    write_jsonl(args.out_dir / "rejected.jsonl", [redact_record(r) for r in rejected], ascii_escape=True)
 
     # Seeded 80/10/10 split; sort first so the split depends only on content + seed.
     pool = sorted(clean, key=lambda d: d["id"])
@@ -764,7 +789,7 @@ def main() -> int:
         write_jsonl(args.out_dir / f"{name}.jsonl", [to_chat(d) for d in rows])
 
     n_norm = sum(norm_by_family.values())
-    print(f"input:    {len(records):,}  ({args.input})")
+    print(f"input:    {len(records):,}  ({rel(args.input)})")
     print(f"gate:     {gate_passed:,} passed, {len(records) - gate_passed:,} rejected")
     for c in SPEC:
         cid = c["id"]
@@ -783,7 +808,7 @@ def main() -> int:
             "ts": datetime.now(timezone.utc).isoformat(),
             "step": "dq_gate",
             "git_commit": git_commit(),
-            "input": str(args.input),
+            "input": rel(args.input),
             "seed": args.seed,
             "total": len(records),
             "clean": len(clean),

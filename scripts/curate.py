@@ -30,6 +30,14 @@ from datasets import load_dataset
 
 ROOT = Path(__file__).resolve().parent.parent
 
+
+def rel(p: Path) -> str:
+    """Path relative to the repo root (for telemetry/manifests); absolute only if outside it."""
+    try:
+        return p.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(p)
+
 DATASET = "Open-Orca/OpenOrca"
 ENCODING = "cl100k_base"
 
@@ -184,7 +192,7 @@ def main() -> int:
 
     total_dropped = sum(dropped.values())
     print(f"scanned: {scanned:,}")
-    print(f"kept:    {kept:,}  -> {args.out}")
+    print(f"kept:    {kept:,}  -> {rel(args.out)}")
     print(f"dropped: {total_dropped:,}")
     for reason in ("not_structured", "response_too_short", "response_too_long", "duplicate_question"):
         print(f"  {reason:<20} {dropped[reason]:,}")
@@ -208,7 +216,7 @@ def main() -> int:
                 "max_tokens": args.max_tokens,
                 "max_scan": args.max_scan,
             },
-            "out": str(args.out),
+            "out": rel(args.out),
             "scanned": scanned,
             "kept": kept,
             "dropped": dict(dropped),
