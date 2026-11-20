@@ -5,7 +5,7 @@ Streams the dataset from Hugging Face and keeps records whose system prompt or
 question asks for structured output (JSON, a table, a list of fields,
 classification into given labels, or named-entity extraction). Records are
 dropped if the response is shorter than 20 or longer than 1500 tokens, or if
-the question text was already seen. Stops after --limit kept records (default 15,000).
+the question text was already seen. Stops after --limit kept records (default 25,000).
 
 Output: data/raw.jsonl with fields id, system, question, response.
 Telemetry: one JSONL line appended to telemetry/curate.jsonl per run.
@@ -126,7 +126,7 @@ def git_commit() -> str | None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=ROOT / "data" / "raw.jsonl")
-    ap.add_argument("--limit", type=int, default=15_000, help="stop after this many kept records")
+    ap.add_argument("--limit", type=int, default=25_000, help="stop after this many kept records")
     ap.add_argument("--min-tokens", type=int, default=20)
     ap.add_argument("--max-tokens", type=int, default=1500)
     ap.add_argument("--max-scan", type=int, default=None, help="optional cap on records scanned (for testing)")
