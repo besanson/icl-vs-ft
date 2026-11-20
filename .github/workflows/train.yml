@@ -1,0 +1,10 @@
+name: train
+
+on:
+  workflow_dispatch:
+
+jobs:
+  train:
+    runs-on: [self-hosted, m4max]
+    steps:
+      - run: echo "train"

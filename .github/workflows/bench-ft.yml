@@ -1,0 +1,10 @@
+name: bench-ft
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bench-ft:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "bench-ft"

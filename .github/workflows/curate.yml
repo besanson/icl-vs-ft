@@ -1,0 +1,10 @@
+name: curate
+
+on:
+  workflow_dispatch:
+
+jobs:
+  curate:
+    runs-on: [self-hosted, m4max]
+    steps:
+      - run: echo "curate"

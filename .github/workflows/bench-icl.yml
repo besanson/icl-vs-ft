@@ -1,0 +1,10 @@
+name: bench-icl
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bench-icl:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "bench-icl"
