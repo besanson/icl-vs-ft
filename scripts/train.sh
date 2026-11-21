@@ -30,7 +30,7 @@ PY="$ROOT/.venv/bin/python"
 [[ -x "$PY" ]] || PY="$(command -v python3)"
 
 BATCH=8
-EPOCHS=3
+EPOCHS="${EPOCHS:-3}"   # override with EPOCHS=1 scripts/train.sh ...
 TRAIN_FILE="data/train.jsonl"
 ADAPTER_DIR="adapters/$NAME"
 ENERGY_LOG="telemetry/energy/$NAME.txt"
@@ -40,9 +40,10 @@ SUMMARY="telemetry/training.jsonl"
 LORA_CONFIG="configs/lora.yaml"
 
 [[ -s "$LORA_CONFIG" ]] || { echo "missing $LORA_CONFIG" >&2; exit 1; }
+[[ "$EPOCHS" =~ ^[1-9][0-9]*$ ]] || { echo "EPOCHS must be a positive integer" >&2; exit 2; }
 [[ -s "$TRAIN_FILE" ]] || { echo "missing $TRAIN_FILE" >&2; exit 1; }
 N_TRAIN=$(grep -c . "$TRAIN_FILE")
-ITERS=$(( (N_TRAIN * EPOCHS + BATCH - 1) / BATCH ))   # ceil(3 epochs / batch 8)
+ITERS=$(( (N_TRAIN * EPOCHS + BATCH - 1) / BATCH ))   # ceil(epochs * rows / batch)
 if [[ -n "${ITERS_OVERRIDE:-}" ]]; then               # e.g. ITERS_OVERRIDE=20 for smoke tests
   [[ "$ITERS_OVERRIDE" =~ ^[0-9]+$ ]] || { echo "ITERS_OVERRIDE must be an integer" >&2; exit 2; }
   ITERS="$ITERS_OVERRIDE"
@@ -52,7 +53,7 @@ mkdir -p "$ADAPTER_DIR" telemetry/energy telemetry/logs
 : > "$TRAIN_LOG"
 : > "$METRICS_LOG"
 
-echo "model=$MODEL name=$NAME train_rows=$N_TRAIN iters=$ITERS"
+echo "model=$MODEL name=$NAME train_rows=$N_TRAIN epochs=$EPOCHS iters=$ITERS"
 
 # --- energy sampling -------------------------------------------------------
 # Only /usr/bin/powermetrics is NOPASSWD in sudoers, so no other sudo calls.
@@ -116,12 +117,12 @@ stop_powermetrics
 GIT_COMMIT=$(git rev-parse --short HEAD 2>/dev/null || echo unknown)
 
 "$PY" - "$ENERGY_LOG" "$METRICS_LOG" "$TRAIN_LOG" "$SUMMARY" \
-  "$MODEL" "$NAME" "$ITERS" "$WALL" "$TRAIN_STATUS" "$GIT_COMMIT" "$N_TRAIN" "$ADAPTER_DIR" "$LORA_CONFIG" <<'PYEOF'
+  "$MODEL" "$NAME" "$ITERS" "$WALL" "$TRAIN_STATUS" "$GIT_COMMIT" "$N_TRAIN" "$ADAPTER_DIR" "$LORA_CONFIG" "$EPOCHS" <<'PYEOF'
 import json, re, sys
 from datetime import datetime, timezone
 
 (energy_log, metrics_log, train_log, summary, model, name, iters, wall,
- status, commit, n_train, adapter_dir, lora_config) = sys.argv[1:]
+ status, commit, n_train, adapter_dir, lora_config, epochs) = sys.argv[1:]
 
 # powermetrics: each sample starts with "*** Sampled system activity (...) (1001.23ms elapsed) ***"
 # followed by "CPU Power: N mW" and "GPU Power: N mW". Energy = sum(P * dt).
@@ -213,6 +214,7 @@ rec = {
     "model": model,
     "short_name": name,
     "train_rows": int(n_train),
+    "epochs": int(epochs),
     "iters": int(iters),
     "wall_s": int(wall),
     "peak_memory_gb": round(peak_gb, 3) if peak_gb is not None else None,
