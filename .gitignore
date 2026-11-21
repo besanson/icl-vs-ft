@@ -27,3 +27,8 @@ venv/
 data/*.jsonl
 adapters/
 !data/rejected.jsonl
+
+# Energy logs over 1 MB stay on disk, out of git (see CLAUDE.md rule 4)
+telemetry/energy/smoke.txt
+telemetry/energy/llama8b-bf16-e1.txt
+telemetry/energy/llama8b-bf16-e1-v2.txt

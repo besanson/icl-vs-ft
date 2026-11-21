@@ -9,8 +9,10 @@ port, waits until it answers, sends one untimed warm-up request (the server
 loads the model lazily on its first request), evaluates, and kills it.
 
 Messages per record: [refdoc as system (if --refdoc), record system, user].
-temperature 0, max_tokens 128, streamed with usage; TTFT = first content
-delta, client-side. powermetrics runs as a sidecar for the evaluation window
+--mode strict (default): the line in eval_common.STRICT_SUFFIX is appended to
+the user message, max_tokens 128. --mode asis: prompts untouched, max_tokens
+512. temperature 0, streamed with usage; TTFT = first content delta,
+client-side. powermetrics runs as a sidecar for the evaluation window
 (after the warm-up) and the summary reports Wh.
 
 Note: mlx_lm.server keeps a prompt cache, so with --refdoc the shared document
@@ -39,7 +41,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eval_common as ec  # noqa: E402
 import scoring  # noqa: E402
 
-MAX_TOKENS = 128
 READY_TIMEOUT_S = 900
 
 
@@ -49,16 +50,16 @@ def free_port() -> int:
         return s.getsockname()[1]
 
 
-def build_messages(refdoc_text, record):
+def build_messages(refdoc_text, record, mode):
     msgs = []
     if refdoc_text:
         msgs.append({"role": "system", "content": refdoc_text})
     msgs.append({"role": "system", "content": record["messages"][0]["content"]})
-    msgs.append({"role": "user", "content": record["messages"][1]["content"]})
+    msgs.append({"role": "user", "content": ec.user_content(record, mode)})
     return msgs
 
 
-def stream_chat(base_url, messages, max_tokens=MAX_TOKENS):
+def stream_chat(base_url, messages, max_tokens):
     body = {"model": "default_model", "messages": messages, "max_tokens": max_tokens,
             "temperature": 0.0, "stream": True, "stream_options": {"include_usage": True}}
     t0 = time.perf_counter()
@@ -95,6 +96,7 @@ def stream_chat(base_url, messages, max_tokens=MAX_TOKENS):
         "output_tokens": usage.get("completion_tokens"),
         "cached_prompt_tokens": (usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
         "finish_reason": finish,
+        "hit_cap": finish == "length",
     }
 
 
@@ -107,6 +109,7 @@ def main() -> int:
     ap.add_argument("--data", default="data/test.jsonl")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--concurrency", type=int, default=1)
+    ap.add_argument("--mode", choices=ec.MODES, default="strict")
     args = ap.parse_args()
     if args.concurrency < 1 or (args.limit is not None and args.limit < 1):
         ap.error("--concurrency and --limit must be >= 1")
@@ -120,7 +123,8 @@ def main() -> int:
     t_start = time.time()
     records = ec.load_records(ec.ROOT / args.data, args.limit)
     out_path = ec.EVAL_DIR / f"{args.name}.jsonl"
-    done = ec.load_done(out_path)
+    done = ec.load_done(out_path, args.mode)
+    max_tokens = ec.MODE_MAX_TOKENS[args.mode]
     pending = [r for r in records if r["id"] not in done]
     refdoc_text = (ec.ROOT / args.refdoc).read_text() if args.refdoc else None
 
@@ -129,16 +133,16 @@ def main() -> int:
         "git_commit": ec.git_commit(), "mlx_lm_version": mlx_lm.__version__,
         "model": args.model, "adapter_path": args.adapter, "refdoc": args.refdoc,
         "data": args.data, "limit": args.limit, "concurrency": args.concurrency,
-        "max_tokens": MAX_TOKENS, "temperature": 0.0, "output": ec.rel(out_path),
+        "mode": args.mode, "max_tokens": max_tokens, "temperature": 0.0, "output": ec.rel(out_path),
     }
-    print(f"model={args.model} adapter={args.adapter} records={len(records)} done={len(done)} pending={len(pending)}")
+    print(f"mode={args.mode} max_tokens={max_tokens} model={args.model} adapter={args.adapter} records={len(records)} done={len(done)} pending={len(pending)}")
 
     port = free_port()
     base_url = f"http://127.0.0.1:{port}"
     server_log = ec.EVAL_DIR / f"{args.name}.server.log"
     server_log.parent.mkdir(parents=True, exist_ok=True)
     cmd = [str(Path(sys.executable).parent / "mlx_lm.server"), "--model", args.model,
-           "--host", "127.0.0.1", "--port", str(port), "--max-tokens", str(MAX_TOKENS), "--temp", "0"]
+           "--host", "127.0.0.1", "--port", str(port), "--max-tokens", str(max_tokens), "--temp", "0"]
     if args.adapter:
         cmd += ["--adapter-path", str(ec.ROOT / args.adapter)]
     slog = open(server_log, "w")
@@ -174,9 +178,9 @@ def main() -> int:
 
         def run(r):
             nonlocal n_err
-            row = {"id": r["id"], "family": r["family"], "ts": time.time()}
+            row = {"id": r["id"], "family": r["family"], "mode": args.mode, "ts": time.time()}
             try:
-                res = stream_chat(base_url, build_messages(refdoc_text, r))
+                res = stream_chat(base_url, build_messages(refdoc_text, r, args.mode), max_tokens)
                 row.update(res, **scoring.score_record(r, res["output"]))
                 done[r["id"]] = row
                 print(f"  {r['id']:<16} ttft={row['ttft_s']}s prompt={row['prompt_tokens']} "

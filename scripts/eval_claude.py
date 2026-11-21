@@ -7,7 +7,9 @@ Request shape per record:
   system[0]  the reference document (--refdoc), cache_control ephemeral unless --no-cache
   system[1]  the record's own system prompt
   messages   [the record's user message]
-max_tokens 128, streamed; TTFT = first text delta, client-side.
+--mode strict (default): the line in eval_common.STRICT_SUFFIX is appended to
+the user message, max_tokens 128. --mode asis: prompts untouched, max_tokens
+512. Streamed; TTFT = first text delta, client-side.
 
 Sampling: the SDK (anthropic 2.x) sends API version 2026-10-21, which rejects
 temperature/top_p/top_k on every model, so no temperature is sent (it cannot
@@ -42,7 +44,6 @@ import scoring  # noqa: E402
 import anthropic  # noqa: E402
 from anthropic._constants import ANTHROPIC_API_VERSION  # noqa: E402
 
-MAX_TOKENS = 128
 MAX_ATTEMPTS = 5
 PRICING = ec.ROOT / "configs" / "pricing.yaml"
 # Tokenizer of Claude 4.7+ models yields ~30% more tokens than cl100k; used only
@@ -107,10 +108,10 @@ def _retryable(e: Exception) -> bool:
     return isinstance(e, (anthropic.APIConnectionError, anthropic.APITimeoutError))
 
 
-def call_one(client, model_id, record, refdoc_text, cache, price, log_retry):
-    kwargs = dict(model=model_id, max_tokens=MAX_TOKENS,
+def call_one(client, model_id, record, refdoc_text, cache, price, log_retry, mode):
+    kwargs = dict(model=model_id, max_tokens=ec.MODE_MAX_TOKENS[mode],
                   system=build_system(refdoc_text, record, cache),
-                  messages=[{"role": "user", "content": record["messages"][1]["content"]}])
+                  messages=[{"role": "user", "content": ec.user_content(record, mode)}])
     th = thinking_param(model_id)
     if th:
         kwargs["thinking"] = th
@@ -161,6 +162,7 @@ def call_one(client, model_id, record, refdoc_text, cache, price, log_retry):
             "prompt_tokens": usage["input_tokens"] + usage["cache_creation_input_tokens"] + usage["cache_read_input_tokens"],
             "usd": round(usd(usage, price), 8),
             "stop_reason": msg.stop_reason,
+            "hit_cap": msg.stop_reason == "max_tokens",
             "refusal_category": getattr(sd, "category", None) if sd else None,
             "response_model": msg.model,
             "message_id": msg.id,
@@ -178,6 +180,7 @@ def main() -> int:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--concurrency", type=int, default=1)
     ap.add_argument("--no-cache", action="store_true", help="no cache_control on the reference document")
+    ap.add_argument("--mode", choices=ec.MODES, default="strict")
     args = ap.parse_args()
     if args.concurrency < 1 or (args.limit is not None and args.limit < 1):
         ap.error("--concurrency and --limit must be >= 1")
@@ -192,7 +195,8 @@ def main() -> int:
     records = ec.load_records(ec.ROOT / args.data, args.limit)
     out_path = ec.EVAL_DIR / f"{args.name}.jsonl"
     retry_log = ec.EVAL_DIR / f"{args.name}.retries.log"
-    done = ec.load_done(out_path)
+    done = ec.load_done(out_path, args.mode)
+    max_tokens = ec.MODE_MAX_TOKENS[args.mode]
     pending = [r for r in records if r["id"] not in done]
 
     model = resolve_model(client, args.model)          # free endpoint
@@ -204,7 +208,7 @@ def main() -> int:
         "api_version": ANTHROPIC_API_VERSION, "model": model["id"], "model_info": model,
         "adapter_path": None, "data": args.data, "limit": args.limit,
         "concurrency": args.concurrency, "cache": not args.no_cache,
-        "max_tokens": MAX_TOKENS, "temperature": None,
+        "mode": args.mode, "max_tokens": max_tokens, "temperature": None,
         "temperature_note": "not sent: API version 2026-10-21 rejects sampling parameters",
         "thinking": thinking_param(model["id"]),
         "pricing": {"as_of": pricing.get("as_of"), "source": pricing.get("source"), **(price or {})},
@@ -227,9 +231,9 @@ def main() -> int:
     import tiktoken
     enc = tiktoken.get_encoding("cl100k_base")
     in_rate = max(price["input"], price["cache_write_5m"]) if (refdoc_text and not args.no_cache) else price["input"]
-    est_in = sum((refdoc_tokens or 0) + CL100K_TO_CLAUDE * len(enc.encode(r["messages"][0]["content"] + r["messages"][1]["content"]))
+    est_in = sum((refdoc_tokens or 0) + CL100K_TO_CLAUDE * len(enc.encode(r["messages"][0]["content"] + ec.user_content(r, args.mode)))
                  for r in pending)
-    estimate = (est_in * in_rate + len(pending) * MAX_TOKENS * price["output"]) / 1e6
+    estimate = (est_in * in_rate + len(pending) * max_tokens * price["output"]) / 1e6
     gate = subprocess.run([sys.executable, str(ec.ROOT / "gates" / "budget_gate.py"),
                            "--estimate-usd", f"{estimate:.6f}", "--run", f"eval_claude:{args.name}"],
                           capture_output=True, text=True)
@@ -244,7 +248,7 @@ def main() -> int:
         print(f"budget gate blocked the run (estimate ${estimate:.2f})", file=sys.stderr)
         return 1
 
-    print(f"model={model['id']} records={len(records)} done={len(done)} pending={len(pending)} "
+    print(f"mode={args.mode} max_tokens={max_tokens} model={model['id']} records={len(records)} done={len(done)} pending={len(pending)} "
           f"refdoc_tokens={refdoc_tokens} estimate=${estimate:.4f}")
 
     writer = ec.RowWriter(out_path)
@@ -262,8 +266,8 @@ def main() -> int:
 
     def run(r):
         nonlocal n_err
-        res = call_one(client, model["id"], r, refdoc_text, not args.no_cache, price, log_retry)
-        row = {"id": r["id"], "family": r["family"], "ts": time.time(), "model": model["id"], **res}
+        res = call_one(client, model["id"], r, refdoc_text, not args.no_cache, price, log_retry, args.mode)
+        row = {"id": r["id"], "family": r["family"], "mode": args.mode, "ts": time.time(), "model": model["id"], **res}
         if "output" in res:
             row.update(scoring.score_record(r, res["output"]))
             done[r["id"]] = row

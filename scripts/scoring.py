@@ -12,6 +12,15 @@ Per record:
   token_f1       SQuAD-style token F1 on normalize(full output) vs normalize(gold)
   entity P/R/F1  entity family only: first JSON list in the output vs the gold
                  list, as sets of case-insensitive, whitespace-collapsed strings
+  extracted_em   the answer extractor from gates/dq_gate.py (extract_label /
+                 extract_entities, the ones curation used on training rationales)
+                 applied to the output, then compared with the gold (label:
+                 case-insensitive; entities: case-insensitive set equality). That
+                 extractor rejects a bare answer ("unique" -> "mentioned but not
+                 assigned", a JSON list -> "not found in input"), so when it fails
+                 a bare answer is accepted instead: a first line equal to an
+                 allowed label, or the first JSON list. `extract_method` says which.
+  hit_cap        the output stopped at max_tokens (set by the evaluator)
   parseable      classification: normalized first line is one of the question's
                  labels; entity: a JSON list of strings was found; table: non-empty
 Per family:
@@ -30,7 +39,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "gates"))
-from dq_gate import parse_label_set  # noqa: E402  (same label parser curation used)
+from dq_gate import extract_entities, extract_label, parse_label_set  # noqa: E402  (curation's parsers)
 
 BOOTSTRAP_RESAMPLES = 1000
 BOOTSTRAP_SEED = 42
@@ -105,6 +114,32 @@ def entity_prf(pred_text: str, gold_text: str) -> tuple[float, float, float, boo
     return p, r, f, True
 
 
+def extracted(record: dict, output: str) -> tuple[float, str]:
+    """(extracted_em, method). See module docstring."""
+    fam = family_of(record)
+    question = record["messages"][1]["content"]
+    gold = record["messages"][-1]["content"]
+    if fam == "classification":
+        ex = extract_label(question, output)
+        if ex.ok:
+            return float(ex.answer.casefold() == gold.casefold()), f"dq_gate:{ex.method}"
+        labels = {normalize(l): l for l in parse_label_set(question)}
+        bare = labels.get(normalize(first_line(output)))
+        if bare is not None:
+            return float(bare.casefold() == gold.casefold()), "bare_label"
+        return 0.0, f"none:{ex.method}"
+    if fam == "entity":
+        gold_set = _entity_set(_first_json_list(gold) or [])
+        ex = extract_entities(question, output)
+        if ex.ok:
+            return float(_entity_set(json.loads(ex.answer)) == gold_set), f"dq_gate:{ex.method}"
+        found = _first_json_list(output)
+        if found is not None:
+            return float(_entity_set(found) == gold_set), "bare_json_list"
+        return 0.0, f"none:{ex.method}"
+    return float(normalize(output) == normalize(gold)), "table_normalized"
+
+
 def score_record(record: dict, output: str) -> dict:
     """Per-record scores. `record` is the test record (chat format)."""
     gold = record["messages"][-1]["content"]
@@ -115,6 +150,7 @@ def score_record(record: dict, output: str) -> dict:
         "norm_em": float(normalize(first_line(output)) == normalize(first_line(gold))),
         "token_f1": token_f1(output, gold),
     }
+    s["extracted_em"], s["extract_method"] = extracted(record, output)
     if fam == "classification":
         labels = {normalize(l) for l in parse_label_set(record["messages"][1]["content"])}
         pred = normalize(first_line(output))
@@ -155,11 +191,14 @@ def summarize(rows: list[dict]) -> dict:
             "strict_em": round(_mean([r["strict_em"] for r in fr]), 4),
             "norm_em": round(_mean([r["norm_em"] for r in fr]), 4),
             "norm_em_ci95": bootstrap_ci([r["norm_em"] for r in fr]),
+            "extracted_em": round(_mean([r["extracted_em"] for r in fr]), 4),
             "token_f1": round(_mean([r["token_f1"] for r in fr]), 4),
             "no_parseable_share": round(_mean([0.0 if r["parseable"] else 1.0 for r in fr]), 4),
         }
         toks = [r["output_tokens"] for r in fr if r.get("output_tokens") is not None]
         m["mean_output_tokens"] = round(_mean(toks), 2) if toks else None
+        caps = [r["hit_cap"] for r in fr if r.get("hit_cap") is not None]
+        m["hit_token_cap_share"] = round(_mean([float(c) for c in caps]), 4) if caps else None
         if fam == "entity":
             for k in ("entity_precision", "entity_recall", "entity_f1"):
                 m[k] = round(_mean([r[k] for r in fr]), 4)

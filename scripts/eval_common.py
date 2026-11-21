@@ -19,6 +19,20 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import scoring  # noqa: E402
 
 EVAL_DIR = ROOT / "telemetry" / "eval"
+
+# Eval modes. strict: an answer-format line is appended to every user message,
+# 128 output tokens. asis: prompts untouched, 512 output tokens (verbose
+# answers are scored with extracted_em, see scripts/scoring.py).
+MODES = ("strict", "asis")
+STRICT_SUFFIX = "Answer with the label only, or a JSON list for entity questions. No explanation."
+MODE_MAX_TOKENS = {"strict": 128, "asis": 512}
+
+
+def user_content(record: dict, mode: str) -> str:
+    text = record["messages"][1]["content"]
+    if mode == "strict":
+        return text.rstrip("\n") + "\n\n" + STRICT_SUFFIX
+    return text
 SUMMARY = ROOT / "telemetry" / "eval.jsonl"
 
 
@@ -65,9 +79,10 @@ def load_records(path, limit: int | None = None) -> list[dict]:
     return out[:limit] if limit else out
 
 
-def load_done(out_path: Path) -> dict[str, dict]:
+def load_done(out_path: Path, mode: str) -> dict[str, dict]:
     """Per-record rows already written (resume). Rows with an error are not
-    counted as done, so a rerun retries them."""
+    counted as done, so a rerun retries them. Refuses to resume a file
+    written in another mode (or before modes existed)."""
     done = {}
     if out_path.exists():
         with open(out_path) as f:
@@ -79,6 +94,9 @@ def load_done(out_path: Path) -> dict[str, dict]:
                     row = json.loads(line)
                 except ValueError:
                     continue          # torn last line from a killed run
+                if row.get("mode") != mode:
+                    sys.exit(f"{rel(out_path)} holds rows from mode {row.get('mode')!r}, not {mode!r}; "
+                             f"use another --name")
                 if row.get("error") is None:
                     done[row["id"]] = row
     return done
