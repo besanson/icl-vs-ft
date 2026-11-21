@@ -32,3 +32,10 @@ adapters/
 telemetry/energy/smoke.txt
 telemetry/energy/llama8b-bf16-e1.txt
 telemetry/energy/llama8b-bf16-e1-v2.txt
+telemetry/energy/qwen7b-bf16-e1.txt
+# queued runs (scripts/queue.sh): full-run energy logs exceed 1 MB
+telemetry/energy/llama8b-ungated-e1.txt
+telemetry/energy/smoke-llama8b-ungated-e1.txt
+telemetry/energy/llama8b-4bit-e1.txt
+# ungated training data (scripts/build_ungated.py), rebuilt from data/raw_full.jsonl
+data/ungated/

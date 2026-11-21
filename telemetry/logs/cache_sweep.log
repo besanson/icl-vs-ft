@@ -1,0 +1,2 @@
+cache sweep start pid=20179 model=claude-sonnet-5-5 refdoc_tokens=5782 stop file: telemetry/cache_sweep/STOP
+cycle sweep-1795297422 gaps=[20, 8, 2, 4, 1, 3, 12, 6, 5] gate=allow estimate=$0.4572

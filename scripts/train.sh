@@ -46,13 +46,17 @@ VAL_BATCHES=25
 # --num-layers -1 = LoRA on every transformer block (mlx-lm slices
 # model.layers[-max(n, 0):]). Same as 32 for Llama-3.1-8B; Qwen2.5-7B has 28,
 # and mlx-lm refuses a count larger than the model's.
-TRAIN_FILE="data/train.jsonl"
+# DATA_DIR must hold train.jsonl and valid.jsonl (e.g. DATA_DIR=data/ungated).
+DATA_DIR="${DATA_DIR:-data}"
+TRAIN_FILE="$DATA_DIR/train.jsonl"
 ADAPTER_DIR="adapters/$NAME"
 ENERGY_LOG="telemetry/energy/$NAME.txt"
 TRAIN_LOG="telemetry/logs/$NAME.train.log"
 METRICS_LOG="telemetry/logs/$NAME.metrics.jsonl"
 SUMMARY="telemetry/training.jsonl"
-LORA_CONFIG="configs/lora.yaml"
+# LORA_CONFIG: a training set with a different row count needs its own
+# cosine decay_steps (checked below), e.g. LORA_CONFIG=configs/lora_ungated.yaml.
+LORA_CONFIG="${LORA_CONFIG:-configs/lora.yaml}"
 
 [[ -s "$LORA_CONFIG" ]] || { echo "missing $LORA_CONFIG" >&2; exit 1; }
 [[ "$EPOCHS" =~ ^[1-9][0-9]*$ ]] || { echo "EPOCHS must be a positive integer" >&2; exit 2; }
@@ -90,7 +94,7 @@ mkdir -p "$ADAPTER_DIR" telemetry/energy telemetry/logs
 : > "$TRAIN_LOG"
 : > "$METRICS_LOG"
 
-echo "model=$MODEL name=$NAME train_rows=$N_TRAIN epochs=$EPOCHS updates=$UPDATES grad_accum=$GRAD_ACCUM micro_iters=$ITERS"
+echo "model=$MODEL name=$NAME data=$DATA_DIR train_rows=$N_TRAIN epochs=$EPOCHS updates=$UPDATES grad_accum=$GRAD_ACCUM micro_iters=$ITERS"
 
 # --- energy sampling -------------------------------------------------------
 # Only /usr/bin/powermetrics is NOPASSWD in sudoers, so no other sudo calls.
@@ -128,7 +132,7 @@ MLX_METRICS_FILE="$METRICS_LOG" PYTHONUNBUFFERED=1 \
 "$PY" scripts/mlx_lora_logged.py \
   --model "$MODEL" \
   --train \
-  --data data \
+  --data "$DATA_DIR" \
   --fine-tune-type lora \
   --num-layers -1 \
   --batch-size "$BATCH" \
@@ -155,13 +159,13 @@ stop_powermetrics
 GIT_COMMIT=$(git rev-parse --short HEAD 2>/dev/null || echo unknown)
 
 "$PY" - "$ENERGY_LOG" "$METRICS_LOG" "$TRAIN_LOG" "$SUMMARY" \
-  "$MODEL" "$NAME" "$ITERS" "$WALL" "$TRAIN_STATUS" "$GIT_COMMIT" "$N_TRAIN" "$ADAPTER_DIR" "$LORA_CONFIG" "$EPOCHS" "$GRAD_ACCUM" "$BATCH" <<'PYEOF'
+  "$MODEL" "$NAME" "$ITERS" "$WALL" "$TRAIN_STATUS" "$GIT_COMMIT" "$N_TRAIN" "$ADAPTER_DIR" "$LORA_CONFIG" "$EPOCHS" "$GRAD_ACCUM" "$BATCH" "$DATA_DIR" <<'PYEOF'
 import json, os, re, shutil, sys
 from datetime import datetime, timezone
 
 (energy_log, metrics_log, train_log, summary, model, name, iters, wall,
  status, commit, n_train, adapter_dir, lora_config, epochs, grad_accum,
- batch) = sys.argv[1:]
+ batch, data_dir) = sys.argv[1:]
 grad_accum = int(grad_accum)
 
 # powermetrics: each sample starts with "*** Sampled system activity (...) (1001.23ms elapsed) ***"
@@ -285,6 +289,7 @@ rec = {
     "status": "ok" if status == "0" else f"failed (exit {status})",
     "model": model,
     "short_name": name,
+    "data_dir": data_dir,
     "train_rows": int(n_train),
     "epochs": int(epochs),
     "iters": int(iters),                      # micro-batches

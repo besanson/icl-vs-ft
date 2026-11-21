@@ -35,6 +35,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import shlex
+
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -59,7 +61,7 @@ def build_messages(refdoc_text, record, mode):
     return msgs
 
 
-def stream_chat(base_url, messages, max_tokens):
+def stream_chat(base_url, messages, max_tokens, timeout=600):
     body = {"model": "default_model", "messages": messages, "max_tokens": max_tokens,
             "temperature": 0.0, "stream": True, "stream_options": {"include_usage": True}}
     t0 = time.perf_counter()
@@ -67,7 +69,7 @@ def stream_chat(base_url, messages, max_tokens):
     parts = []
     usage = {}
     finish = None
-    with requests.post(f"{base_url}/v1/chat/completions", json=body, stream=True, timeout=600) as resp:
+    with requests.post(f"{base_url}/v1/chat/completions", json=body, stream=True, timeout=timeout) as resp:
         resp.raise_for_status()
         for raw in resp.iter_lines(decode_unicode=True):
             if not raw or not raw.startswith("data: "):
@@ -110,6 +112,11 @@ def main() -> int:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--concurrency", type=int, default=1)
     ap.add_argument("--mode", choices=ec.MODES, default="strict")
+    ap.add_argument("--request-timeout", type=float, default=600,
+                    help="seconds without a streamed byte before a request fails (a 64k-token\n"
+                         "prefill on a 70B model needs more than the default)")
+    ap.add_argument("--server-args", default="",
+                    help="extra mlx_lm.server flags, e.g. \"--prompt-cache-bytes 34359738368\"")
     args = ap.parse_args()
     if args.concurrency < 1 or (args.limit is not None and args.limit < 1):
         ap.error("--concurrency and --limit must be >= 1")
@@ -133,7 +140,7 @@ def main() -> int:
         "git_commit": ec.git_commit(), "mlx_lm_version": mlx_lm.__version__,
         "model": args.model, "adapter_path": args.adapter, "refdoc": args.refdoc,
         "data": args.data, "limit": args.limit, "concurrency": args.concurrency,
-        "mode": args.mode, "max_tokens": max_tokens, "temperature": 0.0, "output": ec.rel(out_path),
+        "mode": args.mode, "max_tokens": max_tokens, "server_args": args.server_args or None, "temperature": 0.0, "output": ec.rel(out_path),
     }
     print(f"mode={args.mode} max_tokens={max_tokens} model={args.model} adapter={args.adapter} records={len(records)} done={len(done)} pending={len(pending)}")
 
@@ -145,6 +152,7 @@ def main() -> int:
            "--host", "127.0.0.1", "--port", str(port), "--max-tokens", str(max_tokens), "--temp", "0"]
     if args.adapter:
         cmd += ["--adapter-path", str(ec.ROOT / args.adapter)]
+    cmd += shlex.split(args.server_args)
     slog = open(server_log, "w")
     server = subprocess.Popen(cmd, stdout=slog, stderr=subprocess.STDOUT, start_new_session=True)
     sampler = ec.PowerSampler(ec.ROOT / "telemetry" / "energy" / f"eval-{args.name}.txt")
@@ -168,9 +176,10 @@ def main() -> int:
         # Warm-up (untimed): loads weights + adapter. With a refdoc, also measure
         # its token count as the prompt-token difference with/without it.
         probe = [{"role": "user", "content": "x"}]
-        w0 = stream_chat(base_url, probe, max_tokens=1)
+        w0 = stream_chat(base_url, probe, max_tokens=1, timeout=args.request_timeout)
         if refdoc_text:
-            w1 = stream_chat(base_url, [{"role": "system", "content": refdoc_text}] + probe, max_tokens=1)
+            w1 = stream_chat(base_url, [{"role": "system", "content": refdoc_text}] + probe, max_tokens=1,
+                                 timeout=args.request_timeout)
             if w0["prompt_tokens"] is not None and w1["prompt_tokens"] is not None:
                 refdoc_tokens = w1["prompt_tokens"] - w0["prompt_tokens"]
 
@@ -180,7 +189,8 @@ def main() -> int:
             nonlocal n_err
             row = {"id": r["id"], "family": r["family"], "mode": args.mode, "ts": time.time()}
             try:
-                res = stream_chat(base_url, build_messages(refdoc_text, r, args.mode), max_tokens)
+                res = stream_chat(base_url, build_messages(refdoc_text, r, args.mode), max_tokens,
+                                  timeout=args.request_timeout)
                 row.update(res, **scoring.score_record(r, res["output"]))
                 done[r["id"]] = row
                 print(f"  {r['id']:<16} ttft={row['ttft_s']}s prompt={row['prompt_tokens']} "

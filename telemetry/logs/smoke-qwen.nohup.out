@@ -1,0 +1,66 @@
+model=mlx-community/Qwen2.5-7B-Instruct-bf16 name=smoke-qwen train_rows=7817 epochs=1 updates=100 grad_accum=2 micro_iters=200
+Loading configuration file configs/lora.yaml
+Loading pretrained model
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 4511.77it/s]
+Loading datasets
+Training
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen2.5-7B-Instruct-bf16[0m                                                            [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · -1 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mdata[0m                                                                                              [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 5.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m8 · 200[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m4,096[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.133% (10.093M/7615.617M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m11.186[0m    [38;5;244m156.86s[0m
+  [38;5;244m  20[0m    [1;32m11.460 ▼[0m    [1m    1[0m    [38;5;244m  0.7k[0m
+  [38;5;244m  40[0m    [1;32m10.518 ▼[0m    [1m    3[0m    [38;5;244m  1.4k[0m
+  [38;5;244m  60[0m    [1;32m9.493 ▼[0m    [1m    2[0m    [38;5;244m  2.0k[0m
+  [38;5;244m  80[0m    [1;32m5.095 ▼[0m    [1m    2[0m    [38;5;244m  2.7k[0m
+  [38;5;244m 100[0m    [1;32m3.400 ▼[0m    [1m    2[0m    [38;5;244m  3.4k[0m
+  [38;5;244m 120[0m    [1;32m1.602 ▼[0m    [1m    2[0m    [38;5;244m  4.2k[0m
+  [38;5;244m 140[0m    [1;32m0.843 ▼[0m    [1m    3[0m    [38;5;244m  5.0k[0m
+  [38;5;244m 160[0m    [1;33m0.947 ▲[0m    [1m    2[0m    [38;5;244m  5.6k[0m
+  [38;5;244m 180[0m    [1;32m0.623 ▼[0m    [1m    1[0m    [38;5;244m  6.3k[0m
+  [38;5;244m 200[0m    [1;35mval[0m [1m0.533[0m    [38;5;244m139.21s[0m
+  [38;5;244m 200[0m    [1;33m0.661 ▲[0m    [1m    1[0m    [38;5;244m  7.0k[0m
+  [1;32msave[0m  [38;5;244m0000200_adapters.safetensors[0m
+[1;34mtrain[0m [34m██████████████████████████████[0m [1;34m100%[0m [38;5;244m·[0m [1;34m  200[0m[38;5;244m/200[0m
+{
+  "ts": "2026-11-21T18:08:24.634143+00:00",
+  "step": "train",
+  "git_commit": "38bae19",
+  "status": "ok",
+  "model": "mlx-community/Qwen2.5-7B-Instruct-bf16",
+  "short_name": "smoke-qwen",
+  "train_rows": 7817,
+  "epochs": 1,
+  "iters": 200,
+  "grad_accum": 2,
+  "batch_size": 8,
+  "optimizer_updates": 100,
+  "wall_s": 4048,
+  "peak_memory_gb": 50.458,
+  "watt_hours": 35.536248,
+  "cpu_wh": 0.145143,
+  "gpu_wh": 35.391104,
+  "avg_cpu_w": 0.13,
+  "avg_gpu_w": 31.47,
+  "energy_samples": 3979,
+  "train_cpu_w": 0.12,
+  "train_gpu_w": 31.25,
+  "final_val_loss": 0.533,
+  "final_val_iter": 200,
+  "final_train_loss": 0.6615,
+  "best_iter": 100,
+  "best_micro_iter": 200,
+  "best_val_loss": 0.533,
+  "best_checkpoint": "adapters/smoke-qwen/0000200_adapters.safetensors",
+  "best_adapter_dir": "adapters/smoke-qwen/best",
+  "lora_config": "configs/lora.yaml",
+  "adapter_path": "adapters/smoke-qwen",
+  "energy_log": "telemetry/energy/smoke-qwen.txt",
+  "train_log": "telemetry/logs/smoke-qwen.train.log"
+}
