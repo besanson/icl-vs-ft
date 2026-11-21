@@ -30,7 +30,16 @@ PY="$ROOT/.venv/bin/python"
 [[ -x "$PY" ]] || PY="$(command -v python3)"
 
 BATCH=8
+GRAD_ACCUM=2            # micro-batches per optimizer update (effective batch 16)
 EPOCHS="${EPOCHS:-3}"   # override with EPOCHS=1 scripts/train.sh ...
+# Cadences below are in OPTIMIZER UPDATES. mlx-lm 0.32.2 counts --iters,
+# --steps-per-eval, --save-every and --steps-per-report in micro-batches, so
+# they are multiplied by GRAD_ACCUM when passed. lr_schedule in
+# $LORA_CONFIG is evaluated per optimizer update (optimizer step counter).
+EVAL_EVERY=100
+SAVE_EVERY=100
+REPORT_EVERY=10
+VAL_BATCHES=25
 TRAIN_FILE="data/train.jsonl"
 ADAPTER_DIR="adapters/$NAME"
 ENERGY_LOG="telemetry/energy/$NAME.txt"
@@ -43,17 +52,39 @@ LORA_CONFIG="configs/lora.yaml"
 [[ "$EPOCHS" =~ ^[1-9][0-9]*$ ]] || { echo "EPOCHS must be a positive integer" >&2; exit 2; }
 [[ -s "$TRAIN_FILE" ]] || { echo "missing $TRAIN_FILE" >&2; exit 1; }
 N_TRAIN=$(grep -c . "$TRAIN_FILE")
-ITERS=$(( (N_TRAIN * EPOCHS + BATCH - 1) / BATCH ))   # ceil(epochs * rows / batch)
-if [[ -n "${ITERS_OVERRIDE:-}" ]]; then               # e.g. ITERS_OVERRIDE=20 for smoke tests
-  [[ "$ITERS_OVERRIDE" =~ ^[0-9]+$ ]] || { echo "ITERS_OVERRIDE must be an integer" >&2; exit 2; }
-  ITERS="$ITERS_OVERRIDE"
+EFF_BATCH=$(( BATCH * GRAD_ACCUM ))
+FULL_UPDATES=$(( (N_TRAIN * EPOCHS + EFF_BATCH - 1) / EFF_BATCH ))   # ceil(epochs * rows / eff batch)
+UPDATES="$FULL_UPDATES"
+if [[ -n "${ITERS_OVERRIDE:-}" ]]; then
+  echo "ITERS_OVERRIDE is gone: use UPDATES_OVERRIDE (optimizer updates; micro-batches = updates * $GRAD_ACCUM)" >&2; exit 2
 fi
+if [[ -n "${UPDATES_OVERRIDE:-}" ]]; then             # e.g. UPDATES_OVERRIDE=100 for smoke tests
+  [[ "$UPDATES_OVERRIDE" =~ ^[1-9][0-9]*$ ]] || { echo "UPDATES_OVERRIDE must be a positive integer" >&2; exit 2; }
+  UPDATES="$UPDATES_OVERRIDE"
+fi
+ITERS=$(( UPDATES * GRAD_ACCUM ))   # micro-batches, what mlx-lm's --iters counts
+
+# The cosine schedule's decay_steps is fixed in $LORA_CONFIG; make sure it
+# ends at the last update of a full run (see the comment there). A smoke run
+# with UPDATES_OVERRIDE deliberately uses the full-run schedule's first part.
+"$PY" - "$LORA_CONFIG" "$FULL_UPDATES" <<'PYEOF' || exit 1
+import sys, yaml
+from mlx_lm.lora import yaml_loader
+cfg, full = sys.argv[1], int(sys.argv[2])
+s = (yaml.load(open(cfg), yaml_loader) or {}).get("lr_schedule")
+if s and s.get("name") == "cosine_decay":
+    want = (full - 1) - (s.get("warmup", 0) + 1) if s.get("warmup") else full - 1
+    got = s["arguments"][1]
+    if got != want:
+        sys.exit(f"{cfg}: cosine decay_steps={got}, but a {full}-update run "
+                 f"needs {want} for the LR to reach its end value on the last update")
+PYEOF
 
 mkdir -p "$ADAPTER_DIR" telemetry/energy telemetry/logs
 : > "$TRAIN_LOG"
 : > "$METRICS_LOG"
 
-echo "model=$MODEL name=$NAME train_rows=$N_TRAIN epochs=$EPOCHS iters=$ITERS"
+echo "model=$MODEL name=$NAME train_rows=$N_TRAIN epochs=$EPOCHS updates=$UPDATES grad_accum=$GRAD_ACCUM micro_iters=$ITERS"
 
 # --- energy sampling -------------------------------------------------------
 # Only /usr/bin/powermetrics is NOPASSWD in sudoers, so no other sudo calls.
@@ -96,11 +127,12 @@ MLX_METRICS_FILE="$METRICS_LOG" PYTHONUNBUFFERED=1 \
   --num-layers 32 \
   --batch-size "$BATCH" \
   --max-seq-length 4096 \
-  --learning-rate 2e-4 \
+  --grad-accumulation-steps "$GRAD_ACCUM" \
   --iters "$ITERS" \
-  --steps-per-eval 200 \
-  --val-batches 10 \
-  --save-every 400 \
+  --steps-per-report $(( REPORT_EVERY * GRAD_ACCUM )) \
+  --steps-per-eval $(( EVAL_EVERY * GRAD_ACCUM )) \
+  --val-batches "$VAL_BATCHES" \
+  --save-every $(( SAVE_EVERY * GRAD_ACCUM )) \
   --adapter-path "$ADAPTER_DIR" \
   --config "$LORA_CONFIG" \
   --grad-checkpoint \
@@ -117,12 +149,14 @@ stop_powermetrics
 GIT_COMMIT=$(git rev-parse --short HEAD 2>/dev/null || echo unknown)
 
 "$PY" - "$ENERGY_LOG" "$METRICS_LOG" "$TRAIN_LOG" "$SUMMARY" \
-  "$MODEL" "$NAME" "$ITERS" "$WALL" "$TRAIN_STATUS" "$GIT_COMMIT" "$N_TRAIN" "$ADAPTER_DIR" "$LORA_CONFIG" "$EPOCHS" <<'PYEOF'
-import json, re, sys
+  "$MODEL" "$NAME" "$ITERS" "$WALL" "$TRAIN_STATUS" "$GIT_COMMIT" "$N_TRAIN" "$ADAPTER_DIR" "$LORA_CONFIG" "$EPOCHS" "$GRAD_ACCUM" "$BATCH" <<'PYEOF'
+import json, os, re, shutil, sys
 from datetime import datetime, timezone
 
 (energy_log, metrics_log, train_log, summary, model, name, iters, wall,
- status, commit, n_train, adapter_dir, lora_config, epochs) = sys.argv[1:]
+ status, commit, n_train, adapter_dir, lora_config, epochs, grad_accum,
+ batch) = sys.argv[1:]
+grad_accum = int(grad_accum)
 
 # powermetrics: each sample starts with "*** Sampled system activity (...) (1001.23ms elapsed) ***"
 # followed by "CPU Power: N mW" and "GPU Power: N mW". Energy = sum(P * dt).
@@ -206,6 +240,34 @@ if val_loss is None:
     except OSError:
         pass
 
+# Best checkpoint. mlx-lm runs the eval at the top of micro-batch `it`
+# (before that micro-batch's step) and logs iteration = it - 1; it saves
+# NNNNNNN_adapters.safetensors with NNNNNNN = it after micro-batch `it`, and
+# adapters.safetensors after the last one. So a val record with iteration v
+# pairs with checkpoint v + 1. With grad accumulation the val pass therefore
+# sees one optimizer update fewer than the checkpoint it is paired with. The
+# val at it == 1 is the untrained model and has no checkpoint, so skip it.
+best_iter = best_val = best_ckpt = best_micro = None
+try:
+    vals = [json.loads(l) for l in open(metrics_log)]
+    vals = [r for r in vals if r["kind"] == "val"]
+    cands = []
+    for r in vals:
+        it = r["iteration"] + 1
+        if it == 1:
+            continue
+        ckpt = os.path.join(adapter_dir, f"{it:07d}_adapters.safetensors")
+        if not os.path.exists(ckpt) and it == int(iters) and status == "0":
+            ckpt = os.path.join(adapter_dir, "adapters.safetensors")
+        if os.path.exists(ckpt):
+            cands.append((r["val_loss"], it, ckpt))
+    if cands:
+        best_val, best_micro, best_ckpt = min(cands)
+        best_iter = best_micro // grad_accum   # optimizer updates
+        shutil.copyfile(best_ckpt, os.path.join(adapter_dir, "best.safetensors"))
+except (OSError, ValueError, KeyError) as e:
+    print(f"best-checkpoint selection failed: {e}", file=sys.stderr)
+
 rec = {
     "ts": datetime.now(timezone.utc).isoformat(),
     "step": "train",
@@ -215,7 +277,10 @@ rec = {
     "short_name": name,
     "train_rows": int(n_train),
     "epochs": int(epochs),
-    "iters": int(iters),
+    "iters": int(iters),                      # micro-batches
+    "grad_accum": grad_accum,
+    "batch_size": int(batch),
+    "optimizer_updates": int(iters) // grad_accum,
     "wall_s": int(wall),
     "peak_memory_gb": round(peak_gb, 3) if peak_gb is not None else None,
     **energy,
@@ -224,6 +289,10 @@ rec = {
     "final_val_loss": round(val_loss, 4) if val_loss is not None else None,
     "final_val_iter": val_iter,
     "final_train_loss": round(train_loss, 4) if train_loss is not None else None,
+    "best_iter": best_iter,                   # optimizer updates
+    "best_micro_iter": best_micro,
+    "best_val_loss": round(best_val, 4) if best_val is not None else None,
+    "best_checkpoint": best_ckpt,             # copied to <adapter_dir>/best.safetensors
     "lora_config": lora_config,
     "adapter_path": adapter_dir,
     "energy_log": energy_log,
