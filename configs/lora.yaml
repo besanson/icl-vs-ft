@@ -1,0 +1,13 @@
+# LoRA adapter settings for mlx_lm.lora (passed via --config).
+# CLI flags in scripts/train.sh take precedence over anything set here.
+# keys are matched exactly against module names inside each transformer
+# block, so they need the "self_attn." prefix for Llama-style models.
+lora_parameters:
+  rank: 16
+  scale: 2.0
+  dropout: 0.05
+  keys:
+    - self_attn.q_proj
+    - self_attn.k_proj
+    - self_attn.v_proj
+    - self_attn.o_proj

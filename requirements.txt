@@ -1,2 +1,5 @@
 datasets
 tiktoken
+# Pinned: scripts/mlx_lora_logged.py patches an off-by-one in this exact
+# version's loss function and refuses to run on any other version.
+mlx-lm==0.32.2
