@@ -43,6 +43,9 @@ EVAL_EVERY=100
 SAVE_EVERY=100
 REPORT_EVERY=10
 VAL_BATCHES=25
+# --num-layers -1 = LoRA on every transformer block (mlx-lm slices
+# model.layers[-max(n, 0):]). Same as 32 for Llama-3.1-8B; Qwen2.5-7B has 28,
+# and mlx-lm refuses a count larger than the model's.
 TRAIN_FILE="data/train.jsonl"
 ADAPTER_DIR="adapters/$NAME"
 ENERGY_LOG="telemetry/energy/$NAME.txt"
@@ -127,7 +130,7 @@ MLX_METRICS_FILE="$METRICS_LOG" PYTHONUNBUFFERED=1 \
   --train \
   --data data \
   --fine-tune-type lora \
-  --num-layers 32 \
+  --num-layers -1 \
   --batch-size "$BATCH" \
   --max-seq-length 4096 \
   --grad-accumulation-steps "$GRAD_ACCUM" \
@@ -306,6 +309,14 @@ rec = {
     "energy_log": energy_log,
     "train_log": train_log,
 }
+# Smoke verdict (scripts/smoke_check.py): current model-agnostic criterion and
+# the original smoke6 one, both recorded; "n/a" for runs under 100 updates.
+try:
+    sys.path.insert(0, "scripts")
+    from smoke_check import check as smoke_check
+    rec.update(smoke_check(metrics_log, grad_accum))
+except (OSError, ValueError, KeyError, ImportError) as e:
+    rec["smoke_verdict"] = f"error: {type(e).__name__}: {e}"
 with open(summary, "a") as f:
     f.write(json.dumps(rec) + "\n")
 print(json.dumps(rec, indent=2))
