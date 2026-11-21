@@ -1,0 +1,4 @@
+{"kind": "val", "t": 1795221626.224988, "iteration": 0, "val_loss": 3.22755765914917, "val_time": 73.49441420800031}
+{"kind": "train", "t": 1795221834.9057229, "iteration": 10, "train_loss": 2.1168102264404296, "learning_rate": 0.00019999999494757503, "iterations_per_second": 0.04792895999319436, "tokens_per_second": 95.20129323448197, "trained_tokens": 19863, "peak_memory": 29.878457124}
+{"kind": "val", "t": 1795222231.012042, "iteration": 19, "val_loss": 1.1027977466583252, "val_time": 65.86251787500078}
+{"kind": "train", "t": 1795222239.9220622, "iteration": 20, "train_loss": 1.3087275505065918, "learning_rate": 0.00019999999494757503, "iterations_per_second": 0.029490471644896328, "tokens_per_second": 71.16050807913484, "trained_tokens": 43993, "peak_memory": 41.890197952}

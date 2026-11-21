@@ -1,0 +1,29 @@
+Loading configuration file configs/lora.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2255.00it/s]
+Loading datasets
+Training
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Meta-Llama-3.1-8B-Instruct-bf16[0m                                                     [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 32 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mdata[0m                                                                                              [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 2.0e-04[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m8 · 20[0m                                                                                            [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m4,096[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.170% (13.631M/8030.261M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m3.228[0m    [38;5;244m72.92s[0m
+[1;34mtrain[0m [34m███[0m[38;5;244m░░░░░░░░░░░░░░░░░░░░░░░░░░░[0m [1;34m 10%[0m [38;5;244m·[0m [1;34m    2[0m[38;5;244m/20[0m
+Traceback (most recent call last):
+  File "/Users/besanson/icl-vs-ft/scripts/mlx_lora_logged.py", line 52, in <module>
+    lora.main()
+  File "/Users/besanson/icl-vs-ft/.venv/lib/python3.12/site-packages/mlx_lm/lora.py", line 392, in main
+    run(types.SimpleNamespace(**args))
+  File "/Users/besanson/icl-vs-ft/.venv/lib/python3.12/site-packages/mlx_lm/lora.py", line 364, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+  File "/Users/besanson/icl-vs-ft/.venv/lib/python3.12/site-packages/mlx_lm/lora.py", line 306, in train_model
+    train(
+  File "/Users/besanson/icl-vs-ft/.venv/lib/python3.12/site-packages/mlx_lm/tuner/trainer.py", line 331, in train
+    mx.eval(state, losses, n_tokens, grad_accum)
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).

@@ -5,7 +5,10 @@
 #   e.g. scripts/train.sh mlx-community/Qwen2.5-7B-Instruct-4bit qwen7b
 #
 # Outputs:
-#   adapters/<short-name>/                 LoRA adapter
+#   adapters/<short-name>/                 LoRA adapter (+ numbered checkpoints)
+#   adapters/<short-name>/best/            lowest-val-loss checkpoint as a loadable
+#                                          adapter dir (adapters.safetensors +
+#                                          adapter_config.json), for eval_local.py --adapter
 #   telemetry/energy/<short-name>.txt      raw powermetrics log
 #   telemetry/logs/<short-name>.train.log  mlx_lm console output
 #   telemetry/logs/<short-name>.metrics.jsonl  per-report train/val metrics
@@ -247,7 +250,7 @@ if val_loss is None:
 # pairs with checkpoint v + 1. With grad accumulation the val pass therefore
 # sees one optimizer update fewer than the checkpoint it is paired with. The
 # val at it == 1 is the untrained model and has no checkpoint, so skip it.
-best_iter = best_val = best_ckpt = best_micro = None
+best_iter = best_val = best_ckpt = best_micro = best_dir = None
 try:
     vals = [json.loads(l) for l in open(metrics_log)]
     vals = [r for r in vals if r["kind"] == "val"]
@@ -264,7 +267,11 @@ try:
     if cands:
         best_val, best_micro, best_ckpt = min(cands)
         best_iter = best_micro // grad_accum   # optimizer updates
-        shutil.copyfile(best_ckpt, os.path.join(adapter_dir, "best.safetensors"))
+        best_dir = os.path.join(adapter_dir, "best")
+        os.makedirs(best_dir, exist_ok=True)
+        shutil.copyfile(best_ckpt, os.path.join(best_dir, "adapters.safetensors"))
+        shutil.copyfile(os.path.join(adapter_dir, "adapter_config.json"),
+                        os.path.join(best_dir, "adapter_config.json"))
 except (OSError, ValueError, KeyError) as e:
     print(f"best-checkpoint selection failed: {e}", file=sys.stderr)
 
@@ -292,7 +299,8 @@ rec = {
     "best_iter": best_iter,                   # optimizer updates
     "best_micro_iter": best_micro,
     "best_val_loss": round(best_val, 4) if best_val is not None else None,
-    "best_checkpoint": best_ckpt,             # copied to <adapter_dir>/best.safetensors
+    "best_checkpoint": best_ckpt,             # source of <adapter_dir>/best/adapters.safetensors
+    "best_adapter_dir": best_dir,
     "lora_config": lora_config,
     "adapter_path": adapter_dir,
     "energy_log": energy_log,

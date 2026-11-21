@@ -3,3 +3,5 @@ tiktoken
 # Pinned: scripts/mlx_lora_logged.py patches an off-by-one in this exact
 # version's loss function and refuses to run on any other version.
 mlx-lm==0.32.2
+# Claude API evaluator (scripts/eval_claude.py); 2.x sends API version 2026-10-21.
+anthropic==2.12.0

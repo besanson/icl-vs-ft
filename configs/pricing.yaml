@@ -1,0 +1,16 @@
+# USD per million tokens, Claude API first-party, global routing (no
+# inference_geo surcharge). Source: platform.claude.com/docs/en/about-claude/pricing,
+# checked 2026-11-21. scripts/eval_claude.py looks the resolved model up here
+# and copies its entry into the telemetry/eval.jsonl summary line; it refuses
+# to run a model that has no entry.
+as_of: "2026-11-21"
+source: https://platform.claude.com/docs/en/about-claude/pricing
+currency: USD
+unit: per_million_tokens
+models:
+  claude-sonnet-5-5:
+    input: 2.00
+    cache_write_5m: 2.50      # 1.25x input
+    cache_write_1h: 4.00      # 2x input
+    cache_read: 0.10          # 0.05x input on Sonnet 5.5
+    output: 10.00
