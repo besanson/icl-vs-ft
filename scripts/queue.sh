@@ -25,6 +25,8 @@
 #   5 llama8b-asis    llama8b base + refdoc_4k on test_sub, asis
 #   6 concurrency     llama8b adapter, 1..32 parallel requests, 100 records each
 #   7 qwen-asis       qwen7b adapter and qwen7b base on test_sub, asis
+#   8 nemotron8b      bf16 MLX Llama-3.1-Nemotron-Nano-8B-v1 (mlx-community, else mlx_lm.convert),
+#                     smoke + 1 epoch, strict evals: adapter, base, base + refdoc_4k
 #
 # Run a subset: ITEMS="3 4" scripts/queue.sh
 
@@ -33,14 +35,14 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 PY="$ROOT/.venv/bin/python"
 QLOG="telemetry/queue.jsonl"
-ITEMS="${ITEMS:-1 2 3 4 5 6 7}"
+ITEMS="${ITEMS:-1 2 3 4 5 6 7 8}"
 
 LLAMA="mlx-community/Meta-Llama-3.1-8B-Instruct-bf16"
 LLAMA_4BIT="mlx-community/Meta-Llama-3.1-8B-Instruct-4bit"
 LLAMA_70B="mlx-community/Llama-3.3-70B-Instruct-4bit"
 QWEN="mlx-community/Qwen2.5-7B-Instruct-bf16"
 
-GPU_PATTERN='scripts/train\.sh|mlx_lora_logged\.py|mlx_lm\.server|scripts/eval_local\.py|scripts/concurrency_sweep\.py'
+GPU_PATTERN='scripts/train\.sh|mlx_lora_logged\.py|mlx_lm\.server|scripts/eval_local\.py|scripts/concurrency_sweep\.py|mlx_lm\.convert'
 
 ts() { date '+%Y-%m-%d %H:%M:%S'; }
 say() { echo "[$(ts)] $*"; }
@@ -222,6 +224,66 @@ item_qwen_asis() {
   (( ${#fails[@]} == 0 ))
 }
 
+NEMO_HF="nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+NEMO_LOCAL="models/nemotron8b-bf16"
+
+# Picks the model for item 8: an mlx-community bf16 conversion if one exists
+# (checked again at run time), else converts the NVIDIA weights (already
+# bf16 safetensors) with mlx_lm.convert --dtype bfloat16 into models/ (gitignored).
+# Writes one line to telemetry/convert.jsonl. Prints the model path/id.
+nemotron_model() {
+  "$PY" - "$NEMO_HF" "$NEMO_LOCAL" <<'PYEOF'
+import json, subprocess, sys, time, urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+hf, local = sys.argv[1:]
+t0 = time.time()
+rec = {"ts": None, "step": "convert", "source": hf, "git_commit": subprocess.run(
+    ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()}
+found = []
+try:
+    url = "https://huggingface.co/api/models?author=mlx-community&search=Nemotron-Nano-8B-v1&limit=50"
+    found = [m["id"] for m in json.load(urllib.request.urlopen(url, timeout=30))
+             if "bf16" in m["id"].lower() and "4b" not in m["id"].lower()]
+except Exception as e:
+    rec["mlx_community_check_error"] = str(e)[:200]
+rec["mlx_community_bf16"] = found
+if found:
+    model, rec["method"] = found[0], "mlx-community"
+elif (Path(local) / "config.json").exists():
+    model, rec["method"] = local, "existing local conversion"
+else:
+    cmd = [str(Path(sys.executable).parent / "mlx_lm.convert"), "--hf-path", hf, "--mlx-path", local, "--dtype", "bfloat16"]
+    rec["cmd"] = " ".join(cmd)
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    open("telemetry/logs/convert-nemotron8b.out", "w").write(r.stdout + r.stderr)
+    rec["method"], rec["exit"] = "mlx_lm.convert", r.returncode
+    model = local if r.returncode == 0 else ""
+if model == local:
+    rec["size_bytes"] = sum(f.stat().st_size for f in Path(local).rglob("*") if f.is_file())
+rec.update(model=model, wall_s=round(time.time() - t0, 1), ts=datetime.now(timezone.utc).isoformat(),
+           status="ok" if model else "failed")
+with open("telemetry/convert.jsonl", "a") as f:
+    f.write(json.dumps(rec) + "\n")
+print(model)
+PYEOF
+}
+
+item_nemotron() {
+  wait_gpu_free
+  say "nemotron: locate or convert $NEMO_HF"
+  local model; model=$(nemotron_model | tail -n 1)
+  if [[ -z "$model" ]]; then DETAIL="conversion failed, see telemetry/logs/convert-nemotron8b.out"; return 1; fi
+  say "nemotron model: $model"
+  train_with_smoke "$model" nemotron8b-bf16-e1 || return $?
+  local d="$DETAIL" fails=()
+  run_eval nemotron8b-adapter --model "$model" --adapter adapters/nemotron8b-bf16-e1/best --mode strict || fails+=(nemotron8b-adapter)
+  run_eval nemotron8b-base    --model "$model" --mode strict || fails+=(nemotron8b-base)
+  run_eval nemotron8b-base-4k --model "$model" --refdoc data/refdoc_4k.md --mode strict || fails+=(nemotron8b-base-4k)
+  DETAIL="$d; model $model; evals failed: ${fails[*]:-none}"
+  (( ${#fails[@]} == 0 ))
+}
+
 say "queue start: items $ITEMS (pid $$)"
 for i in $ITEMS; do
   case $i in
@@ -232,6 +294,7 @@ for i in $ITEMS; do
     5) item llama8b-asis    item_asis ;;
     6) item concurrency     item_concurrency ;;
     7) item qwen-asis       item_qwen_asis ;;
+    8) item nemotron8b      item_nemotron ;;
     *) say "unknown item $i" ;;
   esac
 done

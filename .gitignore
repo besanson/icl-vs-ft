@@ -39,3 +39,6 @@ telemetry/energy/smoke-llama8b-ungated-e1.txt
 telemetry/energy/llama8b-4bit-e1.txt
 # ungated training data (scripts/build_ungated.py), rebuilt from data/raw_full.jsonl
 data/ungated/
+models/
+telemetry/energy/nemotron8b-bf16-e1.txt
+telemetry/energy/smoke-nemotron8b-bf16-e1.txt
