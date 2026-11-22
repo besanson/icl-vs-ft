@@ -24,6 +24,7 @@
 #   4 llama70b-64k    Llama-3.3-70B-Instruct-4bit + refdoc_64k on test_sub, strict
 #   5 llama8b-asis    llama8b base + refdoc_4k on test_sub, asis
 #   6 concurrency     llama8b adapter, 1..32 parallel requests, 100 records each
+#   7 qwen-asis       qwen7b adapter and qwen7b base on test_sub, asis
 #
 # Run a subset: ITEMS="3 4" scripts/queue.sh
 
@@ -32,7 +33,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 PY="$ROOT/.venv/bin/python"
 QLOG="telemetry/queue.jsonl"
-ITEMS="${ITEMS:-1 2 3 4 5 6}"
+ITEMS="${ITEMS:-1 2 3 4 5 6 7}"
 
 LLAMA="mlx-community/Meta-Llama-3.1-8B-Instruct-bf16"
 LLAMA_4BIT="mlx-community/Meta-Llama-3.1-8B-Instruct-4bit"
@@ -212,6 +213,15 @@ item_concurrency() {
   return $rc
 }
 
+item_qwen_asis() {
+  local fails=()
+  run_eval qwen7b-adapter-asis-sub --model "$QWEN" --adapter adapters/qwen7b-bf16-e1/best \
+    --data data/test_sub.jsonl --mode asis || fails+=(qwen7b-adapter-asis-sub)
+  run_eval qwen7b-base-asis-sub --model "$QWEN" --data data/test_sub.jsonl --mode asis || fails+=(qwen7b-base-asis-sub)
+  DETAIL="evals failed: ${fails[*]:-none}"
+  (( ${#fails[@]} == 0 ))
+}
+
 say "queue start: items $ITEMS (pid $$)"
 for i in $ITEMS; do
   case $i in
@@ -221,6 +231,7 @@ for i in $ITEMS; do
     4) item llama70b-64k    item_70b ;;
     5) item llama8b-asis    item_asis ;;
     6) item concurrency     item_concurrency ;;
+    7) item qwen-asis       item_qwen_asis ;;
     *) say "unknown item $i" ;;
   esac
 done
