@@ -1,2 +1,15 @@
 [2026-11-21 21:50:29] queue start: items 1 2 3 4 5 6 (pid 19324)
 [2026-11-21 21:50:29] === item qwen-evals: start
+[2026-11-22 00:42:33] eval qwen7b-adapter: --model mlx-community/Qwen2.5-7B-Instruct-bf16 --adapter adapters/qwen7b-bf16-e1/best --mode strict
+[2026-11-22 00:50:33] eval qwen7b-adapter exit=0: {"ts": "2026-11-21T23:50:33.894293+00:00", "step": "eval", "evaluator": "eval_local", "name": "qwen7b-adapter", "git_commit": "7369288", "mlx_lm_version": "0.32.2", "model": "mlx-community/Qwen2.5-7B-
+[2026-11-22 00:50:33] eval qwen7b-base: --model mlx-community/Qwen2.5-7B-Instruct-bf16 --mode strict
+[2026-11-22 01:04:16] eval qwen7b-base exit=0: {"ts": "2026-11-22T00:04:16.593171+00:00", "step": "eval", "evaluator": "eval_local", "name": "qwen7b-base", "git_commit": "7369288", "mlx_lm_version": "0.32.2", "model": "mlx-community/Qwen2.5-7B-Ins
+[2026-11-22 01:04:16] eval qwen7b-base-4k: --model mlx-community/Qwen2.5-7B-Instruct-bf16 --refdoc data/refdoc_4k.md --mode strict
+[2026-11-22 01:13:42] eval qwen7b-base-4k exit=0: {"ts": "2026-11-22T00:13:41.945342+00:00", "step": "eval", "evaluator": "eval_local", "name": "qwen7b-base-4k", "git_commit": "7369288", "mlx_lm_version": "0.32.2", "model": "mlx-community/Qwen2.5-7B-
+[2026-11-22 01:13:42] === item qwen-evals: ok - qwen7b-bf16-e1 best_val=0.3523; evals failed: none
+{"ts": "2026-11-22T00:13:42.036651+00:00", "step": "queue", "item": "qwen-evals", "start": "2026-11-21T20:50:29+00:00", "end": "2026-11-22T00:13:42.036651+00:00", "wall_s": 12193.0, "status": "ok", "detail": "qwen7b-bf16-e1 best_val=0.3523; evals failed: none", "git_commit": "7369288"}
+[2026-11-22 01:13:42] === item llama8b-ungated: start
+configs/lora_ungated.yaml: rows=11811 updates=739 decay_steps=687
+[2026-11-22 01:13:46] smoke smoke-llama8b-ungated-e1 (mlx-community/Meta-Llama-3.1-8B-Instruct-bf16) DATA_DIR=data/ungated LORA_CONFIG=configs/lora_ungated.yaml
+[2026-11-22 03:02:00] smoke smoke-llama8b-ungated-e1 exit=0 status=ok verdict=pass
+[2026-11-22 03:02:00] train llama8b-ungated-e1 (mlx-community/Meta-Llama-3.1-8B-Instruct-bf16) DATA_DIR=data/ungated LORA_CONFIG=configs/lora_ungated.yaml

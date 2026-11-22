@@ -1,0 +1,82 @@
+model=mlx-community/Meta-Llama-3.1-8B-Instruct-bf16 name=smoke-llama8b-ungated-e1 data=data/ungated train_rows=11811 epochs=1 updates=100 grad_accum=2 micro_iters=200
+Loading configuration file configs/lora_ungated.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2712.61it/s]
+Loading datasets
+Training
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Meta-Llama-3.1-8B-Instruct-bf16[0m                                                     [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · -1 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mdata/ungated[0m                                                                                      [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 5.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m8 · 200[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m4,096[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.170% (13.631M/8030.261M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m0.808[0m    [38;5;244m246.63s[0m
+  [38;5;244m  20[0m    [1;32m0.789 ▼[0m    [1m   42[0m    [38;5;244m 23.9k[0m
+  [38;5;244m  40[0m    [1;32m0.696 ▼[0m    [1m   68[0m    [38;5;244m 47.8k[0m
+  [38;5;244m  60[0m    [1;32m0.614 ▼[0m    [1m   33[0m    [38;5;244m 69.5k[0m
+[WARNING] Some sequences are longer than 4096 tokens. The longest sentence 5389 will be truncated to 4096. Consider pre-splitting your data to save memory.
+  [38;5;244m  80[0m    [1;32m0.602 ▼[0m    [1m   39[0m    [38;5;244m 92.9k[0m
+  [38;5;244m 100[0m    [1;33m0.634 ▲[0m    [1m   40[0m    [38;5;244m116.6k[0m
+  [38;5;244m 120[0m    [1;32m0.578 ▼[0m    [1m   41[0m    [38;5;244m138.6k[0m
+  [38;5;244m 140[0m    [1;32m0.571 ▼[0m    [1m   24[0m    [38;5;244m161.2k[0m
+  [38;5;244m 160[0m    [1;33m0.625 ▲[0m    [1m   39[0m    [38;5;244m183.6k[0m
+  [38;5;244m 180[0m    [1;32m0.618 ▼[0m    [1m   45[0m    [38;5;244m207.0k[0m
+  [38;5;244m 200[0m    [1;35mval[0m [1m0.592[0m    [38;5;244m193.28s[0m
+  [38;5;244m 200[0m    [1;33m0.618 ▲[0m    [1m   33[0m    [38;5;244m230.8k[0m
+  [1;32msave[0m  [38;5;244m0000200_adapters.safetensors[0m
+[1;34mtrain[0m [34m██████████████████████████████[0m [1;34m100%[0m [38;5;244m·[0m [1;34m  200[0m[38;5;244m/200[0m
+{
+  "ts": "2026-11-22T02:02:00.876097+00:00",
+  "step": "train",
+  "git_commit": "7369288",
+  "status": "ok",
+  "model": "mlx-community/Meta-Llama-3.1-8B-Instruct-bf16",
+  "short_name": "smoke-llama8b-ungated-e1",
+  "data_dir": "data/ungated",
+  "train_rows": 11811,
+  "epochs": 1,
+  "iters": 200,
+  "grad_accum": 2,
+  "batch_size": 8,
+  "optimizer_updates": 100,
+  "wall_s": 6490,
+  "peak_memory_gb": 51.218,
+  "watt_hours": 64.643017,
+  "cpu_wh": 0.176641,
+  "gpu_wh": 64.466375,
+  "avg_cpu_w": 0.1,
+  "avg_gpu_w": 35.76,
+  "energy_samples": 6378,
+  "train_cpu_w": 0.1,
+  "train_gpu_w": 35.74,
+  "final_val_loss": 0.592,
+  "final_val_iter": 200,
+  "final_train_loss": 0.6181,
+  "best_iter": 100,
+  "best_micro_iter": 200,
+  "best_val_loss": 0.592,
+  "best_checkpoint": "adapters/smoke-llama8b-ungated-e1/0000200_adapters.safetensors",
+  "best_adapter_dir": "adapters/smoke-llama8b-ungated-e1/best",
+  "lora_config": "configs/lora_ungated.yaml",
+  "adapter_path": "adapters/smoke-llama8b-ungated-e1",
+  "energy_log": "telemetry/energy/smoke-llama8b-ungated-e1.txt",
+  "train_log": "telemetry/logs/smoke-llama8b-ungated-e1.train.log",
+  "smoke_criterion": "val@100 < 1.5 and no rise > 1.0 between consecutive train readings after update 20",
+  "smoke_original_criterion": "val@100 < 1.5 and no train reading after update 20 > 3.0",
+  "smoke_val_at_100": 0.592,
+  "smoke_max_rise": {
+    "from_update": 70,
+    "to_update": 80,
+    "rise": 0.0549
+  },
+  "smoke_max_train_after_20": {
+    "update": 50,
+    "train_loss": 0.6342
+  },
+  "smoke_verdict": "pass",
+  "smoke_original_verdict": "pass"
+}

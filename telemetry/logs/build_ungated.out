@@ -1,0 +1,29 @@
+{
+  "ts": "2026-11-22T00:13:46.130726+00:00",
+  "step": "ungated",
+  "git_commit": "7369288",
+  "input": "data/raw_full.jsonl",
+  "seed": 42,
+  "total": 16442,
+  "passed_mechanical": 15738,
+  "rejected_by_reason": {
+    "c_utf8": 0,
+    "c_unique_id": 6,
+    "c_complete": 223,
+    "c_json_parses": 14,
+    "c_english": 460,
+    "c_no_pii": 1
+  },
+  "normalization": "skipped",
+  "no_extractable_answer_rejection": "skipped",
+  "splits": {
+    "train": 11811,
+    "valid": 1464,
+    "test": 1575
+  },
+  "removed_gated_test_overlap": {
+    "train": 779,
+    "valid": 109
+  },
+  "out_dir": "data/ungated"
+}
