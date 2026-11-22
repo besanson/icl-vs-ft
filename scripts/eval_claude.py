@@ -230,19 +230,24 @@ def main() -> int:
     # --- budget gate: before the first paid request -------------------------
     import tiktoken
     enc = tiktoken.get_encoding("cl100k_base")
-    in_rate = max(price["input"], price["cache_write_5m"]) if (refdoc_text and not args.no_cache) else price["input"]
-    est_in = sum((refdoc_tokens or 0) + CL100K_TO_CLAUDE * len(enc.encode(r["messages"][0]["content"] + ec.user_content(r, args.mode)))
-                 for r in pending)
-    estimate = (est_in * in_rate + len(pending) * max_tokens * price["output"]) / 1e6
-    gate = subprocess.run([sys.executable, str(ec.ROOT / "gates" / "budget_gate.py"),
-                           "--estimate-usd", f"{estimate:.6f}", "--run", f"eval_claude:{args.name}"],
-                          capture_output=True, text=True)
+    # The gate prices the counts (configs/pricing.yaml): refdoc = cacheable prefix,
+    # the rest of each request's input estimated from cl100k.
+    other_in = sum(CL100K_TO_CLAUDE * len(enc.encode(r["messages"][0]["content"] + ec.user_content(r, args.mode)))
+                   for r in pending)
+    gate_cmd = [sys.executable, str(ec.ROOT / "gates" / "budget_gate.py"), "--run", f"eval_claude:{args.name}",
+                "--model", model["id"], "--pricing", str(PRICING), "--requests", str(len(pending)),
+                "--prefix-tokens", str(refdoc_tokens or 0), "--other-input-tokens", f"{other_in:.0f}",
+                "--max-output-tokens", str(max_tokens), "--concurrency", str(args.concurrency)]
+    if refdoc_text and not args.no_cache:
+        gate_cmd.append("--cached")
+    gate = subprocess.run(gate_cmd, capture_output=True, text=True)
     print(gate.stdout.strip())
     try:
         gate_rec = json.loads(gate.stdout.strip().splitlines()[-1])
     except (ValueError, IndexError):
         gate_rec = {"decision": "error", "stderr": gate.stderr.strip()}
     base["budget_gate"] = gate_rec
+    estimate = gate_rec.get("estimate_usd") or 0.0
     if gate.returncode != 0:
         ec.append_summary({**base, "status": "aborted: budget gate", "wall_s": round(time.time() - t_start, 1)})
         print(f"budget gate blocked the run (estimate ${estimate:.2f})", file=sys.stderr)
