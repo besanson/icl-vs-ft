@@ -1072,3 +1072,32 @@ cycle sweep-1795441927 gaps=[3, 8, 6, 5, 1, 20, 4, 2, 12] gate=allow estimate=$0
 [13:52:08] sweep-1795441927 pos=1 gap_plan=3m gap_meas=3049.888s cr=0 cw=5784 ttft=0.853 usd=0.014884
 [13:52:09] sweep-1795441927 pos=2 gap_plan=3m gap_meas=3049.888s cr=5784 cw=0 ttft=1.4607 usd=0.0013264
 [13:52:11] sweep-1795441927 pos=3 gap_plan=3m gap_meas=3049.888s cr=5784 cw=0 ttft=1.737 usd=0.0010524
+[14:00:13] sweep-1795442411 pos=1 gap_plan=8m gap_meas=480.031s cr=0 cw=5784 ttft=1.9003 usd=0.014926
+[14:00:15] sweep-1795442411 pos=2 gap_plan=8m gap_meas=480.031s cr=5784 cw=0 ttft=1.7714 usd=0.0012204
+[14:00:16] sweep-1795442411 pos=3 gap_plan=8m gap_meas=480.031s cr=5784 cw=0 ttft=1.043 usd=0.0012624
+[14:06:17] sweep-1795442776 pos=1 gap_plan=6m gap_meas=360.03s cr=0 cw=5784 ttft=1.2271 usd=0.015194
+[14:06:18] sweep-1795442776 pos=2 gap_plan=6m gap_meas=360.03s cr=5784 cw=0 ttft=0.8584 usd=0.0009704
+[14:06:20] sweep-1795442776 pos=3 gap_plan=6m gap_meas=360.03s cr=5784 cw=0 ttft=1.5162 usd=0.0014784
+[14:11:21] sweep-1795443080 pos=1 gap_plan=5m gap_meas=300.032s cr=5784 cw=0 ttft=0.9583 usd=0.0012524
+[14:11:22] sweep-1795443080 pos=2 gap_plan=5m gap_meas=300.032s cr=5784 cw=0 ttft=1.7385 usd=0.0010024
+[14:11:24] sweep-1795443080 pos=3 gap_plan=5m gap_meas=300.032s cr=5784 cw=0 ttft=1.8407 usd=0.0012304
+[14:12:25] sweep-1795443144 pos=1 gap_plan=1m gap_meas=60.028s cr=5784 cw=0 ttft=1.0546 usd=0.0012304
+[14:12:26] sweep-1795443144 pos=2 gap_plan=1m gap_meas=60.028s cr=5784 cw=0 ttft=0.8668 usd=0.0011404
+[14:12:27] sweep-1795443144 pos=3 gap_plan=1m gap_meas=60.028s cr=5784 cw=0 ttft=0.8161 usd=0.0010264
+[14:32:29] sweep-1795444347 pos=1 gap_plan=20m gap_meas=1200.032s cr=0 cw=5784 ttft=1.8675 usd=0.022464
+[14:32:31] sweep-1795444347 pos=2 gap_plan=20m gap_meas=1200.032s cr=5784 cw=0 ttft=1.6219 usd=0.0013684
+[14:32:31] sweep-1795444347 pos=3 gap_plan=20m gap_meas=1200.032s cr=5784 cw=0 ttft=0.816 usd=0.0013884
+[14:36:32] sweep-1795444591 pos=1 gap_plan=4m gap_meas=240.03s cr=5784 cw=0 ttft=0.9236 usd=0.0010124
+[14:36:33] sweep-1795444591 pos=2 gap_plan=4m gap_meas=240.03s cr=5784 cw=0 ttft=0.6035 usd=0.0009744
+[14:36:35] sweep-1795444591 pos=3 gap_plan=4m gap_meas=240.03s cr=5784 cw=0 ttft=1.5159 usd=0.0009684
+[14:38:36] sweep-1795444715 pos=1 gap_plan=2m gap_meas=120.03s cr=5784 cw=0 ttft=1.0121 usd=0.0030724
+[14:38:36] sweep-1795444715 pos=2 gap_plan=2m gap_meas=120.03s cr=5784 cw=0 ttft=0.8069 usd=0.0010364
+[14:38:37] sweep-1795444715 pos=3 gap_plan=2m gap_meas=120.03s cr=5784 cw=0 ttft=0.7983 usd=0.0010424
+[14:50:39] sweep-1795445437 pos=1 gap_plan=12m gap_meas=720.031s cr=0 cw=5784 ttft=2.0888 usd=0.015846
+[14:50:41] sweep-1795445437 pos=2 gap_plan=12m gap_meas=720.031s cr=5784 cw=0 ttft=1.1956 usd=0.0012784
+[14:50:42] sweep-1795445437 pos=3 gap_plan=12m gap_meas=720.031s cr=5784 cw=0 ttft=1.6335 usd=0.0012144
+cycle sweep-1795445442 gaps=[6, 20, 2, 4, 5, 12, 1, 3, 8] gate=allow estimate=$0.4572
+[14:56:43] sweep-1795445802 pos=1 gap_plan=6m gap_meas=360.015s cr=0 cw=5784 ttft=1.0043 usd=0.014964
+[14:56:44] sweep-1795445802 pos=2 gap_plan=6m gap_meas=360.015s cr=5784 cw=0 ttft=0.5829 usd=0.0010024
+[14:56:45] sweep-1795445802 pos=3 gap_plan=6m gap_meas=360.015s cr=5784 cw=0 ttft=0.8948 usd=0.0012104
+cache sweep stopped (STOP file)

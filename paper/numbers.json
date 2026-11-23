@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-23T13:52:14.987736+00:00",
-  "git_commit": "ca35115",
+  "generated": "2026-11-23T14:58:27.250720+00:00",
+  "git_commit": "bfdaa70",
   "assumptions": {
     "currency": "EUR",
     "usd_to_eur": 0.86,
@@ -244,6 +244,18 @@
   "cache_curve": [
     {
       "planned_gap_min": 1,
+      "n": 40,
+      "hits": 40,
+      "hit_rate": 1.0,
+      "ci95": [
+        0.9123754607496077,
+        1.0
+      ],
+      "measured_gap_s_median": 60.012,
+      "ttft_s_median": 1.6316000000000002
+    },
+    {
+      "planned_gap_min": 2,
       "n": 39,
       "hits": 39,
       "hit_rate": 1.0,
@@ -251,20 +263,8 @@
         0.9103301463997611,
         1.0
       ],
-      "measured_gap_s_median": 60.012,
-      "ttft_s_median": 1.6327
-    },
-    {
-      "planned_gap_min": 2,
-      "n": 38,
-      "hits": 38,
-      "hit_rate": 1.0,
-      "ci95": [
-        0.90818706741616,
-        0.9999999999999999
-      ],
       "measured_gap_s_median": 120.012,
-      "ttft_s_median": 1.58345
+      "ttft_s_median": 1.5781
     },
     {
       "planned_gap_min": 3,
@@ -280,30 +280,42 @@
     },
     {
       "planned_gap_min": 4,
-      "n": 38,
-      "hits": 38,
+      "n": 39,
+      "hits": 39,
       "hit_rate": 1.0,
       "ci95": [
-        0.90818706741616,
-        0.9999999999999999
+        0.9103301463997611,
+        1.0
       ],
       "measured_gap_s_median": 240.012,
-      "ttft_s_median": 1.6572
+      "ttft_s_median": 1.6569
     },
     {
       "planned_gap_min": 5,
-      "n": 38,
-      "hits": 38,
+      "n": 39,
+      "hits": 39,
       "hit_rate": 1.0,
       "ci95": [
-        0.90818706741616,
-        0.9999999999999999
+        0.9103301463997611,
+        1.0
       ],
       "measured_gap_s_median": 300.012,
-      "ttft_s_median": 1.6769
+      "ttft_s_median": 1.6645
     },
     {
       "planned_gap_min": 6,
+      "n": 41,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.08567044886890744
+      ],
+      "measured_gap_s_median": 360.012,
+      "ttft_s_median": 1.6385
+    },
+    {
+      "planned_gap_min": 8,
       "n": 39,
       "hits": 0,
       "hit_rate": 0.0,
@@ -311,23 +323,23 @@
         0.0,
         0.08966985360023902
       ],
-      "measured_gap_s_median": 360.012,
-      "ttft_s_median": 1.6695
-    },
-    {
-      "planned_gap_min": 8,
-      "n": 38,
-      "hits": 0,
-      "hit_rate": 0.0,
-      "ci95": [
-        0.0,
-        0.09181293258383999
-      ],
       "measured_gap_s_median": 480.012,
-      "ttft_s_median": 1.71305
+      "ttft_s_median": 1.7163
     },
     {
       "planned_gap_min": 12,
+      "n": 39,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.08966985360023902
+      ],
+      "measured_gap_s_median": 720.012,
+      "ttft_s_median": 1.7053
+    },
+    {
+      "planned_gap_min": 20,
       "n": 38,
       "hits": 0,
       "hit_rate": 0.0,
@@ -335,30 +347,18 @@
         0.0,
         0.09181293258383999
       ],
-      "measured_gap_s_median": 720.012,
-      "ttft_s_median": 1.6703999999999999
-    },
-    {
-      "planned_gap_min": 20,
-      "n": 37,
-      "hits": 0,
-      "hit_rate": 0.0,
-      "ci95": [
-        0.0,
-        0.09406095745514377
-      ],
       "measured_gap_s_median": 1200.012,
-      "ttft_s_median": 1.6747
+      "ttft_s_median": 1.6914
     }
   ],
   "cache_first_request_ttft": {
-    "warm_n": 191,
-    "cold_n": 153,
-    "warm_median_s": 1.6464,
-    "cold_median_s": 1.6747
+    "warm_n": 195,
+    "cold_n": 158,
+    "warm_median_s": 1.6397,
+    "cold_median_s": 1.6809
   },
-  "cache_sweep_records": 1038,
-  "cache_sweep_usd": 3.5989692,
+  "cache_sweep_records": 1065,
+  "cache_sweep_usd": 3.709746,
   "fidelity": [
     {
       "label": "Claude Sonnet 5.5 + 4k doc",
