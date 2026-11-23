@@ -73,6 +73,23 @@ frontier:
     32k: {cached: [sonnet-32k-sub], uncached: [sonnet-32k-nocache-sub]}
     64k: {cached: [sonnet-64k-sub], uncached: []}
 
+# Reviewer revision (scripts/analyze.py: paired, ladder, nodoc, utilization, pilot).
+# The no-document arm replaces the 4k arm as primary only if its classification
+# EM is within primary_switch_margin of the 4k arm (it was not: 0.786 vs 0.848).
+revision:
+  primary_frontier_run: sonnet-4k-strict      # full test, strict, refdoc_4k, cached
+  nodoc_run: sonnet-nodoc-strict              # full test, strict, no reference document
+  primary_switch_margin: 0.02
+  paired_adapter_run: llama8b-adapter
+  paired_bootstrap: {resamples: 10000, seed: 42}
+  recurring_task_min_records: 5               # label sets seen >= 5 times in data/test.jsonl
+  ladder:                                     # (model, base run, base+4k run, adapter run)
+    - {model: Llama-3.1-8B, base: llama8b-base, doc: llama8b-base-4k, adapter: llama8b-adapter}
+    - {model: Qwen2.5-7B, base: qwen7b-base, doc: qwen7b-base-4k, adapter: qwen7b-adapter}
+    - {model: Nemotron-Nano-8B, base: nemotron8b-base, doc: nemotron8b-base-4k, adapter: nemotron8b-adapter}
+  idle_box_utilization: 0.01                  # share of the box's ceiling actually used
+  prompt_pilot: {asis: sonnet-4k-lim20, strict: sonnet-4k-strict-lim20}   # same 20 records
+
 # Cache sweep (telemetry/cache_sweep.jsonl). Probes excluded from the curve:
 cache_sweep:
   exclude_probes:

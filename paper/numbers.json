@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-23T14:58:27.250720+00:00",
-  "git_commit": "bfdaa70",
+  "generated": "2026-11-23T17:24:51.999835+00:00",
+  "git_commit": "f58f805",
   "assumptions": {
     "currency": "EUR",
     "usd_to_eur": 0.86,
@@ -984,8 +984,353 @@
         "64k_uncached": 32.925796277418385
       }
     },
-    "frontier_update_eur": 0.01320616
+    "frontier_update_eur": 0.01320616,
+    "before_swap_same_ids": {
+      "10": {
+        "sonnet": {
+          "runs": [
+            {
+              "run": "sonnet-4k-sub-rep1",
+              "n": 200,
+              "acc": 0.82,
+              "acc_swapped": 0.7916666666666666,
+              "acc_unswapped": 0.8238636363636364
+            },
+            {
+              "run": "sonnet-4k-sub-rep2",
+              "n": 200,
+              "acc": 0.815,
+              "acc_swapped": 0.7916666666666666,
+              "acc_unswapped": 0.8181818181818182
+            }
+          ],
+          "acc_mean": 0.8174999999999999,
+          "acc_swapped_mean": 0.7916666666666666,
+          "acc_unswapped_mean": 0.8210227272727273,
+          "n": 200,
+          "ci95_first_run": [
+            0.7608840628376157,
+            0.8670544933746589
+          ]
+        },
+        "adapter": {
+          "runs": [
+            {
+              "run": "llama8b-adapter",
+              "n": 200,
+              "acc": 0.85,
+              "acc_swapped": 0.8333333333333334,
+              "acc_unswapped": 0.8522727272727273
+            }
+          ],
+          "acc_mean": 0.85,
+          "acc_swapped_mean": 0.8333333333333334,
+          "acc_unswapped_mean": 0.8522727272727273,
+          "n": 200,
+          "ci95_first_run": [
+            0.7939430617334484,
+            0.892864734123727
+          ]
+        }
+      },
+      "100": {
+        "sonnet": {
+          "runs": [
+            {
+              "run": "sonnet-4k-sub-rep1",
+              "n": 200,
+              "acc": 0.82,
+              "acc_swapped": 0.8333333333333334,
+              "acc_unswapped": 0.8181818181818182
+            },
+            {
+              "run": "sonnet-4k-sub-rep2",
+              "n": 200,
+              "acc": 0.815,
+              "acc_swapped": 0.8333333333333334,
+              "acc_unswapped": 0.8125
+            }
+          ],
+          "acc_mean": 0.8174999999999999,
+          "acc_swapped_mean": 0.8333333333333334,
+          "acc_unswapped_mean": 0.8153409090909092,
+          "n": 200,
+          "ci95_first_run": [
+            0.7608840628376157,
+            0.8670544933746589
+          ]
+        },
+        "adapter": {
+          "runs": [
+            {
+              "run": "llama8b-adapter",
+              "n": 200,
+              "acc": 0.85,
+              "acc_swapped": 0.875,
+              "acc_unswapped": 0.8465909090909091
+            }
+          ],
+          "acc_mean": 0.85,
+          "acc_swapped_mean": 0.875,
+          "acc_unswapped_mean": 0.8465909090909091,
+          "n": 200,
+          "ci95_first_run": [
+            0.7939430617334484,
+            0.892864734123727
+          ]
+        }
+      },
+      "500": {
+        "sonnet": {
+          "runs": [
+            {
+              "run": "sonnet-4k-sub-rep1",
+              "n": 200,
+              "acc": 0.82,
+              "acc_swapped": 0.8780487804878049,
+              "acc_unswapped": 0.8050314465408805
+            },
+            {
+              "run": "sonnet-4k-sub-rep2",
+              "n": 200,
+              "acc": 0.815,
+              "acc_swapped": 0.8780487804878049,
+              "acc_unswapped": 0.7987421383647799
+            }
+          ],
+          "acc_mean": 0.8174999999999999,
+          "acc_swapped_mean": 0.8780487804878049,
+          "acc_unswapped_mean": 0.8018867924528302,
+          "n": 200,
+          "ci95_first_run": [
+            0.7608840628376157,
+            0.8670544933746589
+          ]
+        },
+        "adapter": {
+          "runs": [
+            {
+              "run": "llama8b-adapter",
+              "n": 200,
+              "acc": 0.85,
+              "acc_swapped": 0.8780487804878049,
+              "acc_unswapped": 0.8427672955974843
+            }
+          ],
+          "acc_mean": 0.85,
+          "acc_swapped_mean": 0.8780487804878049,
+          "acc_unswapped_mean": 0.8427672955974843,
+          "n": 200,
+          "ci95_first_run": [
+            0.7939430617334484,
+            0.892864734123727
+          ]
+        }
+      }
+    }
   },
+  "primary_frontier_run": "sonnet-4k-strict",
+  "primary_frontier_cls_em": 0.8483,
+  "nodoc": {
+    "run": "sonnet-nodoc-strict",
+    "cls_em": 0.7861,
+    "cls_em_ci95": [
+      0.7597,
+      0.8135
+    ],
+    "cls_strict_em": 0.7081,
+    "no_parse": 0.0832,
+    "entity_f1": 0.8874,
+    "entity_f1_ci95": [
+      0.8335,
+      0.9344
+    ],
+    "n_cls": 949,
+    "n_ent": 25,
+    "input_tokens_per_request": 364.23721881390594,
+    "output_tokens_per_request": 15.29038854805726,
+    "usd_per_request": 0.0008813783231083844,
+    "eur_per_request": 0.0007579853578732105,
+    "usd_total": 0.861988,
+    "ttft_p50_s": 1.2748,
+    "gap_to_primary": 0.06220000000000003,
+    "is_primary": false,
+    "n_star": {
+      "laptop": 7332.759999517186,
+      "box": 22029.25003792147,
+      "cloud": 7095.348857330893
+    }
+  },
+  "paired_adapter_vs_primary": {
+    "adapter_run": "llama8b-adapter",
+    "frontier_run": "sonnet-4k-strict",
+    "n": 949,
+    "adapter_correct": 814,
+    "frontier_correct": 805,
+    "both_correct": 744,
+    "both_wrong": 74,
+    "adapter_only": 70,
+    "frontier_only": 61,
+    "diff": 0.009483667017913594,
+    "diff_ci95_item_bootstrap": [
+      -0.0136986301369863,
+      0.032665964172813484
+    ],
+    "mcnemar_exact_p": 0.48472021812853056,
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 42
+    },
+    "task_level": {
+      "n_recurring_tasks": 38,
+      "n_records_in_recurring_tasks": 894,
+      "n_clusters": 93,
+      "diff_ci95_cluster_bootstrap": [
+        -0.020602627150489324,
+        0.031705780889864935
+      ],
+      "recurring_only_diff": 0.0011185682326621924,
+      "task_weighted_diff": -0.004610454445704792,
+      "task_weighted_diff_ci95": [
+        -0.04768052334097144,
+        0.03927747650388979
+      ],
+      "tasks_adapter_better": 14,
+      "tasks_frontier_better": 17,
+      "tasks_tied": 7
+    }
+  },
+  "format_ladder": [
+    {
+      "model": "Llama-3.1-8B",
+      "base": {
+        "run": "llama8b-base",
+        "n": 949,
+        "raw_em": 0.1517,
+        "norm_em": 0.588,
+        "extractor_em": 0.6481,
+        "no_parse": 0.236
+      },
+      "doc": {
+        "run": "llama8b-base-4k",
+        "n": 949,
+        "raw_em": 0.2929,
+        "norm_em": 0.5806,
+        "extractor_em": 0.6017,
+        "no_parse": 0.1823
+      },
+      "adapter": {
+        "run": "llama8b-adapter",
+        "n": 949,
+        "raw_em": 0.8577,
+        "norm_em": 0.8577,
+        "extractor_em": 0.8577,
+        "no_parse": 0.0042
+      }
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "base": {
+        "run": "qwen7b-base",
+        "n": 949,
+        "raw_em": 0.1159,
+        "norm_em": 0.7798,
+        "extractor_em": 0.784,
+        "no_parse": 0.0327
+      },
+      "doc": {
+        "run": "qwen7b-base-4k",
+        "n": 949,
+        "raw_em": 0.2782,
+        "norm_em": 0.7587,
+        "extractor_em": 0.7629,
+        "no_parse": 0.0558
+      },
+      "adapter": {
+        "run": "qwen7b-adapter",
+        "n": 949,
+        "raw_em": 0.6723,
+        "norm_em": 0.7945,
+        "extractor_em": 0.7945,
+        "no_parse": 0.0411
+      }
+    },
+    {
+      "model": "Nemotron-Nano-8B",
+      "base": {
+        "run": "nemotron8b-base",
+        "n": 949,
+        "raw_em": 0.1581,
+        "norm_em": 0.4689,
+        "extractor_em": 0.5901,
+        "no_parse": 0.2877
+      },
+      "doc": {
+        "run": "nemotron8b-base-4k",
+        "n": 949,
+        "raw_em": 0.3256,
+        "norm_em": 0.5342,
+        "extractor_em": 0.6017,
+        "no_parse": 0.1812
+      },
+      "adapter": {
+        "run": "nemotron8b-adapter",
+        "n": 949,
+        "raw_em": 0.8198,
+        "norm_em": 0.8198,
+        "extractor_em": 0.8198,
+        "no_parse": 0.0021
+      }
+    }
+  ],
+  "idle_box": {
+    "utilization": 0.01,
+    "eur_per_query": 0.0017110042735042734,
+    "n_star": {
+      "4k_cached": null,
+      "4k_uncached": 1824.2164627001393,
+      "16k_cached": 13628.205110381245,
+      "16k_uncached": 421.4288154446781,
+      "32k_cached": 4806.374971169279,
+      "32k_uncached": 207.9507016594654,
+      "64k_cached": 2080.8179250351427,
+      "64k_uncached": 102.74635211586745
+    },
+    "breakeven_utilization": {
+      "4k_cached": 0.013873455573140722,
+      "4k_uncached": 0.00160539806369924,
+      "16k_cached": 0.005882592525640865,
+      "16k_uncached": 0.0004231115803195161,
+      "32k_cached": 0.0033505167980377093,
+      "32k_uncached": 0.00021335387353660335,
+      "64k_cached": 0.001790779988171469,
+      "64k_uncached": 0.00010656625852690054
+    }
+  },
+  "prompt_pilot": {
+    "asis": {
+      "run": "sonnet-4k-lim20",
+      "n": 20,
+      "correct": 7,
+      "norm_em": 0.35
+    },
+    "strict": {
+      "run": "sonnet-4k-strict-lim20",
+      "n": 20,
+      "correct": 14,
+      "norm_em": 0.7
+    }
+  },
+  "frontier_4k_cached_replicates": [
+    {
+      "run": "sonnet-4k-sub-rep1",
+      "usd_per_request": 0.0014653777777777779
+    },
+    {
+      "run": "sonnet-4k-sub-rep2",
+      "usd_per_request": 0.0014027466666666666
+    }
+  ],
   "adapter_minus_claude_cls_em": 0.009399999999999964,
   "claude_4k_rep_diff_cls_em": -0.0050000000000000044
 }

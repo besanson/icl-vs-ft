@@ -1,0 +1,39 @@
+# LoRA adapter settings for mlx_lm.lora (passed via --config).
+# Same recipe as configs/lora.yaml with the learning rate doubled:
+# peak 1e-4, warmup from 1e-5, cosine decay to 1e-5 (run qwen7b-bf16-e1-lr1e4).
+# CLI flags in scripts/train.sh take precedence over anything set here.
+# keys are matched exactly against module names inside each transformer
+# block, so they need the "self_attn." prefix for Llama-style models.
+lora_parameters:
+  rank: 16
+  scale: 2.0
+  dropout: 0.05
+  keys:
+    - self_attn.q_proj
+    - self_attn.k_proj
+    - self_attn.v_proj
+    - self_attn.o_proj
+
+mask_prompt: true
+
+# Peak LR. When lr_schedule is set, mlx-lm builds the optimizer LR from the
+# schedule alone and ignores this value; it is kept here for the record.
+learning_rate: 1.0e-4
+
+# Units: mlx-lm 0.32.2 evaluates the schedule on the optimizer's own step
+# counter, which advances once per optimizer UPDATE (not per micro-batch),
+# so with grad accumulation these numbers are in updates. Update k (1-based)
+# runs at schedule(k-1).
+#
+# One epoch = ceil(7817 / (batch 8 * grad accum 2)) = 489 updates.
+#   warmup: updates 1..50 ramp linearly 1e-5 -> 9.82e-5; update 51 = 1e-4.
+#   cosine: build_schedule joins at step warmup+1 = 51, so cosine step s maps
+#           to update s+52. decay_steps = 488 - 51 = 437 puts update 489 (the
+#           last one, step 488) exactly at 1e-5.
+# scripts/train.sh checks decay_steps against the run length and refuses to
+# start a full run if they disagree.
+lr_schedule:
+  name: cosine_decay
+  warmup: 50
+  warmup_init: 1.0e-5
+  arguments: [1.0e-4, 437, 1.0e-5]   # [init, decay_steps, end]

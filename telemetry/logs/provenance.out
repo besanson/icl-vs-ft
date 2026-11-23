@@ -1,0 +1,8 @@
+1M-GPT4-Augmented.parquet: 994,896 rows scanned, matched so far 4,918
+3_5M-GPT3_5-Augmented.parquet: 3,239,027 rows scanned, matched so far 16,439
+raw {'gpt-4': 4914, 'both': 4, 'gpt-3.5-turbo': 11521}
+train {'gpt-3.5-turbo': 5021, 'gpt-4': 2796}
+valid {'gpt-3.5-turbo': 630, 'gpt-4': 347}
+test {'gpt-4': 329, 'gpt-3.5-turbo': 649}
+test_sub {'gpt-3.5-turbo': 146, 'gpt-4': 79}
+clean {'gpt-4': 3472, 'gpt-3.5-turbo': 6300}

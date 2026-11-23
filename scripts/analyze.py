@@ -221,6 +221,151 @@ def scoring_norm(text):
     return scoring.normalize(scoring.first_line(text or ""))
 
 
+# --- reviewer revision --------------------------------------------------------
+
+def rows_of(run, family="classification"):
+    return {r["id"]: r for r in jsonl(ROOT / run["output"]) if r.get("family") == family and not r.get("error")}
+
+
+def task_of_ids():
+    """id -> classification task (casefolded label set), and the set of recurring tasks."""
+    sys.path.insert(0, str(ROOT / "gates")); sys.path.insert(0, str(ROOT / "scripts"))
+    from dq_gate import parse_label_set
+    import eval_common as ec
+    task = {}
+    for r in ec.load_records(ROOT / "data" / "test.jsonl"):
+        if r["family"] == "classification":
+            task[r["id"]] = tuple(sorted(l.casefold() for l in parse_label_set(r["messages"][1]["content"])))
+    return task
+
+
+def paired(evals, rev):
+    """Adapter vs primary frontier arm on the scored classification records they share."""
+    a_run, f_run = evals[rev["paired_adapter_run"]], evals[rev["primary_frontier_run"]]
+    A, F = rows_of(a_run), rows_of(f_run)
+    ids = sorted(set(A) & set(F))
+    a = np.array([A[i]["norm_em"] for i in ids]); f = np.array([F[i]["norm_em"] for i in ids])
+    d = a - f
+    rng = np.random.default_rng(rev["paired_bootstrap"]["seed"]); B = rev["paired_bootstrap"]["resamples"]
+    idx = rng.integers(0, len(ids), (B, len(ids)))
+    boot = d[idx].mean(axis=1)
+    b, c = int(((a == 1) & (f == 0)).sum()), int(((a == 0) & (f == 1)).sum())
+    from math import comb
+    p_mcnemar = min(1.0, 2 * sum(comb(b + c, k) for k in range(0, min(b, c) + 1)) / 2 ** (b + c)) if b + c else 1.0
+    out = {"adapter_run": a_run["name"], "frontier_run": f_run["name"], "n": len(ids),
+           "adapter_correct": int(a.sum()), "frontier_correct": int(f.sum()),
+           "both_correct": int(((a == 1) & (f == 1)).sum()), "both_wrong": int(((a == 0) & (f == 0)).sum()),
+           "adapter_only": b, "frontier_only": c, "diff": float(d.mean()),
+           "diff_ci95_item_bootstrap": [float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5))],
+           "mcnemar_exact_p": p_mcnemar, "bootstrap": rev["paired_bootstrap"]}
+    # task-level sensitivity: recurring label sets as clusters, every other record its own cluster
+    task = task_of_ids()
+    counts = defaultdict(int)
+    for i in task:
+        counts[task[i]] += 1
+    rec = {t for t, n in counts.items() if n >= rev["recurring_task_min_records"]}
+    clusters = defaultdict(list)
+    for j, i in enumerate(ids):
+        clusters[task[i] if task[i] in rec else ("_single", i)].append(j)
+    cl = list(clusters.values())
+    sums = np.array([d[c].sum() for c in cl]); sizes = np.array([len(c) for c in cl])
+    ci = rng.integers(0, len(cl), (B, len(cl)))
+    cboot = sums[ci].sum(axis=1) / sizes[ci].sum(axis=1)
+    rec_tasks = [c for k, c in clusters.items() if k in rec]
+    per_task = np.array([d[c].mean() for c in rec_tasks])
+    tboot = per_task[rng.integers(0, len(per_task), (B, len(per_task)))].mean(axis=1)
+    rec_ids = [j for c in rec_tasks for j in c]
+    out["task_level"] = {
+        "n_recurring_tasks": len(rec_tasks), "n_records_in_recurring_tasks": len(rec_ids),
+        "n_clusters": len(cl),
+        "diff_ci95_cluster_bootstrap": [float(np.percentile(cboot, 2.5)), float(np.percentile(cboot, 97.5))],
+        "recurring_only_diff": float(d[rec_ids].mean()),
+        "task_weighted_diff": float(per_task.mean()),
+        "task_weighted_diff_ci95": [float(np.percentile(tboot, 2.5)), float(np.percentile(tboot, 97.5))],
+        "tasks_adapter_better": int((per_task > 0).sum()), "tasks_frontier_better": int((per_task < 0).sum()),
+        "tasks_tied": int((per_task == 0).sum())}
+    return out
+
+
+def ladder(evals, rev):
+    """Classification EM under three scorers (raw, normalized, curation's extractor)."""
+    out = []
+    for m in rev["ladder"]:
+        row = {"model": m["model"]}
+        for arm in ("base", "doc", "adapter"):
+            r = evals.get(m[arm])
+            if not r:
+                continue
+            c = r["metrics"]["classification"]
+            row[arm] = {"run": r["name"], "n": c["n"], "raw_em": c["strict_em"], "norm_em": c["norm_em"],
+                        "extractor_em": c["extracted_em"], "no_parse": c["no_parseable_share"]}
+        out.append(row)
+    return out
+
+
+def nodoc_arm(evals, rev, cfg, hosted, primary_em):
+    r = evals.get(rev["nodoc_run"])
+    if not r:
+        return None
+    c, e = r["metrics"]["classification"], r["metrics"]["entity"]
+    usd_q = r["usd_total"] / r["n_scored"]
+    eur_q = usd_q * cfg["usd_to_eur"]
+    u = r["usage"]
+    return {"run": r["name"], "cls_em": c["norm_em"], "cls_em_ci95": c["norm_em_ci95"], "cls_strict_em": c["strict_em"],
+            "no_parse": c["no_parseable_share"], "entity_f1": e["entity_f1"], "entity_f1_ci95": e["entity_f1_ci95"],
+            "n_cls": c["n"], "n_ent": e["n"], "input_tokens_per_request": u["input_tokens"] / r["n_scored"],
+            "output_tokens_per_request": u["output_tokens"] / r["n_scored"], "usd_per_request": usd_q,
+            "eur_per_request": eur_q, "usd_total": r["usd_total"], "ttft_p50_s": r["latency"]["ttft_s"]["p50"],
+            "gap_to_primary": primary_em - c["norm_em"],
+            "is_primary": abs(primary_em - c["norm_em"]) <= rev["primary_switch_margin"],
+            "n_star": {k: nstar(h["c_train_eur"], eur_q, h["eur_per_query"]) for k, h in hosted.items()}}
+
+
+def idle_box(cfg, hosted, front, rev):
+    """Dedicated box used at a fraction of its ceiling: amortization and power are
+    paid for idle time too, so per-query cost scales with 1/utilization."""
+    s, h, u = cfg["scenarios"]["box"], hosted["box"], rev["idle_box_utilization"]
+    kwh = cfg["electricity_eur_per_kwh"] / 1000
+    t_q_h = 1 / s["requests_per_s"] / 3600 / u
+    c_s = h["eur_per_hour"] * t_q_h + s["power_w"] * t_q_h * kwh
+    # break-even utilization against each frontier cell: c_s(u) = c_f
+    full = h["eur_per_hour"] / s["requests_per_s"] / 3600 + s["power_w"] / s["requests_per_s"] / 3600 * kwh
+    return {"utilization": u, "eur_per_query": c_s,
+            "n_star": {f"{L}_{k}": nstar(h["c_train_eur"], front[(L, k)]["eur_per_query"], c_s)
+                       for L in LENGTHS for k in ("cached", "uncached")},
+            "breakeven_utilization": {f"{L}_{k}": full / front[(L, k)]["eur_per_query"]
+                                      for L in LENGTHS for k in ("cached", "uncached")}}
+
+
+def drift_same_ids(evals, cfg, rev):
+    """Before-swap accuracy on the 225 post-swap record ids, from runs made before the
+    swap with the original labels: the two 4k subsample reps (frontier) and the
+    adapter's full-test run (adapter)."""
+    reps = [evals[n] for n in cfg["frontier"]["lengths"]["4k"]["cached"] if n in evals]
+    ad = evals[rev["paired_adapter_run"]]
+    out = {}
+    for mpath in sorted((ROOT / "data" / "drift").glob("manifest_k*.json"), key=lambda p: int(p.stem[10:])):
+        m = json.loads(mpath.read_text())
+        post_ids = {r["id"] for r in jsonl(ROOT / m["post"]) if r.get("family") == "classification"}
+        sw = set(m["swapped_ids"])
+        v = {}
+        for arm, runs in (("sonnet", reps), ("adapter", [ad])):
+            per = []
+            for r in runs:
+                rows = rows_of(r)
+                ids = [i for i in post_ids if i in rows]
+                per.append({"run": r["name"], "n": len(ids), "acc": sum(rows[i]["norm_em"] for i in ids) / len(ids),
+                            "acc_swapped": sum(rows[i]["norm_em"] for i in ids if i in sw) / max(1, len([i for i in ids if i in sw])),
+                            "acc_unswapped": sum(rows[i]["norm_em"] for i in ids if i not in sw) / max(1, len([i for i in ids if i not in sw]))})
+            k = sum(p["acc"] * p["n"] for p in per); n = sum(p["n"] for p in per)
+            v[arm] = {"runs": per, "acc_mean": sum(p["acc"] for p in per) / len(per),
+                      "acc_swapped_mean": sum(p["acc_swapped"] for p in per) / len(per),
+                      "acc_unswapped_mean": sum(p["acc_unswapped"] for p in per) / len(per),
+                      "n": per[0]["n"], "ci95_first_run": wilson(round(per[0]["acc"] * per[0]["n"]), per[0]["n"])}
+        out[m["k"]] = v
+    return out
+
+
 # --- figures ----------------------------------------------------------------
 
 def fig_crossover(front, hosted, ns, path):
@@ -365,6 +510,21 @@ def main() -> int:
     # (5) label drift
     drift = drift_results(evals, front, hosted, cfg["usd_to_eur"])
 
+    # (6) reviewer revision
+    rev = cfg["revision"]
+    primary_em = evals[rev["primary_frontier_run"]]["metrics"]["classification"]["norm_em"]
+    pair = paired(evals, rev)
+    lad = ladder(evals, rev)
+    nodoc = nodoc_arm(evals, rev, cfg, hosted, primary_em)
+    idle = idle_box(cfg, hosted, front, rev)
+    drift["before_swap_same_ids"] = drift_same_ids(evals, cfg, rev)
+    pilot = {k: {"run": evals[n]["name"], "n": evals[n]["metrics"]["classification"]["n"],
+                 "correct": round(evals[n]["metrics"]["classification"]["norm_em"] * evals[n]["metrics"]["classification"]["n"]),
+                 "norm_em": evals[n]["metrics"]["classification"]["norm_em"]}
+             for k, n in rev["prompt_pilot"].items() if n in evals}
+    rep_usd = [{"run": r["name"], "usd_per_request": r["usd_total"] / r["n_scored"]}
+               for r in (evals[n] for n in cfg["frontier"]["lengths"]["4k"]["cached"] if n in evals)]
+
     # numbers.json
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
                             cwd=ROOT).stdout.strip()
@@ -395,6 +555,14 @@ def main() -> int:
         "cache_sweep_records": len(sweep), "cache_sweep_usd": sum(r.get("usd") or 0 for r in sweep),
         "fidelity": rows,
         "drift": drift,
+        "primary_frontier_run": rev["primary_frontier_run"],
+        "primary_frontier_cls_em": primary_em,
+        "nodoc": nodoc,
+        "paired_adapter_vs_primary": pair,
+        "format_ladder": lad,
+        "idle_box": idle,
+        "prompt_pilot": pilot,
+        "frontier_4k_cached_replicates": rep_usd,
         "adapter_minus_claude_cls_em": (adapter["cls"] - claude["cls"]) if adapter and claude else None,
         "claude_4k_rep_diff_cls_em": (reps[1]["metrics"]["classification"]["norm_em"]
                                       - reps[0]["metrics"]["classification"]["norm_em"]) if len(reps) == 2 else None,
@@ -451,6 +619,15 @@ def main() -> int:
         (ROOT / "paper" / "drift.md").write_text("\n".join(dl) + "\n")
         print("\n" + "\n".join(dl))
     print("Uncached derivation check:", {L: f"{v['rel_error']:+.1%}" for L, v in deriv_check.items()})
+    print("\nREVISION")
+    print("nodoc:", json.dumps(nodoc, default=float))
+    print("paired:", json.dumps(pair, default=float))
+    for row in lad:
+        print("ladder", row["model"], {a: (row[a]["raw_em"], row[a]["norm_em"], row[a]["extractor_em"])
+                                     for a in ("base", "doc", "adapter") if a in row})
+    print("idle box:", json.dumps(idle, default=float))
+    print("drift before, same ids:", json.dumps(drift["before_swap_same_ids"], default=float))
+    print("pilot:", pilot, "4k reps:", rep_usd)
 
     with open(ROOT / "telemetry" / "analysis.jsonl", "a") as f:
         f.write(json.dumps({"ts": numbers["generated"], "step": "analyze", "git_commit": commit,
