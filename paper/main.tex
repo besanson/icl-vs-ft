@@ -196,28 +196,7 @@ Llama-8B, zero-shot & 0.588 (0.555--0.618) & 0.572 (0.418--0.729) & 23.6\% & 0.4
 
 Paired on the 949 classification records, the adapter is right on 814 and the frontier arm on 805; both are right on 744 and both wrong on 74, and of the 131 disagreements the adapter wins 70 and the frontier arm 61. The paired difference is $+0.9$ points (95\% item-bootstrap CI $-1.4$ to $+3.3$, 10,000 resamples; exact McNemar $p = 0.48$). As a task-level sensitivity check, resampling the 38 label sets that recur at least five times in the test set as clusters (894 records) gives a CI of $-2.1$ to $+3.2$; weighting each recurring task equally gives $-0.5$ points ($-4.8$ to $+3.9$), with the adapter ahead on 14 tasks, the frontier arm on 17, and 7 tied. Without the reference document the frontier arm scores 0.786 at USD 0.00088 per request (364 input tokens), 6.2 points below the 4k arm, so the 4k arm remains the primary frontier arm.
 
-The two routes to 0.85 on this task are a frontier model reading the manual on every call, or an 8B model trained once for 6.1 hours at 191\,Wh. Table~\ref{tab:ladder} separates format from knowledge for the base models by scoring the same stored outputs three ways: raw exact match, normalized exact match, and the answer extractor used to build the training labels, which finds a committed label anywhere in an explanation. Normalization alone lifts the zero-shot models 31 to 66 points above raw exact match, but even the lenient extractor recovers only 6 points for Llama (0.588 to 0.648) and 12 for Nemotron (0.469 to 0.590), leaving the zero-shot models 21 and 23 points below their adapters. The adapters score the same under all three scorers except Qwen's, whose raw outputs carry formatting that normalization removes.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Classification EM of stored outputs under three scorers, full test set (949 records).}
-\label{tab:ladder}
-\begin{tabular}{@{}llrrr@{}}
-\toprule
-Base model & Arm & Raw EM & Normalized EM & Extractor EM \\
-\midrule
-Llama-3.1-8B & zero-shot & 0.152 & 0.588 & 0.648 \\
- & adapter & 0.858 & 0.858 & 0.858 \\
-\addlinespace
-Qwen2.5-7B & zero-shot & 0.116 & 0.780 & 0.784 \\
- & adapter & 0.672 & 0.795 & 0.795 \\
-\addlinespace
-Nemotron-Nano-8B & zero-shot & 0.158 & 0.469 & 0.590 \\
- & adapter & 0.820 & 0.820 & 0.820 \\
-\bottomrule
-\end{tabular}
-\end{table}
+The two routes to 0.85 on this task are a frontier model reading the manual on every call, or an 8B model trained once for 6.1 hours at 191\,Wh. Appendix~\ref{app:ladder} scores the base models' stored outputs three ways to separate format from knowledge: even a lenient answer extractor leaves the zero-shot Llama and Nemotron models 21 and 23 points below their adapters.
 
 \subsection{Three base models: the gain is predictable, the final level is not}
 \label{sec:basemodels}
@@ -307,7 +286,7 @@ Document & Frontier & Frontier & \multicolumn{3}{c}{$N^*$} \\
 \label{fig:crossover}
 \end{figure}
 
-Under the most favourable conditions for the frontier arm, a 4k document with every request inside the cache lifetime, the self-hosted adapter is cheaper after about 4,300 queries on the owned laptop and 13,400 on a dedicated box. Under every other document length and cache mode the crossover is 30 to 1,716 queries on the laptop, 102 to 5,644 on the box and 33 to 1,829 in the cloud. These figures charge each query its share of the machine-hour at the scenario's throughput ceiling, that is, at full utilization. A dedicated box used at 1 percent of its ceiling carries the amortized hour and power of the idle time too, EUR 0.0017 per query, more than the frontier arm's EUR 0.0012 at 4k cached, so it has no finite crossover against that arm; it breaks even against 4k cached only above 1.4 percent utilization. The laptop and cloud rows carry the same full-utilization assumption. $N^*$ is governed by the training cost, not the serving cost: the dedicated box has the lowest cost per query of the three scenarios and the highest $N^*$, because its amortized hour is the most expensive one to train on. Scenario parameters: laptop EUR 4,500 and 2 requests per second measured; box EUR 15,000 and 40 requests per second, derived from a published MLPerf result for Llama-3.1-8B under a batching server \citep{redhat2025mlperf}; cloud EUR 0.80 per hour and 20 requests per second assumed. In Eq.~\ref{eq:icl}, the cached rows price the document at $p_{read}$ (back-to-back requests, $\alpha \approx 1$, one $p_{write}$ per run) and the uncached rows at $p_{in}$; a cached deployment whose every request misses would pay $p_{write} = 1.25\,p_{in}$ on the document, 25 percent above the uncached rows. The 4k and 64k uncached rows are derived from the cached runs' token counts at the plain input rate; all others are measured. The 4k cached price is the mean of two replicate subsample runs, USD 0.00147 and 0.00140 per request; Table~\ref{tab:doclength} lists the first. Exchange rate 0.86 EUR per USD. At its measured ceiling the laptop serves about 173,000 queries per day.
+Under the most favourable conditions for the frontier arm, a 4k document with every request inside the cache lifetime, the self-hosted adapter is cheaper after about 4,300 queries on the owned laptop and 13,400 on a dedicated box. Under every other document length and cache mode the crossover is 30 to 1,716 queries on the laptop, 102 to 5,644 on the box and 33 to 1,829 in the cloud. These figures assume full utilization of the serving hardware; Appendix~\ref{app:util} shows that a dedicated box at 1 percent utilization has no finite crossover against the cached 4k arm and breaks even against it only above 1.4 percent. $N^*$ is governed by the training cost, not the serving cost: the dedicated box has the lowest cost per query of the three scenarios and the highest $N^*$, because its amortized hour is the most expensive one to train on. Scenario parameters: laptop EUR 4,500 and 2 requests per second measured; box EUR 15,000 and 40 requests per second, derived from a published MLPerf result for Llama-3.1-8B under a batching server \citep{redhat2025mlperf}; cloud EUR 0.80 per hour and 20 requests per second assumed. In Eq.~\ref{eq:icl}, the cached rows price the document at $p_{read}$ (back-to-back requests, $\alpha \approx 1$, one $p_{write}$ per run) and the uncached rows at $p_{in}$; a cached deployment whose every request misses would pay $p_{write} = 1.25\,p_{in}$ on the document, 25 percent above the uncached rows. The 4k and 64k uncached rows are derived from the cached runs' token counts at the plain input rate; all others are measured. The 4k cached price is the mean of two replicate subsample runs, USD 0.00147 and 0.00140 per request; Table~\ref{tab:doclength} lists the first. Exchange rate 0.86 EUR per USD. At its measured ceiling the laptop serves about 173,000 queries per day.
 
 \subsection{Latency and caching}
 \label{sec:latency}
@@ -448,21 +427,21 @@ Asked whether to fine-tune or call the API, the answer is that it depends on the
 \section{Limitations}
 \label{sec:limitations}
 
-\paragraph{One task.} The corpus is 98 percent short-label classification with answers of two to four tokens. The results say nothing about generation, multi-document reasoning, or tasks where the answer is longer than the question. Entity extraction has 25 test records and its intervals are wide. Format and knowledge are separated only as far as the three scorers of Table~\ref{tab:ladder} can see: the curation extractor recovers 0.4 to 12 points for the base models, and a base-model answer it cannot isolate, or one phrased outside the label set, still counts as wrong, so the residual gap to the adapters is an upper bound on the knowledge share.
+The corpus is 98 percent short-label classification with answers of two to four tokens, so the results say nothing about generation, multi-document reasoning, or long answers; entity extraction has 25 test records and wide intervals. Format and knowledge are separated only as far as the three scorers of Appendix~\ref{app:ladder} can see, so the residual gap between base models and adapters is an upper bound on the knowledge share.
 
-\paragraph{Labels distilled from other models and scored against another.} The responses behind the labels were generated by OpenAI models: 35.5 percent of the clean corpus by GPT-4 and 64.5 percent by GPT-3.5-turbo. The adapters therefore learned those models' answers, including their errors, and the frontier arm we compare against is a different vendor's model. A reader may regard the fidelity comparison as adapter-versus-frontier or as one vendor's models against another's through a distillation step; the data do not separate the two.
+The labels were generated by OpenAI models, 35.5 percent of the clean corpus by GPT-4 and 64.5 percent by GPT-3.5-turbo, so the adapters learned those models' answers and errors, and the frontier arm is a different vendor's model; the data do not separate adapter-versus-frontier from one vendor's models against another's through distillation.
 
-\paragraph{Reference documents built from the training split.} The in-context arm received a manual assembled from the same examples the adapter was trained on. This favours the in-context arm, since no real manual is this well matched to the test distribution, and makes the flat accuracy across document lengths a stronger result than it would otherwise be.
+The reference documents were assembled from the training split. No real manual is this well matched to the test distribution, which favours the in-context arm and strengthens the flat accuracy across document lengths.
 
-\paragraph{Gated versus ungated is not a matched ablation.} The ungated corpus differs from the gated one in both its examples (11,811 against 7,817 training records, including the 5,966 the normalizer rejected) and its targets (full explanations against bare answers), so the 16-point gap cannot be assigned to either alone. A matched-record ablation, the same records with raw and with normalized targets, is future work.
+Gated versus ungated is not a matched ablation: the corpora differ in both examples (11,811 against 7,817 training records, including the 5,966 the normalizer rejected) and targets (full explanations against bare answers), so the 16-point gap cannot be assigned to either alone. A matched-record ablation is future work.
 
-\paragraph{One recipe.} The training schedule was selected on Llama and applied unchanged to the other two models. Section~\ref{sec:basemodels} shows this under-fit one and over-fit the other. The non-replication across base models is therefore partly a non-replication of the schedule.
+The training schedule was selected on Llama and applied unchanged to the other two models, under-fitting one and over-fitting the other (Section~\ref{sec:basemodels}), so the non-replication across base models is partly a non-replication of the schedule.
 
-\paragraph{One machine, serial serving.} The concurrency ceiling of 2 requests per second is a property of the serving stack used, not of the hardware; a batching server would raise it. The dedicated-box and cloud scenarios use assumed throughputs, marked as such.
+The concurrency ceiling of 2 requests per second is a property of the serial serving stack, not of the hardware; the dedicated-box and cloud throughputs are assumed, and marked as such.
 
-\paragraph{A failed arm.} The 70B self-hosted in-context control collapsed at 16k and 64k for reasons specific to its quantization or long-context handling under MLX. We could not resolve the cause within the study and excluded the arm from the cost analysis.
+The 70B self-hosted in-context control collapsed at 16k and 64k for reasons specific to its quantization or long-context handling under MLX, which we could not resolve; it is excluded from the cost analysis.
 
-\paragraph{Duration and one frontier vendor.} All measurements were taken over four days, against one frontier vendor whose API no longer exposes a temperature setting; two identical runs differed by half a point, which bounds the noise but does not remove it. The cache sweep covers 41 hours of one provider's behaviour and the latency figures one network path.
+All measurements cover four days and one frontier vendor whose API no longer exposes a temperature setting; two identical runs differed by half a point. The cache sweep covers 41 hours of one provider's behaviour, and the latency figures one network path.
 
 % ---------------------------------------------------------------------------
 \section{Reproducibility and acknowledgements}
@@ -597,6 +576,58 @@ Cloud GPU & EUR 0.80/h & incl. & 20 req/s & assumed & 5.30 & 0.000011 \\
 \end{table}
 
 $C_{train}$ includes the 0.5-hour curation charge. Laptop throughput was measured with the serving stack at 1 to 32 concurrent clients (1.6 to 2.3 requests per second, no request batching). The dedicated-box figure is set below a bound derived from a published MLPerf Inference v5.1 result for Llama-3.1-8B-Instruct in FP8 on one L40S under vLLM \citep{redhat2025mlperf}: 1,207 output tokens per second at a mean of 778 input and 73 output tokens, or 16.5 requests per second and about 12,900 prefill tokens per second; at this workload's 278 input and 3.7 output tokens, prefill alone allows about 46 requests per second. The cloud figure is half the box figure and is not tied to a benchmark.
+
+\section{Format versus knowledge}
+\label{app:ladder}
+
+Table~\ref{tab:ladder} scores the same stored outputs three ways: raw exact match, normalized exact match, and the answer extractor used to build the training labels, which finds a committed label anywhere in an explanation. Normalization alone lifts the zero-shot models 31 to 66 points above raw exact match, but even the lenient extractor recovers only 6 points for Llama (0.588 to 0.648) and 12 for Nemotron (0.469 to 0.590), leaving the zero-shot models 21 and 23 points below their adapters. The adapters score the same under all three scorers except Qwen's, whose raw outputs carry formatting that normalization removes.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Classification EM of stored outputs under three scorers, full test set (949 records).}
+\label{tab:ladder}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Base model & Arm & Raw EM & Normalized EM & Extractor EM \\
+\midrule
+Llama-3.1-8B & zero-shot & 0.152 & 0.588 & 0.648 \\
+ & adapter & 0.858 & 0.858 & 0.858 \\
+\addlinespace
+Qwen2.5-7B & zero-shot & 0.116 & 0.780 & 0.784 \\
+ & adapter & 0.672 & 0.795 & 0.795 \\
+\addlinespace
+Nemotron-Nano-8B & zero-shot & 0.158 & 0.469 & 0.590 \\
+ & adapter & 0.820 & 0.820 & 0.820 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Utilization sensitivity}
+\label{app:util}
+
+Table~\ref{tab:nstar} charges each query its share of the machine-hour at the scenario's throughput ceiling, that is, at full utilization; the laptop and cloud rows carry the same assumption. A dedicated box used at a fraction $u$ of its ceiling also pays the amortized hour and power of the idle time, so its serving cost per query scales with $1/u$: at $u = 1$ percent it is EUR 0.0017, more than the frontier arm's EUR 0.0012 at 4k cached, and there is no finite crossover against that arm (Table~\ref{tab:util}). The break-even utilization is the $u$ at which the box's serving cost equals the frontier arm's cost per query (\path{scripts/analyze.py}, \texttt{idle\_box}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Dedicated box: $N^*$ at full utilization (Table~\ref{tab:nstar}) and at 1 percent utilization, and the utilization below which the box never breaks even.}
+\label{tab:util}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Document & Frontier & Frontier & $N^*$, full & $N^*$, 1\% & Break-even \\
+ & mode & EUR/query & utilization & utilization & utilization \\
+\midrule
+4k & cached & 0.0012 & 13,420 & none & 1.39\% \\
+4k & uncached & 0.0107 & 1,534 & 1,824 & 0.16\% \\
+16k & cached & 0.0029 & 5,644 & 13,628 & 0.59\% \\
+16k & uncached & 0.0404 & 404 & 421 & 0.04\% \\
+32k & cached & 0.0051 & 3,207 & 4,806 & 0.34\% \\
+32k & uncached & 0.0802 & 204 & 208 & 0.02\% \\
+64k & cached & 0.0096 & 1,711 & 2,081 & 0.18\% \\
+64k & uncached & 0.1606 & 102 & 103 & 0.01\% \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Rejections by reason}
 \label{app:rejections}
