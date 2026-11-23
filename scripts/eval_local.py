@@ -52,11 +52,19 @@ def free_port() -> int:
         return s.getsockname()[1]
 
 
-def build_messages(refdoc_text, record, mode):
+def build_messages(refdoc_text, record, mode, merge_system=False):
+    """Reference document and task instructions as two system turns. Some chat
+    templates (Llama-3.1-Nemotron-Nano) accept only one system message; with
+    merge_system they become one system turn, document first, so the cacheable
+    prefix is unchanged."""
     msgs = []
-    if refdoc_text:
-        msgs.append({"role": "system", "content": refdoc_text})
-    msgs.append({"role": "system", "content": record["messages"][0]["content"]})
+    task = record["messages"][0]["content"]
+    if refdoc_text and merge_system:
+        msgs.append({"role": "system", "content": refdoc_text + "\n\n" + task})
+    else:
+        if refdoc_text:
+            msgs.append({"role": "system", "content": refdoc_text})
+        msgs.append({"role": "system", "content": task})
     msgs.append({"role": "user", "content": ec.user_content(record, mode)})
     return msgs
 
@@ -159,6 +167,7 @@ def main() -> int:
     n_err = 0
     eval_start = eval_end = None
     refdoc_tokens = None
+    merge_system = False
     status = "ok"
     try:
         deadline = time.time() + READY_TIMEOUT_S
@@ -182,6 +191,15 @@ def main() -> int:
                                  timeout=args.request_timeout)
             if w0["prompt_tokens"] is not None and w1["prompt_tokens"] is not None:
                 refdoc_tokens = w1["prompt_tokens"] - w0["prompt_tokens"]
+            # Does the chat template accept two system turns? mlx_lm.server answers a
+            # template error with HTTP 404; merge them into one turn if so.
+            try:
+                stream_chat(base_url, [{"role": "system", "content": refdoc_text},
+                                       {"role": "system", "content": "x"}] + probe,
+                            max_tokens=1, timeout=args.request_timeout)
+            except requests.HTTPError:
+                merge_system = True
+                print("chat template rejects two system turns: merging refdoc + instructions")
 
         writer = ec.RowWriter(out_path)
 
@@ -189,7 +207,7 @@ def main() -> int:
             nonlocal n_err
             row = {"id": r["id"], "family": r["family"], "mode": args.mode, "ts": time.time()}
             try:
-                res = stream_chat(base_url, build_messages(refdoc_text, r, args.mode), max_tokens,
+                res = stream_chat(base_url, build_messages(refdoc_text, r, args.mode, merge_system), max_tokens,
                                   timeout=args.request_timeout)
                 row.update(res, **scoring.score_record(r, res["output"]))
                 done[r["id"]] = row
@@ -226,7 +244,7 @@ def main() -> int:
     if status == "ok" and (n_err or len(rows) < len(records)):
         status = f"incomplete ({len(records) - len(rows)} without output)"
     rec = ec.append_summary({
-        **base, "status": status, "refdoc_tokens": refdoc_tokens,
+        **base, "status": status, "refdoc_tokens": refdoc_tokens, "system_merged": merge_system,
         "refdoc_tokens_note": "model tokenizer, incl. chat-template overhead of one system turn",
         "n_records": len(records), "n_scored": len(rows), "n_errors_this_run": n_err,
         "metrics": scoring.summarize(rows),

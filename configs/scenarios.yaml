@@ -1,0 +1,96 @@
+# Cost scenarios for scripts/analyze.py (break-even N* between a fine-tuned
+# self-hosted 8B model and the frontier model with the reference document in
+# context). All money in EUR. Measured inputs are read from telemetry/; only
+# the values below are assumptions.
+
+currency: EUR
+# Frontier prices are billed in USD (configs/pricing.yaml, telemetry/eval.jsonl).
+# ASSUMPTION: set this to the ECB reference rate for the paper's date.
+usd_to_eur: 0.86
+
+electricity_eur_per_kwh: 0.20
+amortization_hours: 6240          # purchase price spread over this many hours of use
+curation_hours: 0.5               # data curation, charged as machine time like training
+
+# Serving time per query = 1 / requests_per_s, set per scenario below.
+# Each scenario's throughput_source says whether it is measured or assumed.
+# Adapter workload (telemetry/eval/llama8b-adapter.jsonl, 978 queries):
+# mean 278 prompt tokens, 3.7 output tokens.
+
+# The fine-tuned model whose cost and fidelity are compared.
+adapter:
+  train_run: llama8b-bf16-e1-v2   # telemetry/training.jsonl: wall_s and watt_hours
+  eval_run: llama8b-adapter       # telemetry/eval.jsonl: watt_hours / n_scored = Wh per query
+
+scenarios:
+  laptop:
+    label: Owned laptop (M4 Max)
+    purchase_eur: 4500
+    power: measured               # training and serving Wh from powermetrics telemetry;
+                                  # curation at the training run's mean power
+    requests_per_s: 2.0
+    throughput_source: measured
+    throughput_note: >-
+      mlx_lm.server with the adapter, telemetry/concurrency.jsonl: 1.6-2.3 req/s
+      at every concurrency level 1-32 (no request batching).
+  box:
+    label: Dedicated box
+    purchase_eur: 15000
+    power_w: 300                  # under load: training, curation and serving
+    requests_per_s: 40.0
+    throughput_source: assumed
+    throughput_note: >-
+      Conservative figure for an 8B model with short outputs under a batching
+      server on a workstation GPU. No published benchmark states 40 req/s for this
+      workload; it is set below a bound derived from a published result.
+      Source: Red Hat, "Efficient and reproducible LLM inference: Red Hat MLPerf
+      Inference v5.1 results", 2025-10-31,
+      https://www.redhat.com/en/blog/efficient-and-reproducible-llm-inference-red-hat-mlperf-inference-v51-results
+      Llama-3.1-8B-Instruct FP8, vLLM 0.10.0, 1x L40S 48GB, MLPerf server scenario:
+      1,207 output tokens/s on CNN-DailyMail (mean 778 input, 73 output tokens)
+      = 16.5 req/s, i.e. ~12,900 prefill tokens/s sustained alongside decode.
+      At this workload's 278 input / 3.7 output tokens, prefill alone allows
+      ~46 req/s and decode load is ~20x lower. Caveat: FP8 weights, not bf16.
+  cloud:
+    label: Cloud GPU
+    eur_per_hour: 0.80            # one mid-range GPU, energy included
+    requests_per_s: 20.0
+    throughput_source: assumed
+    throughput_note: >-
+      Mid-range cloud GPU under a batching server; half the dedicated-box figure.
+      Not measured and no specific published benchmark.
+
+# Frontier cost per query, from telemetry/eval.jsonl (strict mode, data/test_sub.jsonl,
+# 225 records each). Several runs for one cell are averaged. A cell with no run
+# is derived from a cached run's token counts, repriced with every input token
+# at the plain input rate (marked "derived" in paper/numbers.json); the same
+# derivation is checked against the measured uncached runs at 16k and 32k.
+frontier:
+  model: claude-sonnet-5-5
+  lengths:
+    4k:  {cached: [sonnet-4k-sub-rep1, sonnet-4k-sub-rep2], uncached: []}
+    16k: {cached: [sonnet-16k-sub], uncached: [sonnet-16k-nocache-sub]}
+    32k: {cached: [sonnet-32k-sub], uncached: [sonnet-32k-nocache-sub]}
+    64k: {cached: [sonnet-64k-sub], uncached: []}
+
+# Cache sweep (telemetry/cache_sweep.jsonl). Probes excluded from the curve:
+cache_sweep:
+  exclude_probes:
+    # First probe after the sweep was paused for the 4k reps (2026-11-22): its
+    # measured gap counts from the previous sweep probe, but the eval runs had
+    # used the same cache entry 6 minutes before.
+    - sweep-1795336761
+
+# Fidelity plot rows: (label, run name, group). Runs missing from eval.jsonl are skipped.
+fidelity:
+  - {label: Claude Sonnet 5.5 + 4k doc, run: sonnet-4k-strict, group: frontier}
+  - {label: Llama-3.1-8B adapter, run: llama8b-adapter, group: adapter}
+  - {label: Llama-3.1-8B adapter (4-bit), run: llama8b-4bit-e1, group: adapter}
+  - {label: Llama-3.1-8B base + 4k doc, run: llama8b-base-4k, group: base+doc}
+  - {label: Llama-3.1-8B base, run: llama8b-base, group: base}
+  - {label: Qwen2.5-7B adapter, run: qwen7b-adapter, group: adapter}
+  - {label: Qwen2.5-7B base + 4k doc, run: qwen7b-base-4k, group: base+doc}
+  - {label: Qwen2.5-7B base, run: qwen7b-base, group: base}
+  - {label: Nemotron-Nano-8B adapter, run: nemotron8b-adapter, group: adapter}
+  - {label: Nemotron-Nano-8B base + 4k doc, run: nemotron8b-base-4k, group: base+doc}
+  - {label: Nemotron-Nano-8B base, run: nemotron8b-base, group: base}

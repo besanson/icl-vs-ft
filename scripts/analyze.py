@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+"""Cost crossover, cache curve and fidelity figures for the paper.
+
+  .venv/bin/python scripts/analyze.py
+
+Inputs:  configs/scenarios.yaml, configs/pricing.yaml, telemetry/eval.jsonl,
+         telemetry/training.jsonl, telemetry/cache_sweep.jsonl
+Outputs: paper/figures/crossover.pdf, cache_curve.pdf, fidelity.pdf
+         paper/numbers.json   every number the paper cites
+         paper/nstar.md       the N* table
+         telemetry/analysis.jsonl  one line per run (CLAUDE.md rule 3)
+
+Cost model (EUR):
+  self-hosted, per query   c_s = hourly_rate * t_q + energy_q * price_kWh
+                           t_q = 1 / requests_per_s hours/3600 (per scenario; measured or assumed)
+                           hourly_rate = purchase / amortization_hours (owned) or the cloud rate
+                           energy_q = measured Wh/query (laptop) or power_w * t_q (box); 0 for cloud
+  self-hosted, fixed       C_train = hourly_rate * (train_h + curation_h) + energy * price_kWh
+                           energy = measured training Wh + curation at the run's mean power (laptop)
+                                    or power_w * (train_h + curation_h) (box); 0 for cloud
+  frontier, per query      c_f = mean USD/request of the eval runs * usd_to_eur
+  break-even               N* = C_train / (c_f - c_s); none if c_f <= c_s
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import subprocess
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+from statistics import median
+
+import matplotlib
+matplotlib.use("pdf")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import yaml  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+FIG = ROOT / "paper" / "figures"
+LENGTHS = ["4k", "16k", "32k", "64k"]
+
+# Validated categorical palette (dataviz skill reference, light mode), fixed order.
+SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
+INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
+LEN_COLOR = dict(zip(LENGTHS, SERIES[:4]))
+SCEN_COLOR = {"laptop": SERIES[4], "box": SERIES[5], "cloud": SERIES[6]}
+GROUP_COLOR = {"frontier": SERIES[0], "adapter": SERIES[1], "base+doc": SERIES[2], "base": SERIES[3]}
+
+plt.rcParams.update({
+    "font.size": 8, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
+    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.axisbelow": True,
+    "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
+    "lines.linewidth": 1.5, "pdf.fonttype": 42,
+})
+
+
+def jsonl(path: Path) -> list[dict]:
+    return [json.loads(l) for l in open(path) if l.strip()]
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    if n == 0:
+        return (math.nan, math.nan)
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return (max(0.0, c - h), min(1.0, c + h))
+
+
+def last_ok(evals: list[dict]) -> dict[str, dict]:
+    out = {}
+    for r in evals:
+        if r.get("status") == "ok":
+            out[r["name"]] = r
+    return out
+
+
+# --- cost model -------------------------------------------------------------
+
+def frontier_costs(cfg, evals, pricing):
+    """EUR per query per (length, cached|uncached), with provenance."""
+    fx = cfg["usd_to_eur"]
+    price = pricing["models"][cfg["frontier"]["model"]]
+
+    def reprice_uncached(r):
+        u = r["usage"]
+        all_in = u["input_tokens"] + u["cache_creation_input_tokens"] + u["cache_read_input_tokens"]
+        return (all_in * price["input"] + u["output_tokens"] * price["output"]) / 1e6 / r["n_scored"]
+
+    out, checks = {}, {}
+    for L in LENGTHS:
+        cell = cfg["frontier"]["lengths"][L]
+        for kind in ("cached", "uncached"):
+            runs = [evals[n] for n in cell[kind] if n in evals]
+            if runs:
+                usd = sum(r["usd_total"] / r["n_scored"] for r in runs) / len(runs)
+                src = "measured"
+            else:
+                base = [evals[n] for n in cell["cached"] if n in evals]
+                usd = sum(reprice_uncached(r) for r in base) / len(base)
+                src = "derived from cached run tokens at the input rate"
+                runs = base
+            out[(L, kind)] = {
+                "usd_per_query": usd, "eur_per_query": usd * fx, "source": src,
+                "runs": [r["name"] for r in runs],
+                "refdoc_tokens": runs[0]["refdoc_tokens"],
+                "ttft_p50_s": sum(r["latency"]["ttft_s"]["p50"] for r in runs) / len(runs),
+            }
+        # validate the derivation where both exist
+        cached = [evals[n] for n in cell["cached"] if n in evals]
+        unc = [evals[n] for n in cell["uncached"] if n in evals]
+        if cached and unc:
+            derived = sum(reprice_uncached(r) for r in cached) / len(cached)
+            measured = sum(r["usd_total"] / r["n_scored"] for r in unc) / len(unc)
+            checks[L] = {"derived_usd": derived, "measured_usd": measured, "rel_error": derived / measured - 1}
+    return out, checks
+
+
+def self_hosted(cfg, train, adapter_eval):
+    train_h = train["wall_s"] / 3600
+    cur_h = cfg["curation_hours"]
+    kwh = cfg["electricity_eur_per_kwh"] / 1000          # EUR per Wh
+    wh_q_measured = adapter_eval["watt_hours"] / adapter_eval["n_scored"]
+    mean_train_w = train["watt_hours"] / train_h
+    out = {}
+    for key, s in cfg["scenarios"].items():
+        t_q_h = 1 / s["requests_per_s"] / 3600
+        if "eur_per_hour" in s:
+            rate, e_q, e_fixed = s["eur_per_hour"], 0.0, 0.0
+        else:
+            rate = s["purchase_eur"] / cfg["amortization_hours"]
+            if s.get("power") == "measured":
+                e_q = wh_q_measured
+                e_fixed = train["watt_hours"] + mean_train_w * cur_h
+            else:
+                e_q = s["power_w"] * t_q_h
+                e_fixed = s["power_w"] * (train_h + cur_h)
+        c_s = rate * t_q_h + e_q * kwh
+        c_train = rate * (train_h + cur_h) + e_fixed * kwh
+        out[key] = {"label": s["label"], "eur_per_hour": rate, "serving_s_per_query": t_q_h * 3600,
+                    "requests_per_s": s["requests_per_s"], "throughput_source": s["throughput_source"],
+                    "throughput_note": s.get("throughput_note"),
+                    "queries_per_day_at_ceiling": s["requests_per_s"] * 86400,
+                    "wh_per_query": e_q, "eur_per_query": c_s,
+                    "train_hours": train_h, "curation_hours": cur_h, "fixed_wh": e_fixed,
+                    "c_train_eur": c_train}
+    return out
+
+
+def nstar(c_train, c_f, c_s):
+    return c_train / (c_f - c_s) if c_f > c_s else None
+
+
+# --- figures ----------------------------------------------------------------
+
+def fig_crossover(front, hosted, ns, path):
+    keys = list(hosted)
+    fig, axes = plt.subplots(1, len(keys), figsize=(7.0, 3.1), sharey=True)
+    N = np.logspace(0, 9, 200)
+    for ax, k in zip(axes, keys):
+        h = hosted[k]
+        for L in LENGTHS:
+            for kind, ls in (("cached", "-"), ("uncached", "--")):
+                ax.plot(N, N * front[(L, kind)]["eur_per_query"], ls, color=LEN_COLOR[L], lw=1.2,
+                        label=f"{L} {kind}")
+        ax.plot(N, h["c_train_eur"] + N * h["eur_per_query"], color=SCEN_COLOR[k], lw=2.2,
+                label="self-hosted")
+        for L in LENGTHS:
+            for kind in ("cached", "uncached"):
+                n = ns[k][L][kind]
+                if n is not None:
+                    ax.plot(n, h["c_train_eur"] + n * h["eur_per_query"], "o", ms=5, mfc=LEN_COLOR[L],
+                            mec="white", mew=1.0, zorder=5)
+        ax.set_xscale("log"); ax.set_yscale("log")
+        ax.set_xlim(1, 1e9); ax.set_ylim(1e-3, 1e6)
+        ax.set_title(h["label"], color=INK, fontsize=8)
+        ax.set_xlabel("queries")
+    axes[0].set_ylabel("cumulative cost (EUR)")
+    handles, labels = axes[0].get_legend_handles_labels()
+    handles = handles[:8] + [plt.Line2D([], [], color=INK2, lw=2.2),
+                             plt.Line2D([], [], ls="", marker="o", mfc=INK2, mec="white", ms=5)]
+    labels = [f"frontier {l}" for l in labels[:8]] + ["self-hosted (panel colour)", "N* (break-even)"]
+    fig.legend(handles, labels, loc="lower center", ncol=4, fontsize=7, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout(rect=(0, 0.2, 1, 1))
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def fig_cache(curve, warm, cold, path):
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 2.6), gridspec_kw={"width_ratios": [2.2, 1]})
+    g = [c["planned_gap_min"] for c in curve]
+    p = [c["hit_rate"] for c in curve]
+    lo = [c["hit_rate"] - c["ci95"][0] for c in curve]
+    hi = [c["ci95"][1] - c["hit_rate"] for c in curve]
+    a.axvline(5, color=INK2, lw=1, ls=":")
+    a.text(5.1, 0.5, "5-min TTL", color=INK2, fontsize=7, rotation=90, va="center")
+    a.errorbar(g, p, yerr=[lo, hi], fmt="o", color=SERIES[0], ms=5, capsize=0, elinewidth=1.5)
+    for c in curve:
+        a.annotate(f"n={c['n']}", (c["planned_gap_min"], c["ci95"][0]), textcoords="offset points",
+                   xytext=(0, -9), ha="center", fontsize=6, color=INK2)
+    a.set_xscale("log")
+    a.set_xticks(g); a.set_xticklabels([str(x) for x in g]); a.minorticks_off()
+    a.set_ylim(-0.12, 1.05)
+    a.set_xlabel("planned gap since previous probe (minutes)")
+    a.set_ylabel("cache hit rate, first request")
+    rng = np.random.default_rng(0)
+    for i, (vals, name, col) in enumerate(((warm, "warm (hit)", SERIES[0]), (cold, "cold (miss)", SERIES[1]))):
+        x = i + rng.uniform(-0.18, 0.18, len(vals))
+        b.plot(x, vals, "o", ms=3, color=col, alpha=0.45, mec="none")
+        if vals:
+            q1, q3 = np.percentile(vals, [25, 75])
+            b.plot([i - 0.28, i + 0.28], [median(vals)] * 2, color=INK, lw=2)
+            b.plot([i, i], [q1, q3], color=INK, lw=1)
+    b.set_xticks([0, 1]); b.set_xticklabels([f"warm\nn={len(warm)}", f"cold\nn={len(cold)}"])
+    b.set_xlim(-0.6, 1.6)
+    b.set_ylabel("TTFT, first request (s)")
+    b.grid(axis="x", visible=False)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def fig_fidelity(rows, path):
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 0.32 * len(rows) + 0.9), sharey=True)
+    y = np.arange(len(rows))[::-1]
+    lo = min(0.4, math.floor(10 * min(r[k + "_ci"][0] for r in rows for k in ("cls", "ent"))) / 10)
+    for ax, key, title in ((axes[0], "cls", "classification, normalized EM"), (axes[1], "ent", "entity F1")):
+        for yi, r in zip(y, rows):
+            v, (l, h) = r[key], r[key + "_ci"]
+            ax.plot([l, h], [yi, yi], color=GROUP_COLOR[r["group"]], lw=2, solid_capstyle="round")
+            ax.plot(v, yi, "o", ms=6, color=GROUP_COLOR[r["group"]], mec="white", mew=1)
+        ax.set_title(title, color=INK, fontsize=8)
+        ax.set_xlim(lo, 1.0)
+        ax.grid(axis="y", visible=False)
+    axes[0].set_yticks(y); axes[0].set_yticklabels([r["label"] for r in rows])
+    handles = [plt.Line2D([], [], marker="o", ls="-", color=c, ms=5) for c in GROUP_COLOR.values()]
+    fig.legend(handles, list(GROUP_COLOR), loc="lower center", ncol=4, fontsize=7, bbox_to_anchor=(0.6, -0.01))
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.savefig(path)
+    plt.close(fig)
+
+
+# --- main -------------------------------------------------------------------
+
+def main() -> int:
+    cfg = yaml.safe_load(open(ROOT / "configs" / "scenarios.yaml"))
+    pricing = yaml.safe_load(open(ROOT / "configs" / "pricing.yaml"))
+    evals = last_ok(jsonl(ROOT / "telemetry" / "eval.jsonl"))
+    trains = {r["short_name"]: r for r in jsonl(ROOT / "telemetry" / "training.jsonl")
+              if r.get("step") == "train" and r.get("status") == "ok"}
+    train = trains[cfg["adapter"]["train_run"]]
+    adapter_eval = evals[cfg["adapter"]["eval_run"]]
+    FIG.mkdir(parents=True, exist_ok=True)
+
+    # (1) costs and N*
+    front, deriv_check = frontier_costs(cfg, evals, pricing)
+    hosted = self_hosted(cfg, train, adapter_eval)
+    ns = {k: {L: {kind: nstar(h["c_train_eur"], front[(L, kind)]["eur_per_query"], h["eur_per_query"])
+                  for kind in ("cached", "uncached")} for L in LENGTHS} for k, h in hosted.items()}
+    fig_crossover(front, hosted, ns, FIG / "crossover.pdf")
+
+    # (3) cache curve: first request of each probe
+    sweep = [r for r in jsonl(ROOT / "telemetry" / "cache_sweep.jsonl") if r.get("kind") == "record"]
+    excl = set(cfg["cache_sweep"]["exclude_probes"])
+    first = [r for r in sweep if r["position"] == 1 and r.get("measured_gap_s") is not None
+             and not r.get("error") and r["probe_id"] not in excl]
+    by_gap = defaultdict(list)
+    for r in first:
+        by_gap[int(r["planned_gap_min"]) if float(r["planned_gap_min"]).is_integer() else r["planned_gap_min"]].append(r)
+    curve = []
+    for g in sorted(by_gap):
+        rs = by_gap[g]
+        k = sum(r["cache_read_input_tokens"] > 0 for r in rs)
+        curve.append({"planned_gap_min": g, "n": len(rs), "hits": k, "hit_rate": k / len(rs),
+                      "ci95": wilson(k, len(rs)),
+                      "measured_gap_s_median": median(r["measured_gap_s"] for r in rs),
+                      "ttft_s_median": median(r["ttft_s"] for r in rs)})
+    warm = [r["ttft_s"] for r in first if r["cache_read_input_tokens"] > 0]
+    cold = [r["ttft_s"] for r in first if r["cache_read_input_tokens"] == 0]
+    fig_cache(curve, warm, cold, FIG / "cache_curve.pdf")
+
+    # (4) fidelity
+    rows = []
+    for f in cfg["fidelity"]:
+        r = evals.get(f["run"])
+        if not r:
+            continue
+        c, e = r["metrics"]["classification"], r["metrics"]["entity"]
+        rows.append({**f, "cls": c["norm_em"], "cls_ci": c["norm_em_ci95"], "ent": e["entity_f1"],
+                     "ent_ci": e["entity_f1_ci95"], "no_parse": c["no_parseable_share"],
+                     "n_cls": c["n"], "n_ent": e["n"], "ttft_p50_s": r["latency"]["ttft_s"]["p50"],
+                     "wh": r.get("watt_hours")})
+    fig_fidelity(rows, FIG / "fidelity.pdf")
+
+    # numbers.json
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
+                            cwd=ROOT).stdout.strip()
+    claude = next((r for r in rows if r["group"] == "frontier"), None)
+    adapter = next((r for r in rows if r["run"] == cfg["adapter"]["eval_run"]), None)
+    reps = [evals[n] for n in cfg["frontier"]["lengths"]["4k"]["cached"] if n in evals]
+    numbers = {
+        "generated": datetime.now(timezone.utc).isoformat(), "git_commit": commit,
+        "assumptions": {k: cfg[k] for k in ("currency", "usd_to_eur", "electricity_eur_per_kwh",
+                                            "amortization_hours", "curation_hours")},
+        "throughput": {k: {"requests_per_s": h["requests_per_s"], "source": h["throughput_source"],
+                           "note": h["throughput_note"]} for k, h in hosted.items()},
+        "throughput_measured": [k for k, h in hosted.items() if h["throughput_source"] == "measured"],
+        "throughput_assumed": [k for k, h in hosted.items() if h["throughput_source"] == "assumed"],
+        "laptop_queries_per_day_at_ceiling": hosted["laptop"]["queries_per_day_at_ceiling"],
+        "adapter_training": {"run": train["short_name"], "hours": train["wall_s"] / 3600,
+                             "watt_hours": train["watt_hours"], "mean_w": train["watt_hours"] / (train["wall_s"] / 3600),
+                             "best_val_loss": train.get("best_val_loss"), "optimizer_updates": train.get("optimizer_updates")},
+        "adapter_serving_wh_per_query": adapter_eval["watt_hours"] / adapter_eval["n_scored"],
+        "self_hosted": hosted,
+        "frontier": {f"{L}_{kind}": v for (L, kind), v in front.items()},
+        "frontier_uncached_derivation_check": deriv_check,
+        "n_star": ns,
+        "cache_curve": curve,
+        "cache_first_request_ttft": {"warm_n": len(warm), "cold_n": len(cold),
+                                     "warm_median_s": median(warm) if warm else None,
+                                     "cold_median_s": median(cold) if cold else None},
+        "cache_sweep_records": len(sweep), "cache_sweep_usd": sum(r.get("usd") or 0 for r in sweep),
+        "fidelity": rows,
+        "adapter_minus_claude_cls_em": (adapter["cls"] - claude["cls"]) if adapter and claude else None,
+        "claude_4k_rep_diff_cls_em": (reps[1]["metrics"]["classification"]["norm_em"]
+                                      - reps[0]["metrics"]["classification"]["norm_em"]) if len(reps) == 2 else None,
+    }
+    (ROOT / "paper" / "numbers.json").write_text(json.dumps(numbers, indent=2, default=float) + "\n")
+
+    # N* table
+    def fmt(n):
+        return "never" if n is None else f"{n:,.0f}"
+    lines = ["| Document | Frontier mode | EUR/query (frontier) | " + " | ".join(
+        f"N* {h['label']}" for h in hosted.values()) + " |",
+        "|---|---|---|" + "---|" * len(hosted)]
+    for L in LENGTHS:
+        for kind in ("cached", "uncached"):
+            f = front[(L, kind)]
+            tag = "" if f["source"] == "measured" else " (derived)"
+            lines.append(f"| {L} ({f['refdoc_tokens']:,} tok) | {kind}{tag} | {f['eur_per_query']:.5f} | "
+                         + " | ".join(fmt(ns[k][L][kind]) for k in hosted) + " |")
+    lines += ["", "| Scenario | Throughput (req/s) | Source | EUR/query self-hosted | C_train (EUR) |",
+              "|---|---|---|---|---|"]
+    lines += [f"| {h['label']} | {h['requests_per_s']:g} | {h['throughput_source']} | {h['eur_per_query']:.6f} | "
+              f"{h['c_train_eur']:.2f} |" for h in hosted.values()]
+    lap = hosted["laptop"]
+    lines += ["", "| Scenario | Ceiling (req/s) | Queries per day at ceiling (24 h) |", "|---|---|---|",
+              f"| {lap['label']} | {lap['requests_per_s']:g} ({lap['throughput_source']}) | "
+              f"{lap['queries_per_day_at_ceiling']:,.0f} |"]
+    table = "\n".join(lines)
+    (ROOT / "paper" / "nstar.md").write_text(table + "\n")
+    print(table)
+    print("\nCache curve (first request of each probe):")
+    print("| Gap (min) | n | Hits | Hit rate (95% CI) | Median measured gap (s) | Median TTFT (s) |")
+    print("|---|---|---|---|---|---|")
+    for c in curve:
+        print(f"| {c['planned_gap_min']} | {c['n']} | {c['hits']} | {c['hit_rate']:.2f} "
+              f"({c['ci95'][0]:.2f}-{c['ci95'][1]:.2f}) | {c['measured_gap_s_median']:.0f} | {c['ttft_s_median']:.2f} |")
+    t = numbers["cache_first_request_ttft"]
+    print(f"\nFirst-request TTFT: warm median {t['warm_median_s']:.3f} s (n={t['warm_n']}), "
+          f"cold median {t['cold_median_s']:.3f} s (n={t['cold_n']})")
+    print("Uncached derivation check:", {L: f"{v['rel_error']:+.1%}" for L, v in deriv_check.items()})
+
+    with open(ROOT / "telemetry" / "analysis.jsonl", "a") as f:
+        f.write(json.dumps({"ts": numbers["generated"], "step": "analyze", "git_commit": commit,
+                            "outputs": ["paper/numbers.json", "paper/nstar.md", "paper/figures/crossover.pdf",
+                                        "paper/figures/cache_curve.pdf", "paper/figures/fidelity.pdf"],
+                            "fidelity_rows": [r["run"] for r in rows], "cache_probes": len(first)}) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -5,3 +5,5 @@ tiktoken
 mlx-lm==0.32.2
 # Claude API evaluator (scripts/eval_claude.py); 2.x sends API version 2026-10-21.
 anthropic==2.12.0
+# Figures (scripts/analyze.py).
+matplotlib==3.10.7

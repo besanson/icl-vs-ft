@@ -56,3 +56,13 @@ configs/lora_ungated.yaml: rows=11811 updates=739 decay_steps=687
 [2026-11-23 05:36:23] smoke smoke-nemotron8b-bf16-e1 (models/nemotron8b-bf16) 
 [2026-11-23 06:43:55] smoke smoke-nemotron8b-bf16-e1 exit=0 status=ok verdict=pass
 [2026-11-23 06:43:55] train nemotron8b-bf16-e1 (models/nemotron8b-bf16) 
+[2026-11-23 12:23:58] train nemotron8b-bf16-e1 exit=0 status=ok best_val=0.1451 best_iter=300
+[2026-11-23 12:23:58] eval nemotron8b-adapter: --model models/nemotron8b-bf16 --adapter adapters/nemotron8b-bf16-e1/best --mode strict
+[2026-11-23 12:33:28] eval nemotron8b-adapter exit=0: {"ts": "2026-11-23T11:33:28.674190+00:00", "step": "eval", "evaluator": "eval_local", "name": "nemotron8b-adapter", "git_commit": "c031d3a", "mlx_lm_version": "0.32.2", "model": "models/nemotron8b-bf1
+[2026-11-23 12:33:28] eval nemotron8b-base: --model models/nemotron8b-bf16 --mode strict
+[2026-11-23 12:46:08] eval nemotron8b-base exit=0: {"ts": "2026-11-23T11:46:08.133580+00:00", "step": "eval", "evaluator": "eval_local", "name": "nemotron8b-base", "git_commit": "c031d3a", "mlx_lm_version": "0.32.2", "model": "models/nemotron8b-bf16",
+[2026-11-23 12:46:08] eval nemotron8b-base-4k: --model models/nemotron8b-bf16 --refdoc data/refdoc_4k.md --mode strict
+[2026-11-23 12:46:18] eval nemotron8b-base-4k exit=1: {"ts": "2026-11-23T11:46:18.499108+00:00", "step": "eval", "evaluator": "eval_local", "name": "nemotron8b-base-4k", "git_commit": "c031d3a", "mlx_lm_version": "0.32.2", "model": "models/nemotron8b-bf1
+[2026-11-23 12:46:18] === item nemotron8b: failed (rc 1) - smoke pass; trained nemotron8b-bf16-e1, best_val=0.1451 at update 300; model models/nemotron8b-bf16; evals failed: nemotron8b-base-4k
+{"ts": "2026-11-23T11:46:18.581333+00:00", "step": "queue", "item": "nemotron8b", "start": "2026-11-23T04:32:43+00:00", "end": "2026-11-23T11:46:18.581333+00:00", "wall_s": 26015.6, "status": "failed (rc 1)", "detail": "smoke pass; trained nemotron8b-bf16-e1, best_val=0.1451 at update 300; model models/nemotron8b-bf16; evals failed: nemotron8b-base-4k", "git_commit": "c031d3a"}
+[2026-11-23 12:46:18] queue done

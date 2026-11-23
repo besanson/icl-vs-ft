@@ -1,0 +1,586 @@
+{
+  "generated": "2026-11-23T11:59:24.658752+00:00",
+  "git_commit": "c031d3a",
+  "assumptions": {
+    "currency": "EUR",
+    "usd_to_eur": 0.86,
+    "electricity_eur_per_kwh": 0.2,
+    "amortization_hours": 6240,
+    "curation_hours": 0.5
+  },
+  "throughput": {
+    "laptop": {
+      "requests_per_s": 2.0,
+      "source": "measured",
+      "note": "mlx_lm.server with the adapter, telemetry/concurrency.jsonl: 1.6-2.3 req/s at every concurrency level 1-32 (no request batching)."
+    },
+    "box": {
+      "requests_per_s": 40.0,
+      "source": "assumed",
+      "note": "Conservative figure for an 8B model with short outputs under a batching server on a workstation GPU. No published benchmark states 40 req/s for this workload; it is set below a bound derived from a published result. Source: Red Hat, \"Efficient and reproducible LLM inference: Red Hat MLPerf Inference v5.1 results\", 2025-10-31, https://www.redhat.com/en/blog/efficient-and-reproducible-llm-inference-red-hat-mlperf-inference-v51-results Llama-3.1-8B-Instruct FP8, vLLM 0.10.0, 1x L40S 48GB, MLPerf server scenario: 1,207 output tokens/s on CNN-DailyMail (mean 778 input, 73 output tokens) = 16.5 req/s, i.e. ~12,900 prefill tokens/s sustained alongside decode. At this workload's 278 input / 3.7 output tokens, prefill alone allows ~46 req/s and decode load is ~20x lower. Caveat: FP8 weights, not bf16."
+    },
+    "cloud": {
+      "requests_per_s": 20.0,
+      "source": "assumed",
+      "note": "Mid-range cloud GPU under a batching server; half the dedicated-box figure. Not measured and no specific published benchmark."
+    }
+  },
+  "throughput_measured": [
+    "laptop"
+  ],
+  "throughput_assumed": [
+    "box",
+    "cloud"
+  ],
+  "laptop_queries_per_day_at_ceiling": 172800.0,
+  "adapter_training": {
+    "run": "llama8b-bf16-e1-v2",
+    "hours": 6.1241666666666665,
+    "watt_hours": 191.264659,
+    "mean_w": 31.231132235678324,
+    "best_val_loss": 0.1141,
+    "optimizer_updates": 489
+  },
+  "adapter_serving_wh_per_query": 0.003582741308793456,
+  "self_hosted": {
+    "laptop": {
+      "label": "Owned laptop (M4 Max)",
+      "eur_per_hour": 0.7211538461538461,
+      "serving_s_per_query": 0.5,
+      "requests_per_s": 2.0,
+      "throughput_source": "measured",
+      "throughput_note": "mlx_lm.server with the adapter, telemetry/concurrency.jsonl: 1.6-2.3 req/s at every concurrency level 1-32 (no request batching).",
+      "queries_per_day_at_ceiling": 172800.0,
+      "wh_per_query": 0.003582741308793456,
+      "eur_per_query": 0.0001008768046720151,
+      "train_hours": 6.1241666666666665,
+      "curation_hours": 0.5,
+      "fixed_wh": 206.88022511783916,
+      "c_train_eur": 4.818419314254337
+    },
+    "box": {
+      "label": "Dedicated box",
+      "eur_per_hour": 2.4038461538461537,
+      "serving_s_per_query": 0.025,
+      "requests_per_s": 40.0,
+      "throughput_source": "assumed",
+      "throughput_note": "Conservative figure for an 8B model with short outputs under a batching server on a workstation GPU. No published benchmark states 40 req/s for this workload; it is set below a bound derived from a published result. Source: Red Hat, \"Efficient and reproducible LLM inference: Red Hat MLPerf Inference v5.1 results\", 2025-10-31, https://www.redhat.com/en/blog/efficient-and-reproducible-llm-inference-red-hat-mlperf-inference-v51-results Llama-3.1-8B-Instruct FP8, vLLM 0.10.0, 1x L40S 48GB, MLPerf server scenario: 1,207 output tokens/s on CNN-DailyMail (mean 778 input, 73 output tokens) = 16.5 req/s, i.e. ~12,900 prefill tokens/s sustained alongside decode. At this workload's 278 input / 3.7 output tokens, prefill alone allows ~46 req/s and decode load is ~20x lower. Caveat: FP8 weights, not bf16.",
+      "queries_per_day_at_ceiling": 3456000.0,
+      "wh_per_query": 0.0020833333333333333,
+      "eur_per_query": 1.7110042735042736e-05,
+      "train_hours": 6.1241666666666665,
+      "curation_hours": 0.5,
+      "fixed_wh": 1987.25,
+      "c_train_eur": 16.320927564102565
+    },
+    "cloud": {
+      "label": "Cloud GPU",
+      "eur_per_hour": 0.8,
+      "serving_s_per_query": 0.05,
+      "requests_per_s": 20.0,
+      "throughput_source": "assumed",
+      "throughput_note": "Mid-range cloud GPU under a batching server; half the dedicated-box figure. Not measured and no specific published benchmark.",
+      "queries_per_day_at_ceiling": 1728000.0,
+      "wh_per_query": 0.0,
+      "eur_per_query": 1.1111111111111112e-05,
+      "train_hours": 6.1241666666666665,
+      "curation_hours": 0.5,
+      "fixed_wh": 0.0,
+      "c_train_eur": 5.299333333333333
+    }
+  },
+  "frontier": {
+    "4k_cached": {
+      "usd_per_query": 0.0014340622222222222,
+      "eur_per_query": 0.001233293511111111,
+      "source": "measured",
+      "runs": [
+        "sonnet-4k-sub-rep1",
+        "sonnet-4k-sub-rep2"
+      ],
+      "refdoc_tokens": 5782,
+      "ttft_p50_s": 1.4717
+    },
+    "4k_uncached": {
+      "usd_per_query": 0.012392813333333332,
+      "eur_per_query": 0.010657819466666666,
+      "source": "derived from cached run tokens at the input rate",
+      "runs": [
+        "sonnet-4k-sub-rep1",
+        "sonnet-4k-sub-rep2"
+      ],
+      "refdoc_tokens": 5782,
+      "ttft_p50_s": 1.4717
+    },
+    "16k_cached": {
+      "usd_per_query": 0.00338208,
+      "eur_per_query": 0.0029085888,
+      "source": "measured",
+      "runs": [
+        "sonnet-16k-sub"
+      ],
+      "refdoc_tokens": 23096,
+      "ttft_p50_s": 1.5383
+    },
+    "16k_uncached": {
+      "usd_per_query": 0.04702163555555555,
+      "eur_per_query": 0.04043860657777777,
+      "source": "measured",
+      "runs": [
+        "sonnet-16k-nocache-sub"
+      ],
+      "refdoc_tokens": 23096,
+      "ttft_p50_s": 1.4983
+    },
+    "32k_cached": {
+      "usd_per_query": 0.0059380088888888885,
+      "eur_per_query": 0.005106687644444444,
+      "source": "measured",
+      "runs": [
+        "sonnet-32k-sub"
+      ],
+      "refdoc_tokens": 46211,
+      "ttft_p50_s": 1.6101
+    },
+    "32k_uncached": {
+      "usd_per_query": 0.09325070222222222,
+      "eur_per_query": 0.08019560391111111,
+      "source": "measured",
+      "runs": [
+        "sonnet-32k-nocache-sub"
+      ],
+      "refdoc_tokens": 46211,
+      "ttft_p50_s": 1.5605
+    },
+    "64k_cached": {
+      "usd_per_query": 0.011109906666666666,
+      "eur_per_query": 0.009554519733333332,
+      "source": "measured",
+      "runs": [
+        "sonnet-64k-sub"
+      ],
+      "refdoc_tokens": 92933,
+      "ttft_p50_s": 1.6217
+    },
+    "64k_uncached": {
+      "usd_per_query": 0.18669510222222221,
+      "eur_per_query": 0.1605577879111111,
+      "source": "derived from cached run tokens at the input rate",
+      "runs": [
+        "sonnet-64k-sub"
+      ],
+      "refdoc_tokens": 92933,
+      "ttft_p50_s": 1.6217
+    }
+  },
+  "frontier_uncached_derivation_check": {
+    "16k": {
+      "derived_usd": 0.047021902222222224,
+      "measured_usd": 0.04702163555555555,
+      "rel_error": 5.671148260111281e-06
+    },
+    "32k": {
+      "derived_usd": 0.09324976888888889,
+      "measured_usd": 0.09325070222222222,
+      "rel_error": -1.0008861178412154e-05
+    }
+  },
+  "n_star": {
+    "laptop": {
+      "4k": {
+        "cached": 4254.9878387134895,
+        "uncached": 456.4218513377749
+      },
+      "16k": {
+        "cached": 1716.1373111886676,
+        "uncached": 119.45192110109544
+      },
+      "32k": {
+        "cached": 962.565200420835,
+        "uncached": 60.15900781896749
+      },
+      "64k": {
+        "cached": 509.689159048516,
+        "uncached": 30.029366021249395
+      }
+    },
+    "box": {
+      "4k": {
+        "cached": 13419.790671793451,
+        "uncached": 1533.819495850133
+      },
+      "16k": {
+        "cached": 5644.491602470042,
+        "uncached": 403.7685133689549
+      },
+      "32k": {
+        "cached": 3206.735183411088,
+        "uncached": 203.55742265370554
+      },
+      "64k": {
+        "cached": 1711.2536939868774,
+        "uncached": 101.66225644994319
+      }
+    },
+    "cloud": {
+      "4k": {
+        "cached": 4335.959455260797,
+        "uncached": 497.74382432182335
+      },
+      "16k": {
+        "cached": 1828.9470713286137,
+        "uncached": 131.08240498605085
+      },
+      "32k": {
+        "cached": 1039.9869963029894,
+        "uncached": 66.08925427203468
+      },
+      "64k": {
+        "cached": 555.2872713627305,
+        "uncached": 33.008053725926345
+      }
+    }
+  },
+  "cache_curve": [
+    {
+      "planned_gap_min": 1,
+      "n": 37,
+      "hits": 37,
+      "hit_rate": 1.0,
+      "ci95": [
+        0.9059390425448564,
+        1.0
+      ],
+      "measured_gap_s_median": 60.012,
+      "ttft_s_median": 1.6305
+    },
+    {
+      "planned_gap_min": 2,
+      "n": 37,
+      "hits": 37,
+      "hit_rate": 1.0,
+      "ci95": [
+        0.9059390425448564,
+        1.0
+      ],
+      "measured_gap_s_median": 120.012,
+      "ttft_s_median": 1.5888
+    },
+    {
+      "planned_gap_min": 3,
+      "n": 37,
+      "hits": 37,
+      "hit_rate": 1.0,
+      "ci95": [
+        0.9059390425448564,
+        1.0
+      ],
+      "measured_gap_s_median": 180.011,
+      "ttft_s_median": 1.6
+    },
+    {
+      "planned_gap_min": 4,
+      "n": 36,
+      "hits": 36,
+      "hit_rate": 1.0,
+      "ci95": [
+        0.9035781695514236,
+        1.0
+      ],
+      "measured_gap_s_median": 240.012,
+      "ttft_s_median": 1.6572
+    },
+    {
+      "planned_gap_min": 5,
+      "n": 36,
+      "hits": 36,
+      "hit_rate": 1.0,
+      "ci95": [
+        0.9035781695514236,
+        1.0
+      ],
+      "measured_gap_s_median": 300.012,
+      "ttft_s_median": 1.6769
+    },
+    {
+      "planned_gap_min": 6,
+      "n": 37,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.09406095745514377
+      ],
+      "measured_gap_s_median": 360.012,
+      "ttft_s_median": 1.6695
+    },
+    {
+      "planned_gap_min": 8,
+      "n": 36,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.09642183044857634
+      ],
+      "measured_gap_s_median": 480.012,
+      "ttft_s_median": 1.7002000000000002
+    },
+    {
+      "planned_gap_min": 12,
+      "n": 37,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.09406095745514377
+      ],
+      "measured_gap_s_median": 720.012,
+      "ttft_s_median": 1.7053
+    },
+    {
+      "planned_gap_min": 20,
+      "n": 37,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.09406095745514377
+      ],
+      "measured_gap_s_median": 1200.012,
+      "ttft_s_median": 1.6747
+    }
+  ],
+  "cache_first_request_ttft": {
+    "warm_n": 183,
+    "cold_n": 147,
+    "warm_median_s": 1.6464,
+    "cold_median_s": 1.6747
+  },
+  "cache_sweep_records": 996,
+  "cache_sweep_usd": 3.4569508,
+  "fidelity": [
+    {
+      "label": "Claude Sonnet 5.5 + 4k doc",
+      "run": "sonnet-4k-strict",
+      "group": "frontier",
+      "cls": 0.8483,
+      "cls_ci": [
+        0.8261,
+        0.8693
+      ],
+      "ent": 0.8733,
+      "ent_ci": [
+        0.8172,
+        0.9248
+      ],
+      "no_parse": 0.0116,
+      "n_cls": 949,
+      "n_ent": 25,
+      "ttft_p50_s": 1.435,
+      "wh": null
+    },
+    {
+      "label": "Llama-3.1-8B adapter",
+      "run": "llama8b-adapter",
+      "group": "adapter",
+      "cls": 0.8577,
+      "cls_ci": [
+        0.8356,
+        0.8788
+      ],
+      "ent": 0.9055,
+      "ent_ci": [
+        0.8474,
+        0.9552
+      ],
+      "no_parse": 0.0042,
+      "n_cls": 949,
+      "n_ent": 25,
+      "ttft_p50_s": 0.3813,
+      "wh": 3.503921
+    },
+    {
+      "label": "Llama-3.1-8B adapter (4-bit)",
+      "run": "llama8b-4bit-e1",
+      "group": "adapter",
+      "cls": 0.8599,
+      "cls_ci": [
+        0.8377,
+        0.882
+      ],
+      "ent": 0.9074,
+      "ent_ci": [
+        0.8521,
+        0.9557
+      ],
+      "no_parse": 0.0021,
+      "n_cls": 949,
+      "n_ent": 25,
+      "ttft_p50_s": 0.2875,
+      "wh": 3.611209
+    },
+    {
+      "label": "Llama-3.1-8B base + 4k doc",
+      "run": "llama8b-base-4k",
+      "group": "base+doc",
+      "cls": 0.5806,
+      "cls_ci": [
+        0.549,
+        0.6112
+      ],
+      "ent": 0.8311,
+      "ent_ci": [
+        0.7493,
+        0.9005
+      ],
+      "no_parse": 0.1823,
+      "n_cls": 949,
+      "n_ent": 25,
+      "ttft_p50_s": 0.4558,
+      "wh": 3.795822
+    },
+    {
+      "label": "Llama-3.1-8B base",
+      "run": "llama8b-base",
+      "group": "base",
+      "cls": 0.588,
+      "cls_ci": [
+        0.5553,
+        0.6175
+      ],
+      "ent": 0.5716,
+      "ent_ci": [
+        0.4179,
+        0.7288
+      ],
+      "no_parse": 0.236,
+      "n_cls": 949,
+      "n_ent": 25,
+      "ttft_p50_s": 0.3993,
+      "wh": 4.004842
+    },
+    {
+      "label": "Qwen2.5-7B adapter",
+      "run": "qwen7b-adapter",
+      "group": "adapter",
+      "cls": 0.7945,
+      "cls_ci": [
+        0.7682,
+        0.8209
+      ],
+      "ent": 0.7885,
+      "ent_ci": [
+        0.6724,
+        0.8801
+      ],
+      "no_parse": 0.0411,
+      "n_cls": 949,
+      "n_ent": 25,
+      "ttft_p50_s": 0.3286,
+      "wh": 3.857466
+    },
+    {
+      "label": "Qwen2.5-7B base + 4k doc",
+      "run": "qwen7b-base-4k",
+      "group": "base+doc",
+      "cls": 0.7587,
+      "cls_ci": [
+        0.7323,
+        0.785
+      ],
+      "ent": 0.8336,
+      "ent_ci": [
+        0.7627,
+        0.8962
+      ],
+      "no_parse": 0.0558,
+      "n_cls": 949,
+      "n_ent": 25,
+      "ttft_p50_s": 0.3651,
+      "wh": 4.2804
+    },
+    {
+      "label": "Qwen2.5-7B base",
+      "run": "qwen7b-base",
+      "group": "base",
+      "cls": 0.7798,
+      "cls_ci": [
+        0.7555,
+        0.8051
+      ],
+      "ent": 0.8658,
+      "ent_ci": [
+        0.8086,
+        0.9192
+      ],
+      "no_parse": 0.0327,
+      "n_cls": 949,
+      "n_ent": 25,
+      "ttft_p50_s": 0.3135,
+      "wh": 5.302761
+    },
+    {
+      "label": "Nemotron-Nano-8B adapter",
+      "run": "nemotron8b-adapter",
+      "group": "adapter",
+      "cls": 0.8198,
+      "cls_ci": [
+        0.7935,
+        0.843
+      ],
+      "ent": 0.8034,
+      "ent_ci": [
+        0.705,
+        0.8814
+      ],
+      "no_parse": 0.0021,
+      "n_cls": 949,
+      "n_ent": 25,
+      "ttft_p50_s": 0.4023,
+      "wh": 2.946831
+    },
+    {
+      "label": "Nemotron-Nano-8B base + 4k doc",
+      "run": "nemotron8b-base-4k",
+      "group": "base+doc",
+      "cls": 0.5342,
+      "cls_ci": [
+        0.5005,
+        0.5648
+      ],
+      "ent": 0.6125,
+      "ent_ci": [
+        0.4923,
+        0.7276
+      ],
+      "no_parse": 0.1812,
+      "n_cls": 949,
+      "n_ent": 25,
+      "ttft_p50_s": 0.4155,
+      "wh": 4.297463
+    },
+    {
+      "label": "Nemotron-Nano-8B base",
+      "run": "nemotron8b-base",
+      "group": "base",
+      "cls": 0.4689,
+      "cls_ci": [
+        0.4373,
+        0.5016
+      ],
+      "ent": 0.3308,
+      "ent_ci": [
+        0.1893,
+        0.4751
+      ],
+      "no_parse": 0.2877,
+      "n_cls": 949,
+      "n_ent": 25,
+      "ttft_p50_s": 0.3853,
+      "wh": 3.53071
+    }
+  ],
+  "adapter_minus_claude_cls_em": 0.009399999999999964,
+  "claude_4k_rep_diff_cls_em": -0.0050000000000000044
+}
