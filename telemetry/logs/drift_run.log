@@ -1,0 +1,29 @@
+[2026-11-23 14:17:35] budget gate: {"gate": "budget", "run": "drift_run:k=10,100,500", "decision": "allow", "estimate_usd": 4.3298, "max_usd_per_run": 10.0, "ceiling_source": "MAX_USD_PER_RUN", "estimate_usd_all_writes": 23.8111, "estimate_method": "cache_5m: first write, rest read", "estimate_inputs": {"model": "claude-sonnet-5-5", "requests": 1285, "prefix_tokens": 6200, "other_input_tokens": 899500.0, "max_output_tokens": 128, "cached": true, "concurrency": 6, "cache_writes": 6, "cache_reads": 1279, "pricing_as_of": "2026-11-21"}}
+[2026-11-23 14:17:35] pausing cache sweep
+[2026-11-23 14:17:35] adapter k=10 pre
+[2026-11-23 14:17:40] frontier k=10 pre (refdoc_4k)
+[2026-11-23 14:17:45] adapter k=10 pre exit=0
+[2026-11-23 14:17:45] adapter k=10 post
+[2026-11-23 14:17:58] frontier k=10 pre exit=0
+[2026-11-23 14:17:58] frontier k=10 post (refdoc_4k_drift_k10)
+[2026-11-23 14:20:15] adapter k=10 post exit=0
+[2026-11-23 14:20:15] adapter k=100 pre
+[2026-11-23 14:21:13] adapter k=100 pre exit=0
+[2026-11-23 14:21:13] adapter k=100 post
+[2026-11-23 14:23:01] frontier k=10 post exit=0
+[2026-11-23 14:23:01] frontier k=100 pre (refdoc_4k)
+[2026-11-23 14:23:57] adapter k=100 post exit=0
+[2026-11-23 14:23:57] adapter k=500 pre
+[2026-11-23 14:25:08] frontier k=100 pre exit=0
+[2026-11-23 14:25:08] frontier k=100 post (refdoc_4k_drift_k100)
+[2026-11-23 14:28:05] adapter k=500 pre exit=0
+[2026-11-23 14:28:05] adapter k=500 post
+[2026-11-23 14:29:54] frontier k=100 post exit=0
+[2026-11-23 14:29:54] frontier k=500 pre (refdoc_4k)
+[2026-11-23 14:30:43] adapter k=500 post exit=0
+[2026-11-23 14:40:53] frontier k=500 pre exit=0
+[2026-11-23 14:40:53] frontier k=500 post (refdoc_4k_drift_k500)
+[2026-11-23 14:46:05] frontier k=500 post exit=0
+[2026-11-23 14:46:05] waiting 6 min for the refdoc_4k cache entry to expire before restarting the sweep
+[2026-11-23 14:52:05] cache sweep restarted pid 48946
+[2026-11-23 14:52:05] done

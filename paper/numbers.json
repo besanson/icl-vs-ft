@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-23T11:59:24.658752+00:00",
-  "git_commit": "c031d3a",
+  "generated": "2026-11-23T13:52:14.987736+00:00",
+  "git_commit": "ca35115",
   "assumptions": {
     "currency": "EUR",
     "usd_to_eur": 0.86,
@@ -244,99 +244,99 @@
   "cache_curve": [
     {
       "planned_gap_min": 1,
-      "n": 37,
-      "hits": 37,
+      "n": 39,
+      "hits": 39,
       "hit_rate": 1.0,
       "ci95": [
-        0.9059390425448564,
+        0.9103301463997611,
         1.0
       ],
       "measured_gap_s_median": 60.012,
-      "ttft_s_median": 1.6305
+      "ttft_s_median": 1.6327
     },
     {
       "planned_gap_min": 2,
-      "n": 37,
-      "hits": 37,
+      "n": 38,
+      "hits": 38,
       "hit_rate": 1.0,
       "ci95": [
-        0.9059390425448564,
-        1.0
+        0.90818706741616,
+        0.9999999999999999
       ],
       "measured_gap_s_median": 120.012,
-      "ttft_s_median": 1.5888
+      "ttft_s_median": 1.58345
     },
     {
       "planned_gap_min": 3,
-      "n": 37,
-      "hits": 37,
-      "hit_rate": 1.0,
+      "n": 39,
+      "hits": 38,
+      "hit_rate": 0.9743589743589743,
       "ci95": [
-        0.9059390425448564,
-        1.0
+        0.8681871352137286,
+        0.9954594139347627
       ],
       "measured_gap_s_median": 180.011,
-      "ttft_s_median": 1.6
+      "ttft_s_median": 1.5976
     },
     {
       "planned_gap_min": 4,
-      "n": 36,
-      "hits": 36,
+      "n": 38,
+      "hits": 38,
       "hit_rate": 1.0,
       "ci95": [
-        0.9035781695514236,
-        1.0
+        0.90818706741616,
+        0.9999999999999999
       ],
       "measured_gap_s_median": 240.012,
       "ttft_s_median": 1.6572
     },
     {
       "planned_gap_min": 5,
-      "n": 36,
-      "hits": 36,
+      "n": 38,
+      "hits": 38,
       "hit_rate": 1.0,
       "ci95": [
-        0.9035781695514236,
-        1.0
+        0.90818706741616,
+        0.9999999999999999
       ],
       "measured_gap_s_median": 300.012,
       "ttft_s_median": 1.6769
     },
     {
       "planned_gap_min": 6,
-      "n": 37,
+      "n": 39,
       "hits": 0,
       "hit_rate": 0.0,
       "ci95": [
         0.0,
-        0.09406095745514377
+        0.08966985360023902
       ],
       "measured_gap_s_median": 360.012,
       "ttft_s_median": 1.6695
     },
     {
       "planned_gap_min": 8,
-      "n": 36,
+      "n": 38,
       "hits": 0,
       "hit_rate": 0.0,
       "ci95": [
         0.0,
-        0.09642183044857634
+        0.09181293258383999
       ],
       "measured_gap_s_median": 480.012,
-      "ttft_s_median": 1.7002000000000002
+      "ttft_s_median": 1.71305
     },
     {
       "planned_gap_min": 12,
-      "n": 37,
+      "n": 38,
       "hits": 0,
       "hit_rate": 0.0,
       "ci95": [
         0.0,
-        0.09406095745514377
+        0.09181293258383999
       ],
       "measured_gap_s_median": 720.012,
-      "ttft_s_median": 1.7053
+      "ttft_s_median": 1.6703999999999999
     },
     {
       "planned_gap_min": 20,
@@ -352,13 +352,13 @@
     }
   ],
   "cache_first_request_ttft": {
-    "warm_n": 183,
-    "cold_n": 147,
+    "warm_n": 191,
+    "cold_n": 153,
     "warm_median_s": 1.6464,
     "cold_median_s": 1.6747
   },
-  "cache_sweep_records": 996,
-  "cache_sweep_usd": 3.4569508,
+  "cache_sweep_records": 1038,
+  "cache_sweep_usd": 3.5989692,
   "fidelity": [
     {
       "label": "Claude Sonnet 5.5 + 4k doc",
@@ -581,6 +581,411 @@
       "wh": 3.53071
     }
   ],
+  "drift": {
+    "variants": [
+      {
+        "k": 10,
+        "tasks_swapped": 7,
+        "n_recurring_tasks": 35,
+        "pairs": [
+          [
+            "sadness",
+            "joy"
+          ],
+          [
+            "non-personal",
+            "personal"
+          ],
+          [
+            "threat",
+            "non-threat"
+          ],
+          [
+            "comparative",
+            "count"
+          ],
+          [
+            "stereotype",
+            "anti-stereotype"
+          ],
+          [
+            "individual",
+            "generic"
+          ],
+          [
+            "obscene",
+            "non-obscene"
+          ]
+        ],
+        "n_swapped_records": 24,
+        "arms": {
+          "sonnet": {
+            "pre": {
+              "n": 10,
+              "acc": 0.7,
+              "ci95": [
+                0.39677321997956516,
+                0.892210712513788
+              ]
+            },
+            "post_all": {
+              "n": 200,
+              "acc": 0.775,
+              "ci95": [
+                0.7122575346140798,
+                0.8273771621308439
+              ]
+            },
+            "post_swapped": {
+              "n": 24,
+              "acc": 0.5,
+              "ci95": [
+                0.31427131627763083,
+                0.6857286837223692
+              ]
+            },
+            "post_unswapped": {
+              "n": 176,
+              "acc": 0.8125,
+              "ci95": [
+                0.748389694041868,
+                0.8632596685082872
+              ]
+            },
+            "post_swapped_answered_old_label": 0.20833333333333334,
+            "pre_run": "drift-k10-sonnet-pre",
+            "post_run": "drift-k10-sonnet-post",
+            "update_usd": 0.015407999999999998,
+            "first_request_usd": 0.0166505,
+            "median_request_usd": 0.0012425,
+            "usd_total": 0.38102400000000003
+          },
+          "adapter": {
+            "pre": {
+              "n": 10,
+              "acc": 0.8,
+              "ci95": [
+                0.49015684672072335,
+                0.9433190520193067
+              ]
+            },
+            "post_all": {
+              "n": 200,
+              "acc": 0.77,
+              "ci95": [
+                0.7069157192180299,
+                0.8229074375860769
+              ]
+            },
+            "post_swapped": {
+              "n": 24,
+              "acc": 0.125,
+              "ci95": [
+                0.04344255039315584,
+                0.3100428814785757
+              ]
+            },
+            "post_unswapped": {
+              "n": 176,
+              "acc": 0.8579545454545454,
+              "ci95": [
+                0.7987165869518574,
+                0.901899955605593
+              ]
+            },
+            "post_swapped_answered_old_label": 0.8333333333333334,
+            "pre_run": "drift-k10-adapter-pre",
+            "post_run": "drift-k10-adapter-post"
+          }
+        }
+      },
+      {
+        "k": 100,
+        "tasks_swapped": 7,
+        "n_recurring_tasks": 35,
+        "pairs": [
+          [
+            "method",
+            "finding"
+          ],
+          [
+            "non-sexual-explicit",
+            "sexual-explicit"
+          ],
+          [
+            "past",
+            "present"
+          ],
+          [
+            "effect",
+            "cause"
+          ],
+          [
+            "neg",
+            "pos"
+          ],
+          [
+            "original",
+            "changed"
+          ],
+          [
+            "neutral",
+            "negative"
+          ]
+        ],
+        "n_swapped_records": 24,
+        "arms": {
+          "sonnet": {
+            "pre": {
+              "n": 99,
+              "acc": 0.8787878787878788,
+              "ci95": [
+                0.7999916857455538,
+                0.9292851827590203
+              ]
+            },
+            "post_all": {
+              "n": 200,
+              "acc": 0.73,
+              "ci95": [
+                0.664564384587978,
+                0.7867664526895944
+              ]
+            },
+            "post_swapped": {
+              "n": 24,
+              "acc": 0.7916666666666666,
+              "ci95": [
+                0.5952915551476452,
+                0.9075531089521192
+              ]
+            },
+            "post_unswapped": {
+              "n": 176,
+              "acc": 0.7215909090909091,
+              "ci95": [
+                0.6511781286540517,
+                0.7825368738815128
+              ]
+            },
+            "post_swapped_answered_old_label": 0.125,
+            "pre_run": "drift-k100-sonnet-pre",
+            "post_run": "drift-k100-sonnet-post",
+            "update_usd": 0.015331199999999998,
+            "first_request_usd": 0.0165705,
+            "median_request_usd": 0.0012393,
+            "usd_total": 0.490644
+          },
+          "adapter": {
+            "pre": {
+              "n": 99,
+              "acc": 0.8888888888888888,
+              "ci95": [
+                0.8119092356335661,
+                0.9368150160311298
+              ]
+            },
+            "post_all": {
+              "n": 200,
+              "acc": 0.76,
+              "ci95": [
+                0.69626534544272,
+                0.8139347314797533
+              ]
+            },
+            "post_swapped": {
+              "n": 24,
+              "acc": 0.08333333333333333,
+              "ci95": [
+                0.023158327842973503,
+                0.258492152014506
+              ]
+            },
+            "post_unswapped": {
+              "n": 176,
+              "acc": 0.8522727272727273,
+              "ci95": [
+                0.7923449556739323,
+                0.8971506893826063
+              ]
+            },
+            "post_swapped_answered_old_label": 0.875,
+            "pre_run": "drift-k100-adapter-pre",
+            "post_run": "drift-k100-adapter-post"
+          }
+        }
+      },
+      {
+        "k": 500,
+        "tasks_swapped": 7,
+        "n_recurring_tasks": 35,
+        "pairs": [
+          [
+            "sexual-explicit",
+            "non-sexual-explicit"
+          ],
+          [
+            "past",
+            "present"
+          ],
+          [
+            "plural",
+            "singular"
+          ],
+          [
+            "happy",
+            "not happy"
+          ],
+          [
+            "inversion",
+            "original"
+          ],
+          [
+            "positive",
+            "negative"
+          ],
+          [
+            "neg",
+            "pos"
+          ]
+        ],
+        "n_swapped_records": 41,
+        "arms": {
+          "sonnet": {
+            "pre": {
+              "n": 498,
+              "acc": 0.8694779116465864,
+              "ci95": [
+                0.8370398272419257,
+                0.896259285466148
+              ]
+            },
+            "post_all": {
+              "n": 200,
+              "acc": 0.79,
+              "ci95": [
+                0.7283526118460081,
+                0.8407167047213658
+              ]
+            },
+            "post_swapped": {
+              "n": 41,
+              "acc": 0.8292682926829268,
+              "ci95": [
+                0.6873709004537024,
+                0.914748560047261
+              ]
+            },
+            "post_unswapped": {
+              "n": 159,
+              "acc": 0.779874213836478,
+              "ci95": [
+                0.7092914300664978,
+                0.837251959337684
+              ]
+            },
+            "post_swapped_answered_old_label": 0.0975609756097561,
+            "pre_run": "drift-k500-sonnet-pre",
+            "post_run": "drift-k500-sonnet-post",
+            "update_usd": 0.0153288,
+            "first_request_usd": 0.016568,
+            "median_request_usd": 0.0012392,
+            "usd_total": 1.003667
+          },
+          "adapter": {
+            "pre": {
+              "n": 498,
+              "acc": 0.8755020080321285,
+              "ci95": [
+                0.8435991956694118,
+                0.9016558808328152
+              ]
+            },
+            "post_all": {
+              "n": 200,
+              "acc": 0.7,
+              "ci95": [
+                0.6332080400667355,
+                0.759253557565936
+              ]
+            },
+            "post_swapped": {
+              "n": 41,
+              "acc": 0.12195121951219512,
+              "ci95": [
+                0.053232579973408245,
+                0.25544507648844866
+              ]
+            },
+            "post_unswapped": {
+              "n": 159,
+              "acc": 0.8490566037735849,
+              "ci95": [
+                0.7852232409570971,
+                0.8964207615582308
+              ]
+            },
+            "post_swapped_answered_old_label": 0.8780487804878049,
+            "pre_run": "drift-k500-adapter-pre",
+            "post_run": "drift-k500-adapter-post"
+          }
+        }
+      }
+    ],
+    "retraining": {
+      "laptop": {
+        "c_retrain_eur": 4.818419314254337,
+        "train_hours": 6.1241666666666665,
+        "curation_hours": 0.5,
+        "fixed_wh": 206.88022511783916
+      },
+      "box": {
+        "c_retrain_eur": 16.320927564102565,
+        "train_hours": 6.1241666666666665,
+        "curation_hours": 0.5,
+        "fixed_wh": 1987.25
+      },
+      "cloud": {
+        "c_retrain_eur": 5.299333333333333,
+        "train_hours": 6.1241666666666665,
+        "curation_hours": 0.5,
+        "fixed_wh": 0.0
+      }
+    },
+    "break_even_retrain_interval": {
+      "laptop": {
+        "4k_cached": 4243.325912564831,
+        "4k_uncached": 455.170905829892,
+        "16k_cached": 1711.4337803343722,
+        "16k_uncached": 119.12453133289868,
+        "32k_cached": 959.9270344128281,
+        "32k_uncached": 59.99412605362418,
+        "64k_cached": 508.29222031287134,
+        "64k_uncached": 29.947062554798894
+      },
+      "box": {
+        "4k_cached": 13408.931981190104,
+        "4k_uncached": 1532.5783981494199,
+        "16k_cached": 5639.924333916947,
+        "16k_uncached": 403.44180206106086,
+        "32k_cached": 3204.140437631878,
+        "32k_uncached": 203.39271314916334,
+        "64k_cached": 1709.8690245191267,
+        "64k_uncached": 101.579995927717
+      },
+      "cloud": {
+        "4k_cached": 4325.154063201478,
+        "4k_uncached": 496.50342592271545,
+        "16k_cached": 1824.3892588385838,
+        "16k_uncached": 130.7557421580038,
+        "32k_cached": 1037.3953052718352,
+        "32k_uncached": 65.92455709008779,
+        "64k_cached": 553.9034722902221,
+        "64k_uncached": 32.925796277418385
+      }
+    },
+    "frontier_update_eur": 0.01320616
+  },
   "adapter_minus_claude_cls_em": 0.009399999999999964,
   "claude_4k_rep_diff_cls_em": -0.0050000000000000044
 }

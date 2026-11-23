@@ -42,3 +42,6 @@ data/ungated/
 models/
 telemetry/energy/nemotron8b-bf16-e1.txt
 telemetry/energy/smoke-nemotron8b-bf16-e1.txt
+
+# drift test records (scripts/build_drift.py rebuilds them)
+data/drift/*.jsonl

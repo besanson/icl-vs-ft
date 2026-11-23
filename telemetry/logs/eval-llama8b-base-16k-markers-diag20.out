@@ -1,0 +1,113 @@
+mode=strict max_tokens=128 model=mlx-community/Meta-Llama-3.1-8B-Instruct-bf16 adapter=None records=20 done=0 pending=20
+  niv.389698       ttft=0.7334s prompt=16206 out=5 norm_em=1
+  niv.196934       ttft=0.5827s prompt=16144 out=3 norm_em=1
+  niv.133863       ttft=0.7031s prompt=16242 out=4 norm_em=1
+  t0.1750433       ttft=0.7297s prompt=16226 out=5 norm_em=0
+  niv.412766       ttft=0.6063s prompt=16192 out=4 norm_em=1
+  niv.78144        ttft=0.5154s prompt=16212 out=25 norm_em=0
+  niv.171032       ttft=0.4707s prompt=16215 out=3 norm_em=1
+  niv.252017       ttft=0.7163s prompt=16246 out=2 norm_em=1
+  t0.1057977       ttft=0.7006s prompt=16213 out=4 norm_em=1
+  t0.1309220       ttft=0.6036s prompt=16258 out=3 norm_em=0
+  t0.1915503       ttft=0.5391s prompt=16223 out=3 norm_em=0
+  t0.1065248       ttft=0.6558s prompt=16221 out=5 norm_em=1
+  niv.80711        ttft=0.5202s prompt=16257 out=3 norm_em=1
+  niv.333806       ttft=0.5645s prompt=16249 out=6 norm_em=1
+  niv.75484        ttft=0.5396s prompt=16247 out=4 norm_em=1
+  niv.247471       ttft=0.5902s prompt=16244 out=4 norm_em=0
+  niv.287542       ttft=0.5008s prompt=16202 out=23 norm_em=0
+  niv.242678       ttft=0.4702s prompt=16203 out=30 norm_em=0
+  t0.1586053       ttft=0.5644s prompt=16271 out=3 norm_em=1
+  t0.1687767       ttft=0.4855s prompt=16177 out=2 norm_em=1
+{
+  "ts": "2026-11-23T13:06:23.380670+00:00",
+  "step": "eval",
+  "evaluator": "eval_local",
+  "name": "llama8b-base-16k-markers-diag20",
+  "git_commit": "ca35115",
+  "mlx_lm_version": "0.32.2",
+  "model": "mlx-community/Meta-Llama-3.1-8B-Instruct-bf16",
+  "adapter_path": null,
+  "refdoc": "data/refdoc_16k.md",
+  "data": "data/test_sub.jsonl",
+  "limit": 20,
+  "concurrency": 1,
+  "mode": "strict",
+  "max_tokens": 128,
+  "server_args": null,
+  "refdoc_markers": true,
+  "stop": [
+    "### Example"
+  ],
+  "temperature": 0.0,
+  "output": "telemetry/eval/llama8b-base-16k-markers-diag20.jsonl",
+  "status": "ok",
+  "refdoc_tokens": 16017,
+  "system_merged": false,
+  "refdoc_tokens_note": "model tokenizer, incl. chat-template overhead of one system turn",
+  "n_records": 20,
+  "n_scored": 20,
+  "n_errors_this_run": 0,
+  "metrics": {
+    "classification": {
+      "n": 18,
+      "strict_em": 0.3889,
+      "norm_em": 0.7222,
+      "norm_em_ci95": [
+        0.5,
+        0.8889
+      ],
+      "extracted_em": 0.7222,
+      "token_f1": 0.7593,
+      "no_parseable_share": 0.0556,
+      "mean_output_tokens": 4.89,
+      "hit_token_cap_share": 0.0
+    },
+    "entity": {
+      "n": 2,
+      "strict_em": 0.0,
+      "norm_em": 0.0,
+      "norm_em_ci95": [
+        0.0,
+        0.0
+      ],
+      "extracted_em": 0.0,
+      "token_f1": 0.8327,
+      "no_parseable_share": 0.0,
+      "mean_output_tokens": 26.5,
+      "hit_token_cap_share": 0.0,
+      "entity_precision": 0.9167,
+      "entity_recall": 0.7738,
+      "entity_f1": 0.8333,
+      "entity_f1_ci95": [
+        0.8333,
+        0.8333
+      ]
+    }
+  },
+  "latency": {
+    "ttft_s": {
+      "p50": 0.5736,
+      "p95": 0.7299,
+      "mean": 0.5896
+    },
+    "e2e_s": {
+      "p50": 0.7029,
+      "p95": 1.534,
+      "mean": 0.8028
+    }
+  },
+  "usage": {
+    "prompt_tokens": 324448,
+    "completion_tokens": 141
+  },
+  "watt_hours": 0.145228,
+  "cpu_wh": 0.005285,
+  "gpu_wh": 0.139942,
+  "avg_gpu_w": 29.1,
+  "energy_samples": 17,
+  "energy_log": "telemetry/energy/eval-llama8b-base-16k-markers-diag20.txt",
+  "energy_window_s": 16.1,
+  "energy_note": "this run's pending records only; resumed records are not re-measured",
+  "wall_s": 46.8
+}

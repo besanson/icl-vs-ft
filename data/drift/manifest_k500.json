@@ -1,0 +1,185 @@
+{
+  "k": 500,
+  "seed": 500,
+  "task_share": 0.2,
+  "min_task_records": 5,
+  "n_recurring_tasks_test_sub": 35,
+  "swaps": [
+    {
+      "task": [
+        "non-sexual-explicit",
+        "sexual-explicit"
+      ],
+      "pair": [
+        "sexual-explicit",
+        "non-sexual-explicit"
+      ],
+      "n_test_sub_records": 7
+    },
+    {
+      "task": [
+        "past",
+        "present"
+      ],
+      "pair": [
+        "past",
+        "present"
+      ],
+      "n_test_sub_records": 1
+    },
+    {
+      "task": [
+        "plural",
+        "singular"
+      ],
+      "pair": [
+        "plural",
+        "singular"
+      ],
+      "n_test_sub_records": 7
+    },
+    {
+      "task": [
+        "happy",
+        "not happy"
+      ],
+      "pair": [
+        "happy",
+        "not happy"
+      ],
+      "n_test_sub_records": 2
+    },
+    {
+      "task": [
+        "inversion",
+        "original"
+      ],
+      "pair": [
+        "inversion",
+        "original"
+      ],
+      "n_test_sub_records": 3
+    },
+    {
+      "task": [
+        "negative",
+        "positive"
+      ],
+      "pair": [
+        "positive",
+        "negative"
+      ],
+      "n_test_sub_records": 12
+    },
+    {
+      "task": [
+        "neg",
+        "pos"
+      ],
+      "pair": [
+        "neg",
+        "pos"
+      ],
+      "n_test_sub_records": 9
+    }
+  ],
+  "worked_examples_flipped": [
+    {
+      "example": "### Example 6 \u2014 Classification into given labels",
+      "from": "POS",
+      "to": "NEG"
+    }
+  ],
+  "refdoc": "data/refdoc_4k_drift_k500.md",
+  "pre": "data/drift/k500_pre.jsonl",
+  "post": "data/drift/k500_post.jsonl",
+  "n_pre": 500,
+  "n_post": 225,
+  "n_post_classification": 200,
+  "swapped_ids": [
+    "niv.133863",
+    "niv.412766",
+    "niv.333806",
+    "niv.75484",
+    "niv.283819",
+    "niv.212508",
+    "niv.134617",
+    "niv.277446",
+    "niv.367904",
+    "niv.23990",
+    "niv.249989",
+    "niv.149676",
+    "niv.311709",
+    "niv.50598",
+    "niv.337863",
+    "niv.190028",
+    "niv.88264",
+    "niv.325917",
+    "niv.173832",
+    "niv.245566",
+    "niv.165647",
+    "niv.287025",
+    "niv.439943",
+    "niv.35649",
+    "niv.96958",
+    "niv.259453",
+    "niv.248012",
+    "niv.171381",
+    "niv.372609",
+    "niv.300289",
+    "niv.153340",
+    "niv.154563",
+    "niv.2586",
+    "niv.296078",
+    "niv.203451",
+    "niv.434284",
+    "niv.159616",
+    "niv.24054",
+    "niv.162600",
+    "niv.389469",
+    "niv.252842"
+  ],
+  "in_swapped_task_ids": [
+    "niv.133863",
+    "niv.412766",
+    "niv.333806",
+    "niv.75484",
+    "niv.283819",
+    "niv.212508",
+    "niv.134617",
+    "niv.277446",
+    "niv.367904",
+    "niv.23990",
+    "niv.249989",
+    "niv.149676",
+    "niv.311709",
+    "niv.50598",
+    "niv.337863",
+    "niv.190028",
+    "niv.88264",
+    "niv.325917",
+    "niv.173832",
+    "niv.245566",
+    "niv.165647",
+    "niv.287025",
+    "niv.439943",
+    "niv.35649",
+    "niv.96958",
+    "niv.259453",
+    "niv.248012",
+    "niv.171381",
+    "niv.372609",
+    "niv.300289",
+    "niv.153340",
+    "niv.154563",
+    "niv.2586",
+    "niv.296078",
+    "niv.203451",
+    "niv.434284",
+    "niv.159616",
+    "niv.24054",
+    "niv.162600",
+    "niv.389469",
+    "niv.252842"
+  ]
+}

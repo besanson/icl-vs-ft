@@ -1,0 +1,117 @@
+{"gate": "budget", "run": "eval_claude:drift-k10-sonnet-pre", "decision": "allow", "estimate_usd": 0.039, "max_usd_per_run": 10.0, "ceiling_source": "MAX_USD_PER_RUN", "estimate_usd_all_writes": 0.1655, "estimate_method": "cache_5m: first write, rest read", "estimate_inputs": {"model": "claude-sonnet-5-5", "requests": 10, "prefix_tokens": 5782, "other_input_tokens": 3266.0, "max_output_tokens": 128, "cached": true, "concurrency": 1, "cache_writes": 1, "cache_reads": 9, "pricing_as_of": "2026-11-21"}}
+mode=strict max_tokens=128 model=claude-sonnet-5-5 records=10 done=0 pending=10 refdoc_tokens=5782 estimate=$0.0390
+  niv.243788       ttft=2.217s in=1244 cw=5784 cr=0 out=5 norm_em=0
+  t0.1227019       ttft=0.6537s in=164 cw=0 cr=5784 out=5 norm_em=1
+  niv.72896        ttft=1.4433s in=303 cw=0 cr=5784 out=3 norm_em=1
+  niv.56404        ttft=1.4143s in=347 cw=0 cr=5784 out=4 norm_em=1
+  niv.152418       ttft=0.6869s in=227 cw=0 cr=5784 out=7 norm_em=0
+  niv.420758       ttft=3.1525s in=256 cw=0 cr=5784 out=4 norm_em=1
+  niv.142069       ttft=2.745s in=264 cw=0 cr=5784 out=5 norm_em=0
+  niv.127308       ttft=1.9932s in=216 cw=0 cr=5784 out=5 norm_em=1
+  niv.395915       ttft=0.7747s in=179 cw=0 cr=5784 out=4 norm_em=1
+  niv.263537       ttft=1.3002s in=201 cw=0 cr=5784 out=4 norm_em=1
+{
+  "ts": "2026-11-23T13:17:58.647825+00:00",
+  "step": "eval",
+  "evaluator": "eval_claude",
+  "name": "drift-k10-sonnet-pre",
+  "git_commit": "ca35115",
+  "anthropic_sdk": "2.12.0",
+  "api_version": "2026-10-21",
+  "model": "claude-sonnet-5-5",
+  "model_info": {
+    "id": "claude-sonnet-5-5",
+    "display_name": "Claude Sonnet 5.5",
+    "created_at": "2026-09-28T00:00:00+00:00"
+  },
+  "adapter_path": null,
+  "data": "data/drift/k10_pre.jsonl",
+  "limit": null,
+  "concurrency": 1,
+  "cache": true,
+  "mode": "strict",
+  "max_tokens": 128,
+  "temperature": null,
+  "temperature_note": "not sent: API version 2026-10-21 rejects sampling parameters",
+  "thinking": {
+    "type": "between_tools"
+  },
+  "pricing": {
+    "as_of": "2026-11-21",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "input": 2.0,
+    "cache_write_5m": 2.5,
+    "cache_write_1h": 4.0,
+    "cache_read": 0.1,
+    "output": 10.0
+  },
+  "output": "telemetry/eval/drift-k10-sonnet-pre.jsonl",
+  "refdoc": "data/refdoc_4k.md",
+  "refdoc_tokens": 5782,
+  "budget_gate": {
+    "gate": "budget",
+    "run": "eval_claude:drift-k10-sonnet-pre",
+    "decision": "allow",
+    "estimate_usd": 0.039,
+    "max_usd_per_run": 10.0,
+    "ceiling_source": "MAX_USD_PER_RUN",
+    "estimate_usd_all_writes": 0.1655,
+    "estimate_method": "cache_5m: first write, rest read",
+    "estimate_inputs": {
+      "model": "claude-sonnet-5-5",
+      "requests": 10,
+      "prefix_tokens": 5782,
+      "other_input_tokens": 3266.0,
+      "max_output_tokens": 128,
+      "cached": true,
+      "concurrency": 1,
+      "cache_writes": 1,
+      "cache_reads": 9,
+      "pricing_as_of": "2026-11-21"
+    }
+  },
+  "status": "ok",
+  "n_records": 10,
+  "n_scored": 10,
+  "n_errors_this_run": 0,
+  "metrics": {
+    "classification": {
+      "n": 10,
+      "strict_em": 0.7,
+      "norm_em": 0.7,
+      "norm_em_ci95": [
+        0.4,
+        1.0
+      ],
+      "extracted_em": 0.7,
+      "token_f1": 0.7,
+      "no_parseable_share": 0.0,
+      "mean_output_tokens": 4.6,
+      "hit_token_cap_share": 0.0
+    }
+  },
+  "latency": {
+    "ttft_s": {
+      "p50": 1.4288,
+      "p95": 2.9691,
+      "mean": 1.6381
+    },
+    "e2e_s": {
+      "p50": 1.4297,
+      "p95": 2.9888,
+      "mean": 1.6477
+    }
+  },
+  "usage": {
+    "input_tokens": 3401,
+    "cache_creation_input_tokens": 5784,
+    "cache_read_input_tokens": 52056,
+    "output_tokens": 46
+  },
+  "usd_total": 0.026928,
+  "retries_total": 0,
+  "refusals": 0,
+  "watt_hours": null,
+  "energy_note": "remote API; no local energy measured",
+  "wall_s": 17.3
+}

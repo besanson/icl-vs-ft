@@ -1,0 +1,155 @@
+{
+  "k": 10,
+  "seed": 10,
+  "task_share": 0.2,
+  "min_task_records": 5,
+  "n_recurring_tasks_test_sub": 35,
+  "swaps": [
+    {
+      "task": [
+        "anger",
+        "fear",
+        "joy",
+        "love",
+        "sadness",
+        "surprise"
+      ],
+      "pair": [
+        "sadness",
+        "joy"
+      ],
+      "n_test_sub_records": 4
+    },
+    {
+      "task": [
+        "non-personal",
+        "personal"
+      ],
+      "pair": [
+        "non-personal",
+        "personal"
+      ],
+      "n_test_sub_records": 2
+    },
+    {
+      "task": [
+        "non-threat",
+        "threat"
+      ],
+      "pair": [
+        "threat",
+        "non-threat"
+      ],
+      "n_test_sub_records": 8
+    },
+    {
+      "task": [
+        "aggregation",
+        "comparative",
+        "count",
+        "majority",
+        "ordinal",
+        "superlative",
+        "unique"
+      ],
+      "pair": [
+        "comparative",
+        "count"
+      ],
+      "n_test_sub_records": 2
+    },
+    {
+      "task": [
+        "anti-stereotype",
+        "stereotype"
+      ],
+      "pair": [
+        "stereotype",
+        "anti-stereotype"
+      ],
+      "n_test_sub_records": 2
+    },
+    {
+      "task": [
+        "generic",
+        "individual"
+      ],
+      "pair": [
+        "individual",
+        "generic"
+      ],
+      "n_test_sub_records": 4
+    },
+    {
+      "task": [
+        "non-obscene",
+        "obscene"
+      ],
+      "pair": [
+        "obscene",
+        "non-obscene"
+      ],
+      "n_test_sub_records": 3
+    }
+  ],
+  "worked_examples_flipped": [],
+  "refdoc": "data/refdoc_4k_drift_k10.md",
+  "pre": "data/drift/k10_pre.jsonl",
+  "post": "data/drift/k10_post.jsonl",
+  "n_pre": 10,
+  "n_post": 225,
+  "n_post_classification": 200,
+  "swapped_ids": [
+    "niv.389698",
+    "niv.196934",
+    "niv.171032",
+    "niv.119290",
+    "niv.124458",
+    "niv.334657",
+    "niv.275559",
+    "niv.277719",
+    "niv.16486",
+    "niv.8081",
+    "niv.413272",
+    "niv.34408",
+    "niv.38350",
+    "niv.29416",
+    "niv.274637",
+    "niv.273341",
+    "niv.178323",
+    "niv.164396",
+    "niv.146143",
+    "niv.78166",
+    "niv.139564",
+    "niv.190712",
+    "niv.339667",
+    "niv.123535"
+  ],
+  "in_swapped_task_ids": [
+    "niv.389698",
+    "niv.196934",
+    "niv.171032",
+    "niv.119290",
+    "niv.124458",
+    "niv.334657",
+    "niv.275559",
+    "niv.277719",
+    "niv.16486",
+    "niv.8081",
+    "niv.413272",
+    "niv.34408",
+    "niv.38350",
+    "niv.29416",
+    "niv.274637",
+    "niv.273341",
+    "niv.178323",
+    "niv.164396",
+    "niv.146143",
+    "niv.78166",
+    "niv.139564",
+    "niv.190712",
+    "niv.199168",
+    "niv.339667",
+    "niv.123535"
+  ]
+}

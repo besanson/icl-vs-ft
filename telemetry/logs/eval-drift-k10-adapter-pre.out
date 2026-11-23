@@ -1,0 +1,80 @@
+mode=strict max_tokens=128 model=mlx-community/Meta-Llama-3.1-8B-Instruct-bf16 adapter=adapters/llama8b-bf16-e1-v2/best records=10 done=0 pending=10
+  niv.243788       ttft=1.1827s prompt=940 out=2 norm_em=1
+  t0.1227019       ttft=0.3409s prompt=148 out=3 norm_em=1
+  niv.72896        ttft=0.486s prompt=286 out=2 norm_em=1
+  niv.56404        ttft=0.3472s prompt=274 out=2 norm_em=1
+  niv.152418       ttft=0.3627s prompt=179 out=3 norm_em=0
+  niv.420758       ttft=0.4204s prompt=226 out=2 norm_em=1
+  niv.142069       ttft=0.2818s prompt=208 out=2 norm_em=1
+  niv.127308       ttft=0.2697s prompt=183 out=3 norm_em=0
+  niv.395915       ttft=0.3492s prompt=154 out=2 norm_em=1
+  niv.263537       ttft=0.3534s prompt=171 out=2 norm_em=1
+{
+  "ts": "2026-11-23T13:17:45.094130+00:00",
+  "step": "eval",
+  "evaluator": "eval_local",
+  "name": "drift-k10-adapter-pre",
+  "git_commit": "ca35115",
+  "mlx_lm_version": "0.32.2",
+  "model": "mlx-community/Meta-Llama-3.1-8B-Instruct-bf16",
+  "adapter_path": "adapters/llama8b-bf16-e1-v2/best",
+  "refdoc": null,
+  "data": "data/drift/k10_pre.jsonl",
+  "limit": null,
+  "concurrency": 1,
+  "mode": "strict",
+  "max_tokens": 128,
+  "server_args": null,
+  "refdoc_markers": false,
+  "stop": null,
+  "temperature": 0.0,
+  "output": "telemetry/eval/drift-k10-adapter-pre.jsonl",
+  "status": "ok",
+  "refdoc_tokens": null,
+  "system_merged": false,
+  "refdoc_tokens_note": "model tokenizer, incl. chat-template overhead of one system turn",
+  "n_records": 10,
+  "n_scored": 10,
+  "n_errors_this_run": 0,
+  "metrics": {
+    "classification": {
+      "n": 10,
+      "strict_em": 0.8,
+      "norm_em": 0.8,
+      "norm_em_ci95": [
+        0.5,
+        1.0
+      ],
+      "extracted_em": 0.8,
+      "token_f1": 0.8,
+      "no_parseable_share": 0.0,
+      "mean_output_tokens": 2.3,
+      "hit_token_cap_share": 0.0
+    }
+  },
+  "latency": {
+    "ttft_s": {
+      "p50": 0.3513,
+      "p95": 0.8692,
+      "mean": 0.4394
+    },
+    "e2e_s": {
+      "p50": 0.367,
+      "p95": 0.8692,
+      "mean": 0.4515
+    }
+  },
+  "usage": {
+    "prompt_tokens": 2769,
+    "completion_tokens": 23
+  },
+  "watt_hours": 0.039778,
+  "cpu_wh": 0.002143,
+  "gpu_wh": 0.037635,
+  "avg_gpu_w": 26.57,
+  "energy_samples": 5,
+  "energy_log": "telemetry/energy/eval-drift-k10-adapter-pre.txt",
+  "energy_window_s": 4.5,
+  "energy_note": "this run's pending records only; resumed records are not re-measured",
+  "wall_s": 9.0
+}

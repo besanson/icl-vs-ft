@@ -8,6 +8,7 @@ Inputs:  configs/scenarios.yaml, configs/pricing.yaml, telemetry/eval.jsonl,
 Outputs: paper/figures/crossover.pdf, cache_curve.pdf, fidelity.pdf
          paper/numbers.json   every number the paper cites
          paper/nstar.md       the N* table
+         paper/drift.md       label-drift accuracy and break-even retraining interval
          telemetry/analysis.jsonl  one line per run (CLAUDE.md rule 3)
 
 Cost model (EUR):
@@ -20,6 +21,9 @@ Cost model (EUR):
                                     or power_w * (train_h + curation_h) (box); 0 for cloud
   frontier, per query      c_f = mean USD/request of the eval runs * usd_to_eur
   break-even               N* = C_train / (c_f - c_s); none if c_f <= c_s
+  retraining interval      D* = (C_retrain - U) / (c_f - c_s): with a label change every D
+                           queries the adapter (retrain, C_retrain = C_train) beats the
+                           frontier (update the document, U = measured cache-write cost) iff D > D*
 """
 
 from __future__ import annotations
@@ -27,6 +31,7 @@ from __future__ import annotations
 import json
 import math
 import subprocess
+import sys
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -155,6 +160,67 @@ def nstar(c_train, c_f, c_s):
     return c_train / (c_f - c_s) if c_f > c_s else None
 
 
+# --- label drift (scripts/build_drift.py, scripts/drift_run.sh) ---------------
+
+def drift_results(evals, front, hosted, usd_to_eur):
+    """Accuracy before/after the label swap for both arms, and the break-even
+    retraining interval. Per drift event the frontier arm pays one document
+    update U (the extra cost of the first request after the change, a cache
+    write) and the adapter arm pays one retraining C_retrain (measured training
+    run + curation, as C_train). With a drift event every D queries the adapter
+    is cheaper iff D > D* = (C_retrain - U) / (c_f - c_s)."""
+    out = {"variants": [], "retraining": {}, "break_even_retrain_interval": {}}
+    us = []
+    for mpath in sorted((ROOT / "data" / "drift").glob("manifest_k*.json"), key=lambda p: int(p.stem[10:])):
+        m = json.loads(mpath.read_text())
+        k = m["k"]
+        swapped, in_task = set(m["swapped_ids"]), set(m["in_swapped_task_ids"])
+        post_recs = {r["id"]: r for r in jsonl(ROOT / m["post"])}
+        v = {"k": k, "tasks_swapped": len(m["swaps"]), "n_recurring_tasks": m["n_recurring_tasks_test_sub"],
+             "pairs": [s["pair"] for s in m["swaps"]], "n_swapped_records": len(swapped), "arms": {}}
+        for arm in ("sonnet", "adapter"):
+            pre, post = evals.get(f"drift-k{k}-{arm}-pre"), evals.get(f"drift-k{k}-{arm}-post")
+            if not (pre and post):
+                continue
+            pre_rows = [r for r in jsonl(ROOT / pre["output"]) if r.get("family") == "classification" and not r.get("error")]
+            post_rows = [r for r in jsonl(ROOT / post["output"]) if r.get("family") == "classification" and not r.get("error")]
+
+            def acc(rows):
+                n, h = len(rows), sum(r["norm_em"] for r in rows)
+                return {"n": n, "acc": h / n if n else None, "ci95": wilson(int(h), n)}
+            sw = [r for r in post_rows if r["id"] in swapped]
+            old = sum(scoring_norm(r.get("output", "")) == scoring_norm(post_recs[r["id"]]["drift_orig_label"]) for r in sw)
+            a = {"pre": acc(pre_rows), "post_all": acc(post_rows), "post_swapped": acc(sw),
+                 "post_unswapped": acc([r for r in post_rows if r["id"] not in swapped]),
+                 "post_swapped_answered_old_label": old / len(sw) if sw else None,
+                 "pre_run": pre["name"], "post_run": post["name"]}
+            if arm == "sonnet":
+                rows = jsonl(ROOT / post["output"])
+                first = min(rows, key=lambda r: r["ts"])
+                rest = sorted(r["usd"] for r in rows if r is not first and r.get("usd") is not None)
+                u = first["usd"] - median(rest)
+                a.update(update_usd=u, first_request_usd=first["usd"], median_request_usd=median(rest),
+                         usd_total=pre["usd_total"] + post["usd_total"])
+                us.append(u)
+            v["arms"][arm] = a
+        out["variants"].append(v)
+    u_eur = (sum(us) / len(us) if us else 0.0) * usd_to_eur
+    out["frontier_update_eur"] = u_eur
+    for key, h in hosted.items():
+        out["retraining"][key] = {"c_retrain_eur": h["c_train_eur"], "train_hours": h["train_hours"],
+                                  "curation_hours": h["curation_hours"], "fixed_wh": h["fixed_wh"]}
+        out["break_even_retrain_interval"][key] = {
+            f"{L}_{kind}": (nstar(h["c_train_eur"] - u_eur, front[(L, kind)]["eur_per_query"], h["eur_per_query"]))
+            for L in LENGTHS for kind in ("cached", "uncached")}
+    return out
+
+
+def scoring_norm(text):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import scoring
+    return scoring.normalize(scoring.first_line(text or ""))
+
+
 # --- figures ----------------------------------------------------------------
 
 def fig_crossover(front, hosted, ns, path):
@@ -194,8 +260,8 @@ def fig_cache(curve, warm, cold, path):
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 2.6), gridspec_kw={"width_ratios": [2.2, 1]})
     g = [c["planned_gap_min"] for c in curve]
     p = [c["hit_rate"] for c in curve]
-    lo = [c["hit_rate"] - c["ci95"][0] for c in curve]
-    hi = [c["ci95"][1] - c["hit_rate"] for c in curve]
+    lo = [max(0.0, c["hit_rate"] - c["ci95"][0]) for c in curve]
+    hi = [max(0.0, c["ci95"][1] - c["hit_rate"]) for c in curve]
     a.axvline(5, color=INK2, lw=1, ls=":")
     a.text(5.1, 0.5, "5-min TTL", color=INK2, fontsize=7, rotation=90, va="center")
     a.errorbar(g, p, yerr=[lo, hi], fmt="o", color=SERIES[0], ms=5, capsize=0, elinewidth=1.5)
@@ -296,6 +362,9 @@ def main() -> int:
                      "wh": r.get("watt_hours")})
     fig_fidelity(rows, FIG / "fidelity.pdf")
 
+    # (5) label drift
+    drift = drift_results(evals, front, hosted, cfg["usd_to_eur"])
+
     # numbers.json
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
                             cwd=ROOT).stdout.strip()
@@ -325,6 +394,7 @@ def main() -> int:
                                      "cold_median_s": median(cold) if cold else None},
         "cache_sweep_records": len(sweep), "cache_sweep_usd": sum(r.get("usd") or 0 for r in sweep),
         "fidelity": rows,
+        "drift": drift,
         "adapter_minus_claude_cls_em": (adapter["cls"] - claude["cls"]) if adapter and claude else None,
         "claude_4k_rep_diff_cls_em": (reps[1]["metrics"]["classification"]["norm_em"]
                                       - reps[0]["metrics"]["classification"]["norm_em"]) if len(reps) == 2 else None,
@@ -363,11 +433,28 @@ def main() -> int:
     t = numbers["cache_first_request_ttft"]
     print(f"\nFirst-request TTFT: warm median {t['warm_median_s']:.3f} s (n={t['warm_n']}), "
           f"cold median {t['cold_median_s']:.3f} s (n={t['cold_n']})")
+    if drift["variants"]:
+        dl = ["| k | Arm | Pre-swap acc (95% CI) | Post-swap acc, all | Post, swapped records | Post, unswapped | "
+              "Swapped answered with old label |", "|---|---|---|---|---|---|---|"]
+        for v in drift["variants"]:
+            for arm, a in v["arms"].items():
+                f = lambda x: f"{x['acc']:.3f} ({x['ci95'][0]:.3f}-{x['ci95'][1]:.3f}), n={x['n']}"
+                dl.append(f"| {v['k']} | {arm} | {f(a['pre'])} | {f(a['post_all'])} | {f(a['post_swapped'])} | "
+                          f"{f(a['post_unswapped'])} | {a['post_swapped_answered_old_label']:.3f} |")
+        dl += ["", f"Frontier document update per drift event: EUR {drift['frontier_update_eur']:.5f}", "",
+               "| Scenario | C_retrain (EUR) | D* 4k cached | D* 4k uncached | D* 16k cached | D* 32k cached | D* 64k cached |",
+               "|---|---|---|---|---|---|---|"]
+        for key, h in hosted.items():
+            b = drift["break_even_retrain_interval"][key]
+            dl.append(f"| {h['label']} | {drift['retraining'][key]['c_retrain_eur']:.2f} | "
+                      + " | ".join(fmt(b[c]) for c in ("4k_cached", "4k_uncached", "16k_cached", "32k_cached", "64k_cached")) + " |")
+        (ROOT / "paper" / "drift.md").write_text("\n".join(dl) + "\n")
+        print("\n" + "\n".join(dl))
     print("Uncached derivation check:", {L: f"{v['rel_error']:+.1%}" for L, v in deriv_check.items()})
 
     with open(ROOT / "telemetry" / "analysis.jsonl", "a") as f:
         f.write(json.dumps({"ts": numbers["generated"], "step": "analyze", "git_commit": commit,
-                            "outputs": ["paper/numbers.json", "paper/nstar.md", "paper/figures/crossover.pdf",
+                            "outputs": ["paper/numbers.json", "paper/nstar.md", "paper/drift.md", "paper/figures/crossover.pdf",
                                         "paper/figures/cache_curve.pdf", "paper/figures/fidelity.pdf"],
                             "fidelity_rows": [r["run"] for r in rows], "cache_probes": len(first)}) + "\n")
     return 0
