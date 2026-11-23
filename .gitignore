@@ -26,7 +26,7 @@ venv/
 # Project
 data/*.jsonl
 adapters/
-!data/rejected.jsonl
+# data/rejected.jsonl is no longer tracked (16.6 MB; CLAUDE.md rule 4): regenerate with gates/dq_gate.py
 
 # Energy logs over 1 MB stay on disk, out of git (see CLAUDE.md rule 4)
 telemetry/energy/smoke.txt

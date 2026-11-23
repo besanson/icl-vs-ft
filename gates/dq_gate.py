@@ -253,8 +253,9 @@ def no_pii(rec: Record, params: dict[str, Any], ctx: Context) -> PredicateResult
 
 
 def redact_pii(text: str) -> str:
-    """Mask the patterns c_no_pii detects. rejected.jsonl is committed to git, so
-    records rejected *because* they hold PII must not carry it there verbatim."""
+    """Mask the patterns c_no_pii detects. rejected.jsonl was committed to git
+    (still in history before it was untracked), so records rejected *because*
+    they hold PII must not carry it there verbatim."""
     text = _EMAIL.sub("[EMAIL]", text)
     text = _PHONE.sub("[PHONE]", text)
 

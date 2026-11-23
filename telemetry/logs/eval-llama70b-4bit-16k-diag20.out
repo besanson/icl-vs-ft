@@ -1,0 +1,109 @@
+mode=strict max_tokens=128 model=mlx-community/Llama-3.3-70B-Instruct-4bit adapter=None records=20 done=0 pending=20
+  niv.389698       ttft=3.6724s prompt=16179 out=128 norm_em=0
+  niv.196934       ttft=3.3162s prompt=16117 out=63 norm_em=0
+  niv.133863       ttft=4.9008s prompt=16215 out=128 norm_em=0
+  t0.1750433       ttft=4.4447s prompt=16199 out=128 norm_em=0
+  niv.412766       ttft=4.3921s prompt=16165 out=128 norm_em=0
+  niv.78144        ttft=3.1839s prompt=16185 out=28 norm_em=0
+  niv.171032       ttft=3.1862s prompt=16188 out=126 norm_em=0
+  niv.252017       ttft=4.7613s prompt=16219 out=128 norm_em=0
+  t0.1057977       ttft=4.2038s prompt=16186 out=16 norm_em=0
+  t0.1309220       ttft=4.2049s prompt=16231 out=8 norm_em=0
+  t0.1915503       ttft=3.3816s prompt=16196 out=128 norm_em=0
+  t0.1065248       ttft=4.2187s prompt=16194 out=128 norm_em=0
+  niv.80711        ttft=3.2181s prompt=16230 out=128 norm_em=0
+  niv.333806       ttft=4.1046s prompt=16222 out=128 norm_em=0
+  niv.75484        ttft=3.61s prompt=16220 out=128 norm_em=0
+  niv.247471       ttft=3.5716s prompt=16217 out=128 norm_em=0
+  niv.287542       ttft=3.1136s prompt=16175 out=33 norm_em=0
+  niv.242678       ttft=3.0437s prompt=16176 out=128 norm_em=0
+  t0.1586053       ttft=4.1017s prompt=16244 out=128 norm_em=0
+  t0.1687767       ttft=3.0477s prompt=16150 out=128 norm_em=0
+{
+  "ts": "2026-11-23T12:11:50.804195+00:00",
+  "step": "eval",
+  "evaluator": "eval_local",
+  "name": "llama70b-4bit-16k-diag20",
+  "git_commit": "9b507f1",
+  "mlx_lm_version": "0.32.2",
+  "model": "mlx-community/Llama-3.3-70B-Instruct-4bit",
+  "adapter_path": null,
+  "refdoc": "data/refdoc_16k.md",
+  "data": "data/test_sub.jsonl",
+  "limit": 20,
+  "concurrency": 1,
+  "mode": "strict",
+  "max_tokens": 128,
+  "server_args": null,
+  "temperature": 0.0,
+  "output": "telemetry/eval/llama70b-4bit-16k-diag20.jsonl",
+  "status": "ok",
+  "refdoc_tokens": 15990,
+  "system_merged": false,
+  "refdoc_tokens_note": "model tokenizer, incl. chat-template overhead of one system turn",
+  "n_records": 20,
+  "n_scored": 20,
+  "n_errors_this_run": 0,
+  "metrics": {
+    "classification": {
+      "n": 18,
+      "strict_em": 0.0,
+      "norm_em": 0.0,
+      "norm_em_ci95": [
+        0.0,
+        0.0
+      ],
+      "extracted_em": 0.0556,
+      "token_f1": 0.0229,
+      "no_parseable_share": 1.0,
+      "mean_output_tokens": 105.83,
+      "hit_token_cap_share": 0.7222
+    },
+    "entity": {
+      "n": 2,
+      "strict_em": 0.0,
+      "norm_em": 0.0,
+      "norm_em_ci95": [
+        0.0,
+        0.0
+      ],
+      "extracted_em": 0.0,
+      "token_f1": 0.4625,
+      "no_parseable_share": 0.0,
+      "mean_output_tokens": 80.5,
+      "hit_token_cap_share": 0.5,
+      "entity_precision": 0.5952,
+      "entity_recall": 0.5952,
+      "entity_f1": 0.5952,
+      "entity_f1_ci95": [
+        0.3333,
+        0.8571
+      ]
+    }
+  },
+  "latency": {
+    "ttft_s": {
+      "p50": 3.6412,
+      "p95": 4.7683,
+      "mean": 3.7839
+    },
+    "e2e_s": {
+      "p50": 18.6369,
+      "p95": 21.3044,
+      "mean": 16.2957
+    }
+  },
+  "usage": {
+    "prompt_tokens": 323908,
+    "completion_tokens": 2066
+  },
+  "watt_hours": 1.492898,
+  "cpu_wh": 0.052005,
+  "gpu_wh": 1.440894,
+  "avg_gpu_w": 15.87,
+  "energy_samples": 321,
+  "energy_log": "telemetry/energy/eval-llama70b-4bit-16k-diag20.txt",
+  "energy_window_s": 325.9,
+  "energy_note": "this run's pending records only; resumed records are not re-measured",
+  "wall_s": 586.2
+}
