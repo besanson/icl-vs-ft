@@ -1,0 +1,1672 @@
+*** Sampled system activity (Mon Nov 23 01:45:52 2026 +0100) (1017.50ms elapsed) ***
+CPU Power: 91 mW
+GPU Power: 0 mW
+GPU Power: 0 mW
+*** Sampled system activity (Mon Nov 23 01:45:53 2026 +0100) (1036.49ms elapsed) ***
+CPU Power: 198 mW
+GPU Power: 39950 mW
+GPU Power: 39950 mW
+*** Sampled system activity (Mon Nov 23 01:45:54 2026 +0100) (1017.64ms elapsed) ***
+CPU Power: 627 mW
+GPU Power: 51312 mW
+GPU Power: 51312 mW
+*** Sampled system activity (Mon Nov 23 01:45:55 2026 +0100) (1018.29ms elapsed) ***
+CPU Power: 869 mW
+GPU Power: 43965 mW
+GPU Power: 43965 mW
+*** Sampled system activity (Mon Nov 23 01:45:56 2026 +0100) (1017.76ms elapsed) ***
+CPU Power: 939 mW
+GPU Power: 43339 mW
+GPU Power: 43818 mW
+*** Sampled system activity (Mon Nov 23 01:45:57 2026 +0100) (1018.00ms elapsed) ***
+CPU Power: 902 mW
+GPU Power: 39901 mW
+GPU Power: 39601 mW
+*** Sampled system activity (Mon Nov 23 01:45:59 2026 +0100) (1018.10ms elapsed) ***
+CPU Power: 353 mW
+GPU Power: 57445 mW
+GPU Power: 57760 mW
+*** Sampled system activity (Mon Nov 23 01:46:00 2026 +0100) (1018.08ms elapsed) ***
+CPU Power: 401 mW
+GPU Power: 54139 mW
+GPU Power: 53646 mW
+*** Sampled system activity (Mon Nov 23 01:46:01 2026 +0100) (1017.97ms elapsed) ***
+CPU Power: 699 mW
+GPU Power: 46382 mW
+GPU Power: 46382 mW
+*** Sampled system activity (Mon Nov 23 01:46:02 2026 +0100) (1018.40ms elapsed) ***
+CPU Power: 1387 mW
+GPU Power: 37877 mW
+GPU Power: 38438 mW
+*** Sampled system activity (Mon Nov 23 01:46:03 2026 +0100) (1017.94ms elapsed) ***
+CPU Power: 49 mW
+GPU Power: 56568 mW
+GPU Power: 56451 mW
+*** Sampled system activity (Mon Nov 23 01:46:04 2026 +0100) (1017.75ms elapsed) ***
+CPU Power: 47 mW
+GPU Power: 53188 mW
+GPU Power: 53206 mW
+*** Sampled system activity (Mon Nov 23 01:46:05 2026 +0100) (1017.78ms elapsed) ***
+CPU Power: 158 mW
+GPU Power: 51357 mW
+GPU Power: 51262 mW
+*** Sampled system activity (Mon Nov 23 01:46:06 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 995 mW
+GPU Power: 37547 mW
+GPU Power: 37330 mW
+*** Sampled system activity (Mon Nov 23 01:46:07 2026 +0100) (1018.04ms elapsed) ***
+CPU Power: 635 mW
+GPU Power: 31657 mW
+GPU Power: 31506 mW
+*** Sampled system activity (Mon Nov 23 01:46:08 2026 +0100) (1018.19ms elapsed) ***
+CPU Power: 283 mW
+GPU Power: 22714 mW
+GPU Power: 22866 mW
+*** Sampled system activity (Mon Nov 23 01:46:09 2026 +0100) (1018.33ms elapsed) ***
+CPU Power: 45 mW
+GPU Power: 18111 mW
+GPU Power: 18116 mW
+*** Sampled system activity (Mon Nov 23 01:46:10 2026 +0100) (1018.11ms elapsed) ***
+CPU Power: 49 mW
+GPU Power: 20600 mW
+GPU Power: 20615 mW
+*** Sampled system activity (Mon Nov 23 01:46:11 2026 +0100) (1018.18ms elapsed) ***
+CPU Power: 140 mW
+GPU Power: 23640 mW
+GPU Power: 23668 mW
+*** Sampled system activity (Mon Nov 23 01:46:12 2026 +0100) (1018.19ms elapsed) ***
+CPU Power: 660 mW
+GPU Power: 25452 mW
+GPU Power: 25254 mW
+*** Sampled system activity (Mon Nov 23 01:46:13 2026 +0100) (1018.35ms elapsed) ***
+CPU Power: 849 mW
+GPU Power: 25975 mW
+GPU Power: 26289 mW
+*** Sampled system activity (Mon Nov 23 01:46:14 2026 +0100) (1017.95ms elapsed) ***
+CPU Power: 619 mW
+GPU Power: 27604 mW
+GPU Power: 27560 mW
+*** Sampled system activity (Mon Nov 23 01:46:15 2026 +0100) (1018.24ms elapsed) ***
+CPU Power: 722 mW
+GPU Power: 24851 mW
+GPU Power: 24692 mW
+*** Sampled system activity (Mon Nov 23 01:46:16 2026 +0100) (1018.24ms elapsed) ***
+CPU Power: 760 mW
+GPU Power: 26561 mW
+GPU Power: 26555 mW
+*** Sampled system activity (Mon Nov 23 01:46:17 2026 +0100) (1018.18ms elapsed) ***
+CPU Power: 158 mW
+GPU Power: 30325 mW
+GPU Power: 30443 mW
+*** Sampled system activity (Mon Nov 23 01:46:18 2026 +0100) (1018.23ms elapsed) ***
+CPU Power: 692 mW
+GPU Power: 25195 mW
+GPU Power: 24972 mW
+*** Sampled system activity (Mon Nov 23 01:46:19 2026 +0100) (1017.92ms elapsed) ***
+CPU Power: 714 mW
+GPU Power: 30588 mW
+GPU Power: 30703 mW
+*** Sampled system activity (Mon Nov 23 01:46:20 2026 +0100) (1018.08ms elapsed) ***
+CPU Power: 792 mW
+GPU Power: 29383 mW
+GPU Power: 29588 mW
+*** Sampled system activity (Mon Nov 23 01:46:21 2026 +0100) (1018.22ms elapsed) ***
+CPU Power: 655 mW
+GPU Power: 30304 mW
+GPU Power: 30063 mW
+*** Sampled system activity (Mon Nov 23 01:46:22 2026 +0100) (1018.12ms elapsed) ***
+CPU Power: 813 mW
+GPU Power: 28142 mW
+GPU Power: 28369 mW
+*** Sampled system activity (Mon Nov 23 01:46:23 2026 +0100) (1017.99ms elapsed) ***
+CPU Power: 778 mW
+GPU Power: 26992 mW
+GPU Power: 26986 mW
+*** Sampled system activity (Mon Nov 23 01:46:24 2026 +0100) (1018.13ms elapsed) ***
+CPU Power: 748 mW
+GPU Power: 28133 mW
+GPU Power: 27832 mW
+*** Sampled system activity (Mon Nov 23 01:46:25 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 699 mW
+GPU Power: 29178 mW
+GPU Power: 29460 mW
+*** Sampled system activity (Mon Nov 23 01:46:26 2026 +0100) (1017.88ms elapsed) ***
+CPU Power: 823 mW
+GPU Power: 25738 mW
+GPU Power: 25595 mW
+*** Sampled system activity (Mon Nov 23 01:46:27 2026 +0100) (1017.98ms elapsed) ***
+CPU Power: 953 mW
+GPU Power: 30329 mW
+GPU Power: 30488 mW
+*** Sampled system activity (Mon Nov 23 01:46:28 2026 +0100) (1018.01ms elapsed) ***
+CPU Power: 1072 mW
+GPU Power: 23273 mW
+GPU Power: 23353 mW
+*** Sampled system activity (Mon Nov 23 01:46:29 2026 +0100) (1017.94ms elapsed) ***
+CPU Power: 706 mW
+GPU Power: 27440 mW
+GPU Power: 27304 mW
+*** Sampled system activity (Mon Nov 23 01:46:30 2026 +0100) (1017.97ms elapsed) ***
+CPU Power: 579 mW
+GPU Power: 27925 mW
+GPU Power: 27683 mW
+*** Sampled system activity (Mon Nov 23 01:46:31 2026 +0100) (1018.03ms elapsed) ***
+CPU Power: 292 mW
+GPU Power: 30919 mW
+GPU Power: 31153 mW
+*** Sampled system activity (Mon Nov 23 01:46:32 2026 +0100) (1017.96ms elapsed) ***
+CPU Power: 749 mW
+GPU Power: 21735 mW
+GPU Power: 21680 mW
+*** Sampled system activity (Mon Nov 23 01:46:33 2026 +0100) (1017.82ms elapsed) ***
+CPU Power: 1291 mW
+GPU Power: 20567 mW
+GPU Power: 20556 mW
+*** Sampled system activity (Mon Nov 23 01:46:34 2026 +0100) (1017.81ms elapsed) ***
+CPU Power: 1100 mW
+GPU Power: 28806 mW
+GPU Power: 28997 mW
+*** Sampled system activity (Mon Nov 23 01:46:35 2026 +0100) (1017.70ms elapsed) ***
+CPU Power: 440 mW
+GPU Power: 29861 mW
+GPU Power: 29730 mW
+*** Sampled system activity (Mon Nov 23 01:46:36 2026 +0100) (1018.30ms elapsed) ***
+CPU Power: 47 mW
+GPU Power: 27433 mW
+GPU Power: 27205 mW
+*** Sampled system activity (Mon Nov 23 01:46:37 2026 +0100) (1017.82ms elapsed) ***
+CPU Power: 44 mW
+GPU Power: 31562 mW
+GPU Power: 31562 mW
+*** Sampled system activity (Mon Nov 23 01:46:38 2026 +0100) (1017.74ms elapsed) ***
+CPU Power: 254 mW
+GPU Power: 31912 mW
+GPU Power: 32019 mW
+*** Sampled system activity (Mon Nov 23 01:46:39 2026 +0100) (1017.89ms elapsed) ***
+CPU Power: 734 mW
+GPU Power: 33666 mW
+GPU Power: 33559 mW
+*** Sampled system activity (Mon Nov 23 01:46:40 2026 +0100) (1017.84ms elapsed) ***
+CPU Power: 705 mW
+GPU Power: 32622 mW
+GPU Power: 32952 mW
+*** Sampled system activity (Mon Nov 23 01:46:41 2026 +0100) (1017.75ms elapsed) ***
+CPU Power: 764 mW
+GPU Power: 29413 mW
+GPU Power: 29419 mW
+*** Sampled system activity (Mon Nov 23 01:46:42 2026 +0100) (1017.84ms elapsed) ***
+CPU Power: 566 mW
+GPU Power: 30355 mW
+GPU Power: 30026 mW
+*** Sampled system activity (Mon Nov 23 01:46:43 2026 +0100) (1018.13ms elapsed) ***
+CPU Power: 391 mW
+GPU Power: 31433 mW
+GPU Power: 31425 mW
+*** Sampled system activity (Mon Nov 23 01:46:44 2026 +0100) (1017.78ms elapsed) ***
+CPU Power: 789 mW
+GPU Power: 27460 mW
+GPU Power: 27460 mW
+*** Sampled system activity (Mon Nov 23 01:46:45 2026 +0100) (1017.78ms elapsed) ***
+CPU Power: 538 mW
+GPU Power: 31951 mW
+GPU Power: 32255 mW
+*** Sampled system activity (Mon Nov 23 01:46:46 2026 +0100) (1017.64ms elapsed) ***
+CPU Power: 685 mW
+GPU Power: 30012 mW
+GPU Power: 29832 mW
+*** Sampled system activity (Mon Nov 23 01:46:47 2026 +0100) (1017.72ms elapsed) ***
+CPU Power: 578 mW
+GPU Power: 32062 mW
+GPU Power: 32037 mW
+*** Sampled system activity (Mon Nov 23 01:46:48 2026 +0100) (1019.16ms elapsed) ***
+CPU Power: 688 mW
+GPU Power: 28320 mW
+GPU Power: 28524 mW
+*** Sampled system activity (Mon Nov 23 01:46:49 2026 +0100) (1017.68ms elapsed) ***
+CPU Power: 809 mW
+GPU Power: 28058 mW
+GPU Power: 27854 mW
+*** Sampled system activity (Mon Nov 23 01:46:50 2026 +0100) (1017.76ms elapsed) ***
+CPU Power: 832 mW
+GPU Power: 29870 mW
+GPU Power: 29770 mW
+*** Sampled system activity (Mon Nov 23 01:46:51 2026 +0100) (1017.71ms elapsed) ***
+CPU Power: 270 mW
+GPU Power: 32125 mW
+GPU Power: 32365 mW
+*** Sampled system activity (Mon Nov 23 01:46:52 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 425 mW
+GPU Power: 27412 mW
+GPU Power: 27496 mW
+*** Sampled system activity (Mon Nov 23 01:46:53 2026 +0100) (1017.61ms elapsed) ***
+CPU Power: 844 mW
+GPU Power: 31351 mW
+GPU Power: 31398 mW
+*** Sampled system activity (Mon Nov 23 01:46:54 2026 +0100) (1017.55ms elapsed) ***
+CPU Power: 252 mW
+GPU Power: 33820 mW
+GPU Power: 33700 mW
+*** Sampled system activity (Mon Nov 23 01:46:56 2026 +0100) (1017.99ms elapsed) ***
+CPU Power: 498 mW
+GPU Power: 28280 mW
+GPU Power: 28356 mW
+*** Sampled system activity (Mon Nov 23 01:46:57 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 755 mW
+GPU Power: 30071 mW
+GPU Power: 29869 mW
+*** Sampled system activity (Mon Nov 23 01:46:58 2026 +0100) (1017.94ms elapsed) ***
+CPU Power: 823 mW
+GPU Power: 30065 mW
+GPU Power: 29942 mW
+*** Sampled system activity (Mon Nov 23 01:46:59 2026 +0100) (1017.88ms elapsed) ***
+CPU Power: 734 mW
+GPU Power: 30112 mW
+GPU Power: 30112 mW
+*** Sampled system activity (Mon Nov 23 01:47:00 2026 +0100) (1017.94ms elapsed) ***
+CPU Power: 616 mW
+GPU Power: 29162 mW
+GPU Power: 29472 mW
+*** Sampled system activity (Mon Nov 23 01:47:01 2026 +0100) (1016.77ms elapsed) ***
+CPU Power: 673 mW
+GPU Power: 29367 mW
+GPU Power: 29374 mW
+*** Sampled system activity (Mon Nov 23 01:47:02 2026 +0100) (1018.15ms elapsed) ***
+CPU Power: 634 mW
+GPU Power: 30191 mW
+GPU Power: 30180 mW
+*** Sampled system activity (Mon Nov 23 01:47:03 2026 +0100) (1016.47ms elapsed) ***
+CPU Power: 396 mW
+GPU Power: 32406 mW
+GPU Power: 32358 mW
+*** Sampled system activity (Mon Nov 23 01:47:04 2026 +0100) (1018.41ms elapsed) ***
+CPU Power: 291 mW
+GPU Power: 27871 mW
+GPU Power: 27873 mW
+*** Sampled system activity (Mon Nov 23 01:47:05 2026 +0100) (1017.88ms elapsed) ***
+CPU Power: 809 mW
+GPU Power: 30859 mW
+GPU Power: 30970 mW
+*** Sampled system activity (Mon Nov 23 01:47:06 2026 +0100) (1017.95ms elapsed) ***
+CPU Power: 714 mW
+GPU Power: 32705 mW
+GPU Power: 32333 mW
+*** Sampled system activity (Mon Nov 23 01:47:07 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 724 mW
+GPU Power: 30526 mW
+GPU Power: 30526 mW
+*** Sampled system activity (Mon Nov 23 01:47:08 2026 +0100) (1018.03ms elapsed) ***
+CPU Power: 634 mW
+GPU Power: 28998 mW
+GPU Power: 29305 mW
+*** Sampled system activity (Mon Nov 23 01:47:09 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 831 mW
+GPU Power: 28669 mW
+GPU Power: 28486 mW
+*** Sampled system activity (Mon Nov 23 01:47:10 2026 +0100) (1018.00ms elapsed) ***
+CPU Power: 691 mW
+GPU Power: 30579 mW
+GPU Power: 30755 mW
+*** Sampled system activity (Mon Nov 23 01:47:11 2026 +0100) (1018.17ms elapsed) ***
+CPU Power: 620 mW
+GPU Power: 26782 mW
+GPU Power: 26604 mW
+*** Sampled system activity (Mon Nov 23 01:47:12 2026 +0100) (1018.02ms elapsed) ***
+CPU Power: 666 mW
+GPU Power: 29680 mW
+GPU Power: 29560 mW
+*** Sampled system activity (Mon Nov 23 01:47:13 2026 +0100) (1018.12ms elapsed) ***
+CPU Power: 693 mW
+GPU Power: 30375 mW
+GPU Power: 30375 mW
+*** Sampled system activity (Mon Nov 23 01:47:14 2026 +0100) (1017.87ms elapsed) ***
+CPU Power: 574 mW
+GPU Power: 31054 mW
+GPU Power: 31349 mW
+*** Sampled system activity (Mon Nov 23 01:47:15 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 1203 mW
+GPU Power: 18599 mW
+GPU Power: 18482 mW
+*** Sampled system activity (Mon Nov 23 01:47:16 2026 +0100) (1017.92ms elapsed) ***
+CPU Power: 733 mW
+GPU Power: 33864 mW
+GPU Power: 33957 mW
+*** Sampled system activity (Mon Nov 23 01:47:17 2026 +0100) (1017.87ms elapsed) ***
+CPU Power: 712 mW
+GPU Power: 25549 mW
+GPU Power: 25602 mW
+*** Sampled system activity (Mon Nov 23 01:47:18 2026 +0100) (1017.80ms elapsed) ***
+CPU Power: 62 mW
+GPU Power: 31870 mW
+GPU Power: 31773 mW
+*** Sampled system activity (Mon Nov 23 01:47:19 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 694 mW
+GPU Power: 29116 mW
+GPU Power: 28890 mW
+*** Sampled system activity (Mon Nov 23 01:47:20 2026 +0100) (1017.75ms elapsed) ***
+CPU Power: 52 mW
+GPU Power: 34423 mW
+GPU Power: 34423 mW
+*** Sampled system activity (Mon Nov 23 01:47:21 2026 +0100) (1017.81ms elapsed) ***
+CPU Power: 854 mW
+GPU Power: 28949 mW
+GPU Power: 29335 mW
+*** Sampled system activity (Mon Nov 23 01:47:22 2026 +0100) (1017.84ms elapsed) ***
+CPU Power: 946 mW
+GPU Power: 29286 mW
+GPU Power: 29320 mW
+*** Sampled system activity (Mon Nov 23 01:47:23 2026 +0100) (1017.78ms elapsed) ***
+CPU Power: 710 mW
+GPU Power: 32250 mW
+GPU Power: 32130 mW
+*** Sampled system activity (Mon Nov 23 01:47:24 2026 +0100) (1017.95ms elapsed) ***
+CPU Power: 777 mW
+GPU Power: 26087 mW
+GPU Power: 26079 mW
+*** Sampled system activity (Mon Nov 23 01:47:25 2026 +0100) (1017.95ms elapsed) ***
+CPU Power: 654 mW
+GPU Power: 28875 mW
+GPU Power: 28590 mW
+*** Sampled system activity (Mon Nov 23 01:47:26 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 694 mW
+GPU Power: 28896 mW
+GPU Power: 28887 mW
+*** Sampled system activity (Mon Nov 23 01:47:27 2026 +0100) (1017.89ms elapsed) ***
+CPU Power: 1387 mW
+GPU Power: 27356 mW
+GPU Power: 27491 mW
+*** Sampled system activity (Mon Nov 23 01:47:28 2026 +0100) (1017.94ms elapsed) ***
+CPU Power: 588 mW
+GPU Power: 33028 mW
+GPU Power: 33159 mW
+*** Sampled system activity (Mon Nov 23 01:47:29 2026 +0100) (1017.89ms elapsed) ***
+CPU Power: 271 mW
+GPU Power: 28486 mW
+GPU Power: 28479 mW
+*** Sampled system activity (Mon Nov 23 01:47:30 2026 +0100) (1017.60ms elapsed) ***
+CPU Power: 613 mW
+GPU Power: 31793 mW
+GPU Power: 31856 mW
+*** Sampled system activity (Mon Nov 23 01:47:31 2026 +0100) (1017.75ms elapsed) ***
+CPU Power: 643 mW
+GPU Power: 30934 mW
+GPU Power: 30621 mW
+*** Sampled system activity (Mon Nov 23 01:47:32 2026 +0100) (1017.88ms elapsed) ***
+CPU Power: 809 mW
+GPU Power: 28975 mW
+GPU Power: 29299 mW
+*** Sampled system activity (Mon Nov 23 01:47:33 2026 +0100) (1017.57ms elapsed) ***
+CPU Power: 710 mW
+GPU Power: 30075 mW
+GPU Power: 29742 mW
+*** Sampled system activity (Mon Nov 23 01:47:34 2026 +0100) (1017.63ms elapsed) ***
+CPU Power: 674 mW
+GPU Power: 29225 mW
+GPU Power: 29225 mW
+*** Sampled system activity (Mon Nov 23 01:47:35 2026 +0100) (1017.59ms elapsed) ***
+CPU Power: 734 mW
+GPU Power: 28392 mW
+GPU Power: 28517 mW
+*** Sampled system activity (Mon Nov 23 01:47:36 2026 +0100) (1018.22ms elapsed) ***
+CPU Power: 677 mW
+GPU Power: 29817 mW
+GPU Power: 29813 mW
+*** Sampled system activity (Mon Nov 23 01:47:37 2026 +0100) (1017.83ms elapsed) ***
+CPU Power: 166 mW
+GPU Power: 32365 mW
+GPU Power: 32501 mW
+*** Sampled system activity (Mon Nov 23 01:47:38 2026 +0100) (1017.96ms elapsed) ***
+CPU Power: 618 mW
+GPU Power: 28219 mW
+GPU Power: 28295 mW
+*** Sampled system activity (Mon Nov 23 01:47:39 2026 +0100) (1017.61ms elapsed) ***
+CPU Power: 705 mW
+GPU Power: 31183 mW
+GPU Power: 30972 mW
+*** Sampled system activity (Mon Nov 23 01:47:40 2026 +0100) (1017.73ms elapsed) ***
+CPU Power: 683 mW
+GPU Power: 32083 mW
+GPU Power: 31961 mW
+*** Sampled system activity (Mon Nov 23 01:47:41 2026 +0100) (1018.00ms elapsed) ***
+CPU Power: 608 mW
+GPU Power: 29607 mW
+GPU Power: 29721 mW
+*** Sampled system activity (Mon Nov 23 01:47:42 2026 +0100) (1018.47ms elapsed) ***
+CPU Power: 1029 mW
+GPU Power: 26122 mW
+GPU Power: 26469 mW
+*** Sampled system activity (Mon Nov 23 01:47:43 2026 +0100) (1018.02ms elapsed) ***
+CPU Power: 765 mW
+GPU Power: 31488 mW
+GPU Power: 31317 mW
+*** Sampled system activity (Mon Nov 23 01:47:44 2026 +0100) (1017.96ms elapsed) ***
+CPU Power: 297 mW
+GPU Power: 30769 mW
+GPU Power: 30717 mW
+*** Sampled system activity (Mon Nov 23 01:47:45 2026 +0100) (1018.22ms elapsed) ***
+CPU Power: 122 mW
+GPU Power: 29567 mW
+GPU Power: 29592 mW
+*** Sampled system activity (Mon Nov 23 01:47:46 2026 +0100) (1017.93ms elapsed) ***
+CPU Power: 48 mW
+GPU Power: 32780 mW
+GPU Power: 32519 mW
+*** Sampled system activity (Mon Nov 23 01:47:47 2026 +0100) (1017.95ms elapsed) ***
+CPU Power: 139 mW
+GPU Power: 34153 mW
+GPU Power: 34153 mW
+*** Sampled system activity (Mon Nov 23 01:47:48 2026 +0100) (1018.18ms elapsed) ***
+CPU Power: 56 mW
+GPU Power: 34954 mW
+GPU Power: 35247 mW
+*** Sampled system activity (Mon Nov 23 01:47:49 2026 +0100) (1018.08ms elapsed) ***
+CPU Power: 694 mW
+GPU Power: 32425 mW
+GPU Power: 32131 mW
+*** Sampled system activity (Mon Nov 23 01:47:50 2026 +0100) (1018.22ms elapsed) ***
+CPU Power: 398 mW
+GPU Power: 34627 mW
+GPU Power: 34904 mW
+*** Sampled system activity (Mon Nov 23 01:47:51 2026 +0100) (1018.32ms elapsed) ***
+CPU Power: 262 mW
+GPU Power: 30918 mW
+GPU Power: 30931 mW
+*** Sampled system activity (Mon Nov 23 01:47:53 2026 +0100) (1018.20ms elapsed) ***
+CPU Power: 758 mW
+GPU Power: 29586 mW
+GPU Power: 29298 mW
+*** Sampled system activity (Mon Nov 23 01:47:54 2026 +0100) (1018.02ms elapsed) ***
+CPU Power: 770 mW
+GPU Power: 32276 mW
+GPU Power: 32619 mW
+*** Sampled system activity (Mon Nov 23 01:47:55 2026 +0100) (1018.08ms elapsed) ***
+CPU Power: 789 mW
+GPU Power: 29330 mW
+GPU Power: 28991 mW
+*** Sampled system activity (Mon Nov 23 01:47:56 2026 +0100) (1017.94ms elapsed) ***
+CPU Power: 126 mW
+GPU Power: 33087 mW
+GPU Power: 33342 mW
+*** Sampled system activity (Mon Nov 23 01:47:57 2026 +0100) (1018.23ms elapsed) ***
+CPU Power: 643 mW
+GPU Power: 27587 mW
+GPU Power: 27674 mW
+*** Sampled system activity (Mon Nov 23 01:47:58 2026 +0100) (1017.93ms elapsed) ***
+CPU Power: 676 mW
+GPU Power: 31279 mW
+GPU Power: 31290 mW
+*** Sampled system activity (Mon Nov 23 01:47:59 2026 +0100) (1017.99ms elapsed) ***
+CPU Power: 1015 mW
+GPU Power: 23407 mW
+GPU Power: 23051 mW
+*** Sampled system activity (Mon Nov 23 01:48:00 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 861 mW
+GPU Power: 33795 mW
+GPU Power: 34079 mW
+*** Sampled system activity (Mon Nov 23 01:48:01 2026 +0100) (1018.09ms elapsed) ***
+CPU Power: 505 mW
+GPU Power: 26619 mW
+GPU Power: 26601 mW
+*** Sampled system activity (Mon Nov 23 01:48:02 2026 +0100) (1018.31ms elapsed) ***
+CPU Power: 864 mW
+GPU Power: 26743 mW
+GPU Power: 26606 mW
+*** Sampled system activity (Mon Nov 23 01:48:03 2026 +0100) (1018.01ms elapsed) ***
+CPU Power: 647 mW
+GPU Power: 30028 mW
+GPU Power: 30021 mW
+*** Sampled system activity (Mon Nov 23 01:48:04 2026 +0100) (1018.15ms elapsed) ***
+CPU Power: 678 mW
+GPU Power: 30615 mW
+GPU Power: 30496 mW
+*** Sampled system activity (Mon Nov 23 01:48:05 2026 +0100) (1018.15ms elapsed) ***
+CPU Power: 84 mW
+GPU Power: 30984 mW
+GPU Power: 30984 mW
+*** Sampled system activity (Mon Nov 23 01:48:06 2026 +0100) (1018.04ms elapsed) ***
+CPU Power: 791 mW
+GPU Power: 27978 mW
+GPU Power: 28050 mW
+*** Sampled system activity (Mon Nov 23 01:48:07 2026 +0100) (1018.08ms elapsed) ***
+CPU Power: 793 mW
+GPU Power: 31159 mW
+GPU Power: 31427 mW
+*** Sampled system activity (Mon Nov 23 01:48:08 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 583 mW
+GPU Power: 32528 mW
+GPU Power: 32478 mW
+*** Sampled system activity (Mon Nov 23 01:48:09 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 808 mW
+GPU Power: 27993 mW
+GPU Power: 28007 mW
+*** Sampled system activity (Mon Nov 23 01:48:10 2026 +0100) (1018.36ms elapsed) ***
+CPU Power: 780 mW
+GPU Power: 29810 mW
+GPU Power: 29504 mW
+*** Sampled system activity (Mon Nov 23 01:48:11 2026 +0100) (1017.96ms elapsed) ***
+CPU Power: 673 mW
+GPU Power: 28533 mW
+GPU Power: 28533 mW
+*** Sampled system activity (Mon Nov 23 01:48:12 2026 +0100) (1018.07ms elapsed) ***
+CPU Power: 626 mW
+GPU Power: 28752 mW
+GPU Power: 29039 mW
+*** Sampled system activity (Mon Nov 23 01:48:13 2026 +0100) (1017.97ms elapsed) ***
+CPU Power: 712 mW
+GPU Power: 28264 mW
+GPU Power: 28087 mW
+*** Sampled system activity (Mon Nov 23 01:48:14 2026 +0100) (1018.02ms elapsed) ***
+CPU Power: 1173 mW
+GPU Power: 24653 mW
+GPU Power: 25004 mW
+*** Sampled system activity (Mon Nov 23 01:48:15 2026 +0100) (1017.78ms elapsed) ***
+CPU Power: 504 mW
+GPU Power: 32504 mW
+GPU Power: 32266 mW
+*** Sampled system activity (Mon Nov 23 01:48:16 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 768 mW
+GPU Power: 23278 mW
+GPU Power: 23123 mW
+*** Sampled system activity (Mon Nov 23 01:48:17 2026 +0100) (1018.06ms elapsed) ***
+CPU Power: 518 mW
+GPU Power: 30149 mW
+GPU Power: 30081 mW
+*** Sampled system activity (Mon Nov 23 01:48:18 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 746 mW
+GPU Power: 28074 mW
+GPU Power: 28245 mW
+*** Sampled system activity (Mon Nov 23 01:48:19 2026 +0100) (1018.02ms elapsed) ***
+CPU Power: 758 mW
+GPU Power: 31700 mW
+GPU Power: 31820 mW
+*** Sampled system activity (Mon Nov 23 01:48:20 2026 +0100) (1017.83ms elapsed) ***
+CPU Power: 608 mW
+GPU Power: 30093 mW
+GPU Power: 30076 mW
+*** Sampled system activity (Mon Nov 23 01:48:21 2026 +0100) (1018.19ms elapsed) ***
+CPU Power: 741 mW
+GPU Power: 26668 mW
+GPU Power: 26700 mW
+*** Sampled system activity (Mon Nov 23 01:48:22 2026 +0100) (1017.82ms elapsed) ***
+CPU Power: 545 mW
+GPU Power: 30555 mW
+GPU Power: 30563 mW
+*** Sampled system activity (Mon Nov 23 01:48:23 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 747 mW
+GPU Power: 30277 mW
+GPU Power: 29965 mW
+*** Sampled system activity (Mon Nov 23 01:48:24 2026 +0100) (1017.86ms elapsed) ***
+CPU Power: 56 mW
+GPU Power: 32670 mW
+GPU Power: 32670 mW
+*** Sampled system activity (Mon Nov 23 01:48:25 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 980 mW
+GPU Power: 23743 mW
+GPU Power: 23913 mW
+*** Sampled system activity (Mon Nov 23 01:48:26 2026 +0100) (1017.87ms elapsed) ***
+CPU Power: 699 mW
+GPU Power: 35836 mW
+GPU Power: 35957 mW
+*** Sampled system activity (Mon Nov 23 01:48:27 2026 +0100) (1017.89ms elapsed) ***
+CPU Power: 647 mW
+GPU Power: 27012 mW
+GPU Power: 27027 mW
+*** Sampled system activity (Mon Nov 23 01:48:28 2026 +0100) (1017.84ms elapsed) ***
+CPU Power: 738 mW
+GPU Power: 28156 mW
+GPU Power: 28185 mW
+*** Sampled system activity (Mon Nov 23 01:48:29 2026 +0100) (1017.81ms elapsed) ***
+CPU Power: 611 mW
+GPU Power: 29445 mW
+GPU Power: 29425 mW
+*** Sampled system activity (Mon Nov 23 01:48:30 2026 +0100) (1017.77ms elapsed) ***
+CPU Power: 412 mW
+GPU Power: 31743 mW
+GPU Power: 31427 mW
+*** Sampled system activity (Mon Nov 23 01:48:31 2026 +0100) (1017.95ms elapsed) ***
+CPU Power: 1020 mW
+GPU Power: 23204 mW
+GPU Power: 23355 mW
+*** Sampled system activity (Mon Nov 23 01:48:32 2026 +0100) (1018.20ms elapsed) ***
+CPU Power: 845 mW
+GPU Power: 33496 mW
+GPU Power: 33651 mW
+*** Sampled system activity (Mon Nov 23 01:48:33 2026 +0100) (1017.74ms elapsed) ***
+CPU Power: 788 mW
+GPU Power: 26418 mW
+GPU Power: 26403 mW
+*** Sampled system activity (Mon Nov 23 01:48:34 2026 +0100) (1017.75ms elapsed) ***
+CPU Power: 616 mW
+GPU Power: 28646 mW
+GPU Power: 28646 mW
+*** Sampled system activity (Mon Nov 23 01:48:35 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 82 mW
+GPU Power: 30114 mW
+GPU Power: 29851 mW
+*** Sampled system activity (Mon Nov 23 01:48:36 2026 +0100) (1018.02ms elapsed) ***
+CPU Power: 776 mW
+GPU Power: 27204 mW
+GPU Power: 27531 mW
+*** Sampled system activity (Mon Nov 23 01:48:37 2026 +0100) (1017.72ms elapsed) ***
+CPU Power: 748 mW
+GPU Power: 32487 mW
+GPU Power: 32133 mW
+*** Sampled system activity (Mon Nov 23 01:48:38 2026 +0100) (1017.64ms elapsed) ***
+CPU Power: 679 mW
+GPU Power: 30867 mW
+GPU Power: 30867 mW
+*** Sampled system activity (Mon Nov 23 01:48:39 2026 +0100) (1017.64ms elapsed) ***
+CPU Power: 925 mW
+GPU Power: 26233 mW
+GPU Power: 26609 mW
+*** Sampled system activity (Mon Nov 23 01:48:40 2026 +0100) (1017.60ms elapsed) ***
+CPU Power: 249 mW
+GPU Power: 33213 mW
+GPU Power: 33091 mW
+*** Sampled system activity (Mon Nov 23 01:48:41 2026 +0100) (1017.80ms elapsed) ***
+CPU Power: 43 mW
+GPU Power: 29721 mW
+GPU Power: 29729 mW
+*** Sampled system activity (Mon Nov 23 01:48:42 2026 +0100) (1017.73ms elapsed) ***
+CPU Power: 46 mW
+GPU Power: 32360 mW
+GPU Power: 32382 mW
+*** Sampled system activity (Mon Nov 23 01:48:43 2026 +0100) (1018.59ms elapsed) ***
+CPU Power: 355 mW
+GPU Power: 30712 mW
+GPU Power: 30759 mW
+*** Sampled system activity (Mon Nov 23 01:48:44 2026 +0100) (1018.22ms elapsed) ***
+CPU Power: 566 mW
+GPU Power: 34810 mW
+GPU Power: 34482 mW
+*** Sampled system activity (Mon Nov 23 01:48:45 2026 +0100) (1018.14ms elapsed) ***
+CPU Power: 1355 mW
+GPU Power: 19428 mW
+GPU Power: 19597 mW
+*** Sampled system activity (Mon Nov 23 01:48:46 2026 +0100) (1018.07ms elapsed) ***
+CPU Power: 751 mW
+GPU Power: 33970 mW
+GPU Power: 34055 mW
+*** Sampled system activity (Mon Nov 23 01:48:47 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 627 mW
+GPU Power: 26160 mW
+GPU Power: 26025 mW
+*** Sampled system activity (Mon Nov 23 01:48:49 2026 +0100) (1018.06ms elapsed) ***
+CPU Power: 577 mW
+GPU Power: 30253 mW
+GPU Power: 30412 mW
+*** Sampled system activity (Mon Nov 23 01:48:50 2026 +0100) (1018.60ms elapsed) ***
+CPU Power: 804 mW
+GPU Power: 26468 mW
+GPU Power: 26192 mW
+*** Sampled system activity (Mon Nov 23 01:48:51 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 766 mW
+GPU Power: 28654 mW
+GPU Power: 28654 mW
+*** Sampled system activity (Mon Nov 23 01:48:52 2026 +0100) (1018.02ms elapsed) ***
+CPU Power: 683 mW
+GPU Power: 29601 mW
+GPU Power: 29920 mW
+*** Sampled system activity (Mon Nov 23 01:48:53 2026 +0100) (1017.99ms elapsed) ***
+CPU Power: 508 mW
+GPU Power: 30749 mW
+GPU Power: 30702 mW
+*** Sampled system activity (Mon Nov 23 01:48:54 2026 +0100) (1018.17ms elapsed) ***
+CPU Power: 663 mW
+GPU Power: 28068 mW
+GPU Power: 28097 mW
+*** Sampled system activity (Mon Nov 23 01:48:55 2026 +0100) (1017.98ms elapsed) ***
+CPU Power: 884 mW
+GPU Power: 25776 mW
+GPU Power: 25620 mW
+*** Sampled system activity (Mon Nov 23 01:48:56 2026 +0100) (1018.04ms elapsed) ***
+CPU Power: 1120 mW
+GPU Power: 28726 mW
+GPU Power: 28579 mW
+*** Sampled system activity (Mon Nov 23 01:48:57 2026 +0100) (1017.95ms elapsed) ***
+CPU Power: 647 mW
+GPU Power: 27930 mW
+GPU Power: 27930 mW
+*** Sampled system activity (Mon Nov 23 01:48:58 2026 +0100) (1017.99ms elapsed) ***
+CPU Power: 702 mW
+GPU Power: 26509 mW
+GPU Power: 26792 mW
+*** Sampled system activity (Mon Nov 23 01:48:59 2026 +0100) (1018.17ms elapsed) ***
+CPU Power: 510 mW
+GPU Power: 29609 mW
+GPU Power: 29613 mW
+*** Sampled system activity (Mon Nov 23 01:49:00 2026 +0100) (1018.24ms elapsed) ***
+CPU Power: 408 mW
+GPU Power: 28180 mW
+GPU Power: 28212 mW
+*** Sampled system activity (Mon Nov 23 01:49:01 2026 +0100) (1017.84ms elapsed) ***
+CPU Power: 696 mW
+GPU Power: 30003 mW
+GPU Power: 30017 mW
+*** Sampled system activity (Mon Nov 23 01:49:02 2026 +0100) (1018.19ms elapsed) ***
+CPU Power: 718 mW
+GPU Power: 31743 mW
+GPU Power: 31411 mW
+*** Sampled system activity (Mon Nov 23 01:49:03 2026 +0100) (1018.00ms elapsed) ***
+CPU Power: 748 mW
+GPU Power: 27951 mW
+GPU Power: 28075 mW
+*** Sampled system activity (Mon Nov 23 01:49:04 2026 +0100) (1018.18ms elapsed) ***
+CPU Power: 693 mW
+GPU Power: 29653 mW
+GPU Power: 29813 mW
+*** Sampled system activity (Mon Nov 23 01:49:05 2026 +0100) (1017.91ms elapsed) ***
+CPU Power: 456 mW
+GPU Power: 29632 mW
+GPU Power: 29602 mW
+*** Sampled system activity (Mon Nov 23 01:49:06 2026 +0100) (1018.18ms elapsed) ***
+CPU Power: 820 mW
+GPU Power: 27132 mW
+GPU Power: 27183 mW
+*** Sampled system activity (Mon Nov 23 01:49:07 2026 +0100) (1017.83ms elapsed) ***
+CPU Power: 735 mW
+GPU Power: 29633 mW
+GPU Power: 29634 mW
+*** Sampled system activity (Mon Nov 23 01:49:08 2026 +0100) (1017.94ms elapsed) ***
+CPU Power: 623 mW
+GPU Power: 29997 mW
+GPU Power: 29690 mW
+*** Sampled system activity (Mon Nov 23 01:49:09 2026 +0100) (1017.98ms elapsed) ***
+CPU Power: 57 mW
+GPU Power: 31523 mW
+GPU Power: 31523 mW
+*** Sampled system activity (Mon Nov 23 01:49:10 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 797 mW
+GPU Power: 26783 mW
+GPU Power: 27149 mW
+*** Sampled system activity (Mon Nov 23 01:49:11 2026 +0100) (1017.78ms elapsed) ***
+CPU Power: 722 mW
+GPU Power: 32473 mW
+GPU Power: 32447 mW
+*** Sampled system activity (Mon Nov 23 01:49:12 2026 +0100) (1017.75ms elapsed) ***
+CPU Power: 662 mW
+GPU Power: 28527 mW
+GPU Power: 28317 mW
+*** Sampled system activity (Mon Nov 23 01:49:13 2026 +0100) (1017.87ms elapsed) ***
+CPU Power: 711 mW
+GPU Power: 29336 mW
+GPU Power: 29514 mW
+*** Sampled system activity (Mon Nov 23 01:49:14 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 586 mW
+GPU Power: 28842 mW
+GPU Power: 28805 mW
+*** Sampled system activity (Mon Nov 23 01:49:15 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 707 mW
+GPU Power: 29151 mW
+GPU Power: 28878 mW
+*** Sampled system activity (Mon Nov 23 01:49:16 2026 +0100) (1017.87ms elapsed) ***
+CPU Power: 533 mW
+GPU Power: 30498 mW
+GPU Power: 30498 mW
+*** Sampled system activity (Mon Nov 23 01:49:17 2026 +0100) (1018.00ms elapsed) ***
+CPU Power: 54 mW
+GPU Power: 30867 mW
+GPU Power: 31107 mW
+*** Sampled system activity (Mon Nov 23 01:49:18 2026 +0100) (1018.03ms elapsed) ***
+CPU Power: 608 mW
+GPU Power: 29359 mW
+GPU Power: 29448 mW
+*** Sampled system activity (Mon Nov 23 01:49:19 2026 +0100) (1017.72ms elapsed) ***
+CPU Power: 705 mW
+GPU Power: 31917 mW
+GPU Power: 31587 mW
+*** Sampled system activity (Mon Nov 23 01:49:20 2026 +0100) (1018.07ms elapsed) ***
+CPU Power: 671 mW
+GPU Power: 30317 mW
+GPU Power: 30617 mW
+*** Sampled system activity (Mon Nov 23 01:49:21 2026 +0100) (1017.78ms elapsed) ***
+CPU Power: 663 mW
+GPU Power: 27818 mW
+GPU Power: 27842 mW
+*** Sampled system activity (Mon Nov 23 01:49:22 2026 +0100) (1017.86ms elapsed) ***
+CPU Power: 651 mW
+GPU Power: 30630 mW
+GPU Power: 30306 mW
+*** Sampled system activity (Mon Nov 23 01:49:23 2026 +0100) (1017.89ms elapsed) ***
+CPU Power: 481 mW
+GPU Power: 29399 mW
+GPU Power: 29399 mW
+*** Sampled system activity (Mon Nov 23 01:49:24 2026 +0100) (1017.78ms elapsed) ***
+CPU Power: 900 mW
+GPU Power: 27595 mW
+GPU Power: 27939 mW
+*** Sampled system activity (Mon Nov 23 01:49:25 2026 +0100) (1017.75ms elapsed) ***
+CPU Power: 604 mW
+GPU Power: 31586 mW
+GPU Power: 31530 mW
+*** Sampled system activity (Mon Nov 23 01:49:26 2026 +0100) (1017.86ms elapsed) ***
+CPU Power: 660 mW
+GPU Power: 27459 mW
+GPU Power: 27463 mW
+*** Sampled system activity (Mon Nov 23 01:49:27 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 713 mW
+GPU Power: 29127 mW
+GPU Power: 29147 mW
+*** Sampled system activity (Mon Nov 23 01:49:28 2026 +0100) (1017.63ms elapsed) ***
+CPU Power: 572 mW
+GPU Power: 30057 mW
+GPU Power: 30036 mW
+*** Sampled system activity (Mon Nov 23 01:49:29 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 790 mW
+GPU Power: 28227 mW
+GPU Power: 27936 mW
+*** Sampled system activity (Mon Nov 23 01:49:30 2026 +0100) (1017.80ms elapsed) ***
+CPU Power: 556 mW
+GPU Power: 29819 mW
+GPU Power: 29887 mW
+*** Sampled system activity (Mon Nov 23 01:49:31 2026 +0100) (1018.39ms elapsed) ***
+CPU Power: 664 mW
+GPU Power: 30079 mW
+GPU Power: 30303 mW
+*** Sampled system activity (Mon Nov 23 01:49:32 2026 +0100) (1018.06ms elapsed) ***
+CPU Power: 43 mW
+GPU Power: 30712 mW
+GPU Power: 30675 mW
+*** Sampled system activity (Mon Nov 23 01:49:33 2026 +0100) (1017.77ms elapsed) ***
+CPU Power: 45 mW
+GPU Power: 31727 mW
+GPU Power: 31719 mW
+*** Sampled system activity (Mon Nov 23 01:49:34 2026 +0100) (1017.73ms elapsed) ***
+CPU Power: 283 mW
+GPU Power: 33097 mW
+GPU Power: 33136 mW
+*** Sampled system activity (Mon Nov 23 01:49:35 2026 +0100) (1018.00ms elapsed) ***
+CPU Power: 452 mW
+GPU Power: 31068 mW
+GPU Power: 30783 mW
+*** Sampled system activity (Mon Nov 23 01:49:36 2026 +0100) (1017.89ms elapsed) ***
+CPU Power: 1044 mW
+GPU Power: 24430 mW
+GPU Power: 24430 mW
+*** Sampled system activity (Mon Nov 23 01:49:37 2026 +0100) (1017.92ms elapsed) ***
+CPU Power: 588 mW
+GPU Power: 37186 mW
+GPU Power: 37441 mW
+*** Sampled system activity (Mon Nov 23 01:49:38 2026 +0100) (1018.34ms elapsed) ***
+CPU Power: 440 mW
+GPU Power: 24557 mW
+GPU Power: 24301 mW
+*** Sampled system activity (Mon Nov 23 01:49:39 2026 +0100) (1018.10ms elapsed) ***
+CPU Power: 448 mW
+GPU Power: 32038 mW
+GPU Power: 32136 mW
+*** Sampled system activity (Mon Nov 23 01:49:40 2026 +0100) (1018.02ms elapsed) ***
+CPU Power: 834 mW
+GPU Power: 28026 mW
+GPU Power: 28255 mW
+*** Sampled system activity (Mon Nov 23 01:49:41 2026 +0100) (1018.01ms elapsed) ***
+CPU Power: 780 mW
+GPU Power: 30383 mW
+GPU Power: 30057 mW
+*** Sampled system activity (Mon Nov 23 01:49:42 2026 +0100) (1018.00ms elapsed) ***
+CPU Power: 472 mW
+GPU Power: 30325 mW
+GPU Power: 30325 mW
+*** Sampled system activity (Mon Nov 23 01:49:43 2026 +0100) (1018.13ms elapsed) ***
+CPU Power: 886 mW
+GPU Power: 27349 mW
+GPU Power: 27673 mW
+*** Sampled system activity (Mon Nov 23 01:49:44 2026 +0100) (1018.00ms elapsed) ***
+CPU Power: 790 mW
+GPU Power: 29068 mW
+GPU Power: 29082 mW
+*** Sampled system activity (Mon Nov 23 01:49:46 2026 +0100) (1017.95ms elapsed) ***
+CPU Power: 520 mW
+GPU Power: 29464 mW
+GPU Power: 29393 mW
+*** Sampled system activity (Mon Nov 23 01:49:47 2026 +0100) (1018.23ms elapsed) ***
+CPU Power: 837 mW
+GPU Power: 26639 mW
+GPU Power: 26678 mW
+*** Sampled system activity (Mon Nov 23 01:49:48 2026 +0100) (1017.92ms elapsed) ***
+CPU Power: 785 mW
+GPU Power: 28565 mW
+GPU Power: 28258 mW
+*** Sampled system activity (Mon Nov 23 01:49:49 2026 +0100) (1017.99ms elapsed) ***
+CPU Power: 563 mW
+GPU Power: 29866 mW
+GPU Power: 29866 mW
+*** Sampled system activity (Mon Nov 23 01:49:50 2026 +0100) (1018.17ms elapsed) ***
+CPU Power: 724 mW
+GPU Power: 28251 mW
+GPU Power: 28556 mW
+*** Sampled system activity (Mon Nov 23 01:49:51 2026 +0100) (1017.86ms elapsed) ***
+CPU Power: 477 mW
+GPU Power: 29881 mW
+GPU Power: 29842 mW
+*** Sampled system activity (Mon Nov 23 01:49:52 2026 +0100) (1018.22ms elapsed) ***
+CPU Power: 516 mW
+GPU Power: 29530 mW
+GPU Power: 29550 mW
+*** Sampled system activity (Mon Nov 23 01:49:53 2026 +0100) (1017.96ms elapsed) ***
+CPU Power: 794 mW
+GPU Power: 28703 mW
+GPU Power: 28783 mW
+*** Sampled system activity (Mon Nov 23 01:49:54 2026 +0100) (1017.96ms elapsed) ***
+CPU Power: 722 mW
+GPU Power: 30223 mW
+GPU Power: 30181 mW
+*** Sampled system activity (Mon Nov 23 01:49:55 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 735 mW
+GPU Power: 28071 mW
+GPU Power: 27747 mW
+*** Sampled system activity (Mon Nov 23 01:49:56 2026 +0100) (1018.02ms elapsed) ***
+CPU Power: 617 mW
+GPU Power: 30451 mW
+GPU Power: 30533 mW
+*** Sampled system activity (Mon Nov 23 01:49:57 2026 +0100) (1018.24ms elapsed) ***
+CPU Power: 760 mW
+GPU Power: 27252 mW
+GPU Power: 27295 mW
+*** Sampled system activity (Mon Nov 23 01:49:58 2026 +0100) (1018.04ms elapsed) ***
+CPU Power: 659 mW
+GPU Power: 28791 mW
+GPU Power: 28963 mW
+*** Sampled system activity (Mon Nov 23 01:49:59 2026 +0100) (1018.26ms elapsed) ***
+CPU Power: 721 mW
+GPU Power: 29063 mW
+GPU Power: 29096 mW
+*** Sampled system activity (Mon Nov 23 01:50:00 2026 +0100) (1018.03ms elapsed) ***
+CPU Power: 648 mW
+GPU Power: 30159 mW
+GPU Power: 29830 mW
+*** Sampled system activity (Mon Nov 23 01:50:01 2026 +0100) (1017.88ms elapsed) ***
+CPU Power: 687 mW
+GPU Power: 27957 mW
+GPU Power: 27957 mW
+*** Sampled system activity (Mon Nov 23 01:50:02 2026 +0100) (1017.99ms elapsed) ***
+CPU Power: 625 mW
+GPU Power: 29820 mW
+GPU Power: 30130 mW
+*** Sampled system activity (Mon Nov 23 01:50:03 2026 +0100) (1018.01ms elapsed) ***
+CPU Power: 785 mW
+GPU Power: 27836 mW
+GPU Power: 27864 mW
+*** Sampled system activity (Mon Nov 23 01:50:04 2026 +0100) (1018.06ms elapsed) ***
+CPU Power: 694 mW
+GPU Power: 29408 mW
+GPU Power: 29388 mW
+*** Sampled system activity (Mon Nov 23 01:50:05 2026 +0100) (1017.93ms elapsed) ***
+CPU Power: 710 mW
+GPU Power: 29091 mW
+GPU Power: 29067 mW
+*** Sampled system activity (Mon Nov 23 01:50:06 2026 +0100) (1018.02ms elapsed) ***
+CPU Power: 699 mW
+GPU Power: 27778 mW
+GPU Power: 27775 mW
+*** Sampled system activity (Mon Nov 23 01:50:07 2026 +0100) (1017.86ms elapsed) ***
+CPU Power: 1108 mW
+GPU Power: 22224 mW
+GPU Power: 21931 mW
+*** Sampled system activity (Mon Nov 23 01:50:08 2026 +0100) (1017.98ms elapsed) ***
+CPU Power: 978 mW
+GPU Power: 29441 mW
+GPU Power: 29441 mW
+*** Sampled system activity (Mon Nov 23 01:50:09 2026 +0100) (1018.04ms elapsed) ***
+CPU Power: 263 mW
+GPU Power: 27280 mW
+GPU Power: 27497 mW
+*** Sampled system activity (Mon Nov 23 01:50:10 2026 +0100) (1018.13ms elapsed) ***
+CPU Power: 407 mW
+GPU Power: 25461 mW
+GPU Power: 25513 mW
+*** Sampled system activity (Mon Nov 23 01:50:11 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 654 mW
+GPU Power: 30096 mW
+GPU Power: 30149 mW
+*** Sampled system activity (Mon Nov 23 01:50:12 2026 +0100) (1017.81ms elapsed) ***
+CPU Power: 692 mW
+GPU Power: 29934 mW
+GPU Power: 29730 mW
+*** Sampled system activity (Mon Nov 23 01:50:13 2026 +0100) (1017.98ms elapsed) ***
+CPU Power: 689 mW
+GPU Power: 29471 mW
+GPU Power: 29354 mW
+*** Sampled system activity (Mon Nov 23 01:50:14 2026 +0100) (1017.77ms elapsed) ***
+CPU Power: 948 mW
+GPU Power: 27340 mW
+GPU Power: 27340 mW
+*** Sampled system activity (Mon Nov 23 01:50:15 2026 +0100) (1017.75ms elapsed) ***
+CPU Power: 611 mW
+GPU Power: 28271 mW
+GPU Power: 28273 mW
+*** Sampled system activity (Mon Nov 23 01:50:16 2026 +0100) (1017.92ms elapsed) ***
+CPU Power: 739 mW
+GPU Power: 28052 mW
+GPU Power: 28320 mW
+*** Sampled system activity (Mon Nov 23 01:50:17 2026 +0100) (1018.04ms elapsed) ***
+CPU Power: 694 mW
+GPU Power: 27340 mW
+GPU Power: 27402 mW
+*** Sampled system activity (Mon Nov 23 01:50:18 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 48 mW
+GPU Power: 31847 mW
+GPU Power: 31763 mW
+*** Sampled system activity (Mon Nov 23 01:50:19 2026 +0100) (1017.86ms elapsed) ***
+CPU Power: 258 mW
+GPU Power: 29567 mW
+GPU Power: 29611 mW
+*** Sampled system activity (Mon Nov 23 01:50:20 2026 +0100) (1017.95ms elapsed) ***
+CPU Power: 1097 mW
+GPU Power: 25555 mW
+GPU Power: 25265 mW
+*** Sampled system activity (Mon Nov 23 01:50:21 2026 +0100) (1017.83ms elapsed) ***
+CPU Power: 837 mW
+GPU Power: 32249 mW
+GPU Power: 32586 mW
+*** Sampled system activity (Mon Nov 23 01:50:22 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 52 mW
+GPU Power: 30684 mW
+GPU Power: 30561 mW
+*** Sampled system activity (Mon Nov 23 01:50:23 2026 +0100) (1018.02ms elapsed) ***
+CPU Power: 598 mW
+GPU Power: 26065 mW
+GPU Power: 26174 mW
+*** Sampled system activity (Mon Nov 23 01:50:24 2026 +0100) (1017.89ms elapsed) ***
+CPU Power: 740 mW
+GPU Power: 31823 mW
+GPU Power: 31624 mW
+*** Sampled system activity (Mon Nov 23 01:50:25 2026 +0100) (1017.94ms elapsed) ***
+CPU Power: 852 mW
+GPU Power: 27962 mW
+GPU Power: 28129 mW
+*** Sampled system activity (Mon Nov 23 01:50:26 2026 +0100) (1017.79ms elapsed) ***
+CPU Power: 820 mW
+GPU Power: 28478 mW
+GPU Power: 28188 mW
+*** Sampled system activity (Mon Nov 23 01:50:27 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 607 mW
+GPU Power: 29437 mW
+GPU Power: 29437 mW
+*** Sampled system activity (Mon Nov 23 01:50:28 2026 +0100) (1017.87ms elapsed) ***
+CPU Power: 670 mW
+GPU Power: 26759 mW
+GPU Power: 26877 mW
+*** Sampled system activity (Mon Nov 23 01:50:29 2026 +0100) (1017.98ms elapsed) ***
+CPU Power: 795 mW
+GPU Power: 24113 mW
+GPU Power: 24155 mW
+*** Sampled system activity (Mon Nov 23 01:50:30 2026 +0100) (1017.91ms elapsed) ***
+CPU Power: 1200 mW
+GPU Power: 25713 mW
+GPU Power: 25934 mW
+*** Sampled system activity (Mon Nov 23 01:50:31 2026 +0100) (1017.83ms elapsed) ***
+CPU Power: 516 mW
+GPU Power: 29328 mW
+GPU Power: 29180 mW
+*** Sampled system activity (Mon Nov 23 01:50:32 2026 +0100) (1017.75ms elapsed) ***
+CPU Power: 694 mW
+GPU Power: 24953 mW
+GPU Power: 25022 mW
+*** Sampled system activity (Mon Nov 23 01:50:33 2026 +0100) (1017.86ms elapsed) ***
+CPU Power: 654 mW
+GPU Power: 28646 mW
+GPU Power: 28344 mW
+*** Sampled system activity (Mon Nov 23 01:50:34 2026 +0100) (1017.86ms elapsed) ***
+CPU Power: 273 mW
+GPU Power: 32252 mW
+GPU Power: 32252 mW
+*** Sampled system activity (Mon Nov 23 01:50:35 2026 +0100) (1018.07ms elapsed) ***
+CPU Power: 740 mW
+GPU Power: 26276 mW
+GPU Power: 26324 mW
+*** Sampled system activity (Mon Nov 23 01:50:36 2026 +0100) (1018.17ms elapsed) ***
+CPU Power: 768 mW
+GPU Power: 31088 mW
+GPU Power: 31391 mW
+*** Sampled system activity (Mon Nov 23 01:50:37 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 630 mW
+GPU Power: 29255 mW
+GPU Power: 29227 mW
+*** Sampled system activity (Mon Nov 23 01:50:38 2026 +0100) (1017.88ms elapsed) ***
+CPU Power: 569 mW
+GPU Power: 28939 mW
+GPU Power: 28935 mW
+*** Sampled system activity (Mon Nov 23 01:50:39 2026 +0100) (1017.89ms elapsed) ***
+CPU Power: 698 mW
+GPU Power: 29781 mW
+GPU Power: 29760 mW
+*** Sampled system activity (Mon Nov 23 01:50:40 2026 +0100) (1017.99ms elapsed) ***
+CPU Power: 522 mW
+GPU Power: 30800 mW
+GPU Power: 30503 mW
+*** Sampled system activity (Mon Nov 23 01:50:41 2026 +0100) (1018.32ms elapsed) ***
+CPU Power: 1071 mW
+GPU Power: 25292 mW
+GPU Power: 25624 mW
+*** Sampled system activity (Mon Nov 23 01:50:43 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 623 mW
+GPU Power: 28565 mW
+GPU Power: 28498 mW
+*** Sampled system activity (Mon Nov 23 01:50:44 2026 +0100) (1016.43ms elapsed) ***
+CPU Power: 681 mW
+GPU Power: 26598 mW
+GPU Power: 26337 mW
+*** Sampled system activity (Mon Nov 23 01:50:45 2026 +0100) (1018.14ms elapsed) ***
+CPU Power: 637 mW
+GPU Power: 28160 mW
+GPU Power: 28450 mW
+*** Sampled system activity (Mon Nov 23 01:50:46 2026 +0100) (1018.01ms elapsed) ***
+CPU Power: 648 mW
+GPU Power: 30071 mW
+GPU Power: 29891 mW
+*** Sampled system activity (Mon Nov 23 01:50:47 2026 +0100) (1018.19ms elapsed) ***
+CPU Power: 785 mW
+GPU Power: 27371 mW
+GPU Power: 27594 mW
+*** Sampled system activity (Mon Nov 23 01:50:48 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 713 mW
+GPU Power: 30087 mW
+GPU Power: 29748 mW
+*** Sampled system activity (Mon Nov 23 01:50:49 2026 +0100) (1017.92ms elapsed) ***
+CPU Power: 45 mW
+GPU Power: 31647 mW
+GPU Power: 31890 mW
+*** Sampled system activity (Mon Nov 23 01:50:50 2026 +0100) (1018.59ms elapsed) ***
+CPU Power: 45 mW
+GPU Power: 30527 mW
+GPU Power: 30553 mW
+*** Sampled system activity (Mon Nov 23 01:50:51 2026 +0100) (1018.14ms elapsed) ***
+CPU Power: 153 mW
+GPU Power: 32299 mW
+GPU Power: 32300 mW
+*** Sampled system activity (Mon Nov 23 01:50:52 2026 +0100) (1018.28ms elapsed) ***
+CPU Power: 281 mW
+GPU Power: 31858 mW
+GPU Power: 31865 mW
+*** Sampled system activity (Mon Nov 23 01:50:53 2026 +0100) (1017.91ms elapsed) ***
+CPU Power: 737 mW
+GPU Power: 32807 mW
+GPU Power: 32529 mW
+*** Sampled system activity (Mon Nov 23 01:50:54 2026 +0100) (1017.94ms elapsed) ***
+CPU Power: 813 mW
+GPU Power: 31189 mW
+GPU Power: 31189 mW
+*** Sampled system activity (Mon Nov 23 01:50:55 2026 +0100) (1017.82ms elapsed) ***
+CPU Power: 1106 mW
+GPU Power: 21658 mW
+GPU Power: 21834 mW
+*** Sampled system activity (Mon Nov 23 01:50:56 2026 +0100) (1018.00ms elapsed) ***
+CPU Power: 806 mW
+GPU Power: 32981 mW
+GPU Power: 33093 mW
+*** Sampled system activity (Mon Nov 23 01:50:57 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 541 mW
+GPU Power: 25643 mW
+GPU Power: 25451 mW
+*** Sampled system activity (Mon Nov 23 01:50:58 2026 +0100) (1017.89ms elapsed) ***
+CPU Power: 687 mW
+GPU Power: 26021 mW
+GPU Power: 26216 mW
+*** Sampled system activity (Mon Nov 23 01:50:59 2026 +0100) (1017.83ms elapsed) ***
+CPU Power: 722 mW
+GPU Power: 28199 mW
+GPU Power: 28028 mW
+*** Sampled system activity (Mon Nov 23 01:51:00 2026 +0100) (1017.93ms elapsed) ***
+CPU Power: 687 mW
+GPU Power: 29279 mW
+GPU Power: 29159 mW
+*** Sampled system activity (Mon Nov 23 01:51:01 2026 +0100) (1017.82ms elapsed) ***
+CPU Power: 797 mW
+GPU Power: 28736 mW
+GPU Power: 28862 mW
+*** Sampled system activity (Mon Nov 23 01:51:02 2026 +0100) (1017.95ms elapsed) ***
+CPU Power: 794 mW
+GPU Power: 27885 mW
+GPU Power: 28120 mW
+*** Sampled system activity (Mon Nov 23 01:51:03 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 54 mW
+GPU Power: 32524 mW
+GPU Power: 32399 mW
+*** Sampled system activity (Mon Nov 23 01:51:04 2026 +0100) (1018.00ms elapsed) ***
+CPU Power: 609 mW
+GPU Power: 27543 mW
+GPU Power: 27327 mW
+*** Sampled system activity (Mon Nov 23 01:51:05 2026 +0100) (1018.49ms elapsed) ***
+CPU Power: 1217 mW
+GPU Power: 22870 mW
+GPU Power: 23325 mW
+*** Sampled system activity (Mon Nov 23 01:51:06 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 753 mW
+GPU Power: 34522 mW
+GPU Power: 34047 mW
+*** Sampled system activity (Mon Nov 23 01:51:07 2026 +0100) (1018.21ms elapsed) ***
+CPU Power: 677 mW
+GPU Power: 26617 mW
+GPU Power: 26679 mW
+*** Sampled system activity (Mon Nov 23 01:51:08 2026 +0100) (1018.15ms elapsed) ***
+CPU Power: 744 mW
+GPU Power: 26634 mW
+GPU Power: 26871 mW
+*** Sampled system activity (Mon Nov 23 01:51:09 2026 +0100) (1017.78ms elapsed) ***
+CPU Power: 821 mW
+GPU Power: 26652 mW
+GPU Power: 26674 mW
+*** Sampled system activity (Mon Nov 23 01:51:10 2026 +0100) (1017.75ms elapsed) ***
+CPU Power: 132 mW
+GPU Power: 32921 mW
+GPU Power: 32817 mW
+*** Sampled system activity (Mon Nov 23 01:51:11 2026 +0100) (1017.99ms elapsed) ***
+CPU Power: 43 mW
+GPU Power: 30332 mW
+GPU Power: 30352 mW
+*** Sampled system activity (Mon Nov 23 01:51:12 2026 +0100) (1017.75ms elapsed) ***
+CPU Power: 277 mW
+GPU Power: 31947 mW
+GPU Power: 32014 mW
+*** Sampled system activity (Mon Nov 23 01:51:13 2026 +0100) (1018.04ms elapsed) ***
+CPU Power: 43 mW
+GPU Power: 34482 mW
+GPU Power: 34175 mW
+*** Sampled system activity (Mon Nov 23 01:51:14 2026 +0100) (1017.74ms elapsed) ***
+CPU Power: 43 mW
+GPU Power: 33602 mW
+GPU Power: 33888 mW
+*** Sampled system activity (Mon Nov 23 01:51:15 2026 +0100) (1017.76ms elapsed) ***
+CPU Power: 441 mW
+GPU Power: 30957 mW
+GPU Power: 31011 mW
+*** Sampled system activity (Mon Nov 23 01:51:16 2026 +0100) (1017.60ms elapsed) ***
+CPU Power: 1046 mW
+GPU Power: 29792 mW
+GPU Power: 29878 mW
+*** Sampled system activity (Mon Nov 23 01:51:17 2026 +0100) (1017.80ms elapsed) ***
+CPU Power: 488 mW
+GPU Power: 34334 mW
+GPU Power: 34162 mW
+*** Sampled system activity (Mon Nov 23 01:51:18 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 44 mW
+GPU Power: 28442 mW
+GPU Power: 28421 mW
+*** Sampled system activity (Mon Nov 23 01:51:19 2026 +0100) (1016.94ms elapsed) ***
+CPU Power: 60 mW
+GPU Power: 30862 mW
+GPU Power: 30882 mW
+*** Sampled system activity (Mon Nov 23 01:51:20 2026 +0100) (1017.93ms elapsed) ***
+CPU Power: 147 mW
+GPU Power: 33109 mW
+GPU Power: 32854 mW
+*** Sampled system activity (Mon Nov 23 01:51:21 2026 +0100) (1017.92ms elapsed) ***
+CPU Power: 751 mW
+GPU Power: 29860 mW
+GPU Power: 29860 mW
+*** Sampled system activity (Mon Nov 23 01:51:22 2026 +0100) (1017.93ms elapsed) ***
+CPU Power: 618 mW
+GPU Power: 34629 mW
+GPU Power: 34961 mW
+*** Sampled system activity (Mon Nov 23 01:51:23 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 51 mW
+GPU Power: 32334 mW
+GPU Power: 32257 mW
+*** Sampled system activity (Mon Nov 23 01:51:24 2026 +0100) (1017.98ms elapsed) ***
+CPU Power: 43 mW
+GPU Power: 31371 mW
+GPU Power: 31377 mW
+*** Sampled system activity (Mon Nov 23 01:51:25 2026 +0100) (1018.04ms elapsed) ***
+CPU Power: 140 mW
+GPU Power: 32346 mW
+GPU Power: 32383 mW
+*** Sampled system activity (Mon Nov 23 01:51:26 2026 +0100) (1017.78ms elapsed) ***
+CPU Power: 340 mW
+GPU Power: 33392 mW
+GPU Power: 33387 mW
+*** Sampled system activity (Mon Nov 23 01:51:27 2026 +0100) (1017.79ms elapsed) ***
+CPU Power: 58 mW
+GPU Power: 35006 mW
+GPU Power: 34713 mW
+*** Sampled system activity (Mon Nov 23 01:51:28 2026 +0100) (1017.89ms elapsed) ***
+CPU Power: 54 mW
+GPU Power: 33145 mW
+GPU Power: 33145 mW
+*** Sampled system activity (Mon Nov 23 01:51:29 2026 +0100) (1017.82ms elapsed) ***
+CPU Power: 165 mW
+GPU Power: 33031 mW
+GPU Power: 33294 mW
+*** Sampled system activity (Mon Nov 23 01:51:30 2026 +0100) (1017.99ms elapsed) ***
+CPU Power: 157 mW
+GPU Power: 33176 mW
+GPU Power: 33023 mW
+*** Sampled system activity (Mon Nov 23 01:51:31 2026 +0100) (1017.88ms elapsed) ***
+CPU Power: 792 mW
+GPU Power: 31316 mW
+GPU Power: 31590 mW
+*** Sampled system activity (Mon Nov 23 01:51:32 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 631 mW
+GPU Power: 30390 mW
+GPU Power: 30240 mW
+*** Sampled system activity (Mon Nov 23 01:51:33 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 551 mW
+GPU Power: 31894 mW
+GPU Power: 31961 mW
+*** Sampled system activity (Mon Nov 23 01:51:34 2026 +0100) (1017.76ms elapsed) ***
+CPU Power: 902 mW
+GPU Power: 23319 mW
+GPU Power: 23018 mW
+*** Sampled system activity (Mon Nov 23 01:51:35 2026 +0100) (1017.84ms elapsed) ***
+CPU Power: 1057 mW
+GPU Power: 30632 mW
+GPU Power: 30965 mW
+*** Sampled system activity (Mon Nov 23 01:51:36 2026 +0100) (1018.19ms elapsed) ***
+CPU Power: 480 mW
+GPU Power: 27517 mW
+GPU Power: 27418 mW
+*** Sampled system activity (Mon Nov 23 01:51:37 2026 +0100) (1017.76ms elapsed) ***
+CPU Power: 553 mW
+GPU Power: 26024 mW
+GPU Power: 26069 mW
+*** Sampled system activity (Mon Nov 23 01:51:39 2026 +0100) (1017.80ms elapsed) ***
+CPU Power: 762 mW
+GPU Power: 28716 mW
+GPU Power: 28734 mW
+*** Sampled system activity (Mon Nov 23 01:51:40 2026 +0100) (1017.83ms elapsed) ***
+CPU Power: 798 mW
+GPU Power: 27988 mW
+GPU Power: 28012 mW
+*** Sampled system activity (Mon Nov 23 01:51:41 2026 +0100) (1017.81ms elapsed) ***
+CPU Power: 730 mW
+GPU Power: 29175 mW
+GPU Power: 29173 mW
+*** Sampled system activity (Mon Nov 23 01:51:42 2026 +0100) (1017.78ms elapsed) ***
+CPU Power: 773 mW
+GPU Power: 27717 mW
+GPU Power: 27399 mW
+*** Sampled system activity (Mon Nov 23 01:51:43 2026 +0100) (1017.80ms elapsed) ***
+CPU Power: 230 mW
+GPU Power: 31627 mW
+GPU Power: 31870 mW
+*** Sampled system activity (Mon Nov 23 01:51:44 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 437 mW
+GPU Power: 27624 mW
+GPU Power: 27386 mW
+*** Sampled system activity (Mon Nov 23 01:51:45 2026 +0100) (1017.80ms elapsed) ***
+CPU Power: 749 mW
+GPU Power: 29573 mW
+GPU Power: 29684 mW
+*** Sampled system activity (Mon Nov 23 01:51:46 2026 +0100) (1017.93ms elapsed) ***
+CPU Power: 660 mW
+GPU Power: 31025 mW
+GPU Power: 31194 mW
+*** Sampled system activity (Mon Nov 23 01:51:47 2026 +0100) (1018.54ms elapsed) ***
+CPU Power: 661 mW
+GPU Power: 29760 mW
+GPU Power: 29804 mW
+*** Sampled system activity (Mon Nov 23 01:51:48 2026 +0100) (1018.45ms elapsed) ***
+CPU Power: 47 mW
+GPU Power: 32053 mW
+GPU Power: 31725 mW
+*** Sampled system activity (Mon Nov 23 01:51:49 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 61 mW
+GPU Power: 31286 mW
+GPU Power: 31550 mW
+*** Sampled system activity (Mon Nov 23 01:51:50 2026 +0100) (1017.80ms elapsed) ***
+CPU Power: 159 mW
+GPU Power: 32581 mW
+GPU Power: 32609 mW
+*** Sampled system activity (Mon Nov 23 01:51:51 2026 +0100) (1018.09ms elapsed) ***
+CPU Power: 61 mW
+GPU Power: 34225 mW
+GPU Power: 34221 mW
+*** Sampled system activity (Mon Nov 23 01:51:52 2026 +0100) (1018.21ms elapsed) ***
+CPU Power: 750 mW
+GPU Power: 31222 mW
+GPU Power: 31273 mW
+*** Sampled system activity (Mon Nov 23 01:51:53 2026 +0100) (1018.00ms elapsed) ***
+CPU Power: 856 mW
+GPU Power: 29773 mW
+GPU Power: 29772 mW
+*** Sampled system activity (Mon Nov 23 01:51:54 2026 +0100) (1017.93ms elapsed) ***
+CPU Power: 714 mW
+GPU Power: 30649 mW
+GPU Power: 30312 mW
+*** Sampled system activity (Mon Nov 23 01:51:55 2026 +0100) (1017.98ms elapsed) ***
+CPU Power: 543 mW
+GPU Power: 28538 mW
+GPU Power: 28862 mW
+*** Sampled system activity (Mon Nov 23 01:51:56 2026 +0100) (1018.07ms elapsed) ***
+CPU Power: 45 mW
+GPU Power: 31066 mW
+GPU Power: 30995 mW
+*** Sampled system activity (Mon Nov 23 01:51:57 2026 +0100) (1017.92ms elapsed) ***
+CPU Power: 44 mW
+GPU Power: 31244 mW
+GPU Power: 31263 mW
+*** Sampled system activity (Mon Nov 23 01:51:58 2026 +0100) (1017.97ms elapsed) ***
+CPU Power: 134 mW
+GPU Power: 32772 mW
+GPU Power: 32764 mW
+*** Sampled system activity (Mon Nov 23 01:51:59 2026 +0100) (1018.07ms elapsed) ***
+CPU Power: 54 mW
+GPU Power: 34191 mW
+GPU Power: 34213 mW
+*** Sampled system activity (Mon Nov 23 01:52:00 2026 +0100) (1017.86ms elapsed) ***
+CPU Power: 57 mW
+GPU Power: 34187 mW
+GPU Power: 33901 mW
+*** Sampled system activity (Mon Nov 23 01:52:01 2026 +0100) (1018.00ms elapsed) ***
+CPU Power: 226 mW
+GPU Power: 33478 mW
+GPU Power: 33767 mW
+*** Sampled system activity (Mon Nov 23 01:52:02 2026 +0100) (1018.10ms elapsed) ***
+CPU Power: 72 mW
+GPU Power: 34177 mW
+GPU Power: 34169 mW
+*** Sampled system activity (Mon Nov 23 01:52:03 2026 +0100) (1018.14ms elapsed) ***
+CPU Power: 50 mW
+GPU Power: 33630 mW
+GPU Power: 33623 mW
+*** Sampled system activity (Mon Nov 23 01:52:04 2026 +0100) (1018.02ms elapsed) ***
+CPU Power: 51 mW
+GPU Power: 33785 mW
+GPU Power: 33793 mW
+*** Sampled system activity (Mon Nov 23 01:52:05 2026 +0100) (1018.01ms elapsed) ***
+CPU Power: 685 mW
+GPU Power: 30631 mW
+GPU Power: 30709 mW
+*** Sampled system activity (Mon Nov 23 01:52:06 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 804 mW
+GPU Power: 31738 mW
+GPU Power: 31377 mW
+*** Sampled system activity (Mon Nov 23 01:52:07 2026 +0100) (1017.92ms elapsed) ***
+CPU Power: 731 mW
+GPU Power: 31514 mW
+GPU Power: 31514 mW
+*** Sampled system activity (Mon Nov 23 01:52:08 2026 +0100) (1017.94ms elapsed) ***
+CPU Power: 856 mW
+GPU Power: 28392 mW
+GPU Power: 28705 mW
+*** Sampled system activity (Mon Nov 23 01:52:09 2026 +0100) (1017.97ms elapsed) ***
+CPU Power: 614 mW
+GPU Power: 28497 mW
+GPU Power: 28450 mW
+*** Sampled system activity (Mon Nov 23 01:52:10 2026 +0100) (1018.18ms elapsed) ***
+CPU Power: 837 mW
+GPU Power: 26501 mW
+GPU Power: 26541 mW
+*** Sampled system activity (Mon Nov 23 01:52:11 2026 +0100) (1017.86ms elapsed) ***
+CPU Power: 262 mW
+GPU Power: 31555 mW
+GPU Power: 31476 mW
+*** Sampled system activity (Mon Nov 23 01:52:12 2026 +0100) (1018.24ms elapsed) ***
+CPU Power: 44 mW
+GPU Power: 29701 mW
+GPU Power: 29476 mW
+*** Sampled system activity (Mon Nov 23 01:52:13 2026 +0100) (1017.98ms elapsed) ***
+CPU Power: 45 mW
+GPU Power: 32166 mW
+GPU Power: 32166 mW
+*** Sampled system activity (Mon Nov 23 01:52:14 2026 +0100) (1017.88ms elapsed) ***
+CPU Power: 143 mW
+GPU Power: 33491 mW
+GPU Power: 33746 mW
+*** Sampled system activity (Mon Nov 23 01:52:15 2026 +0100) (1018.09ms elapsed) ***
+CPU Power: 89 mW
+GPU Power: 33549 mW
+GPU Power: 33559 mW
+*** Sampled system activity (Mon Nov 23 01:52:16 2026 +0100) (1017.98ms elapsed) ***
+CPU Power: 1104 mW
+GPU Power: 28192 mW
+GPU Power: 28295 mW
+*** Sampled system activity (Mon Nov 23 01:52:17 2026 +0100) (1017.86ms elapsed) ***
+CPU Power: 725 mW
+GPU Power: 34359 mW
+GPU Power: 34356 mW
+*** Sampled system activity (Mon Nov 23 01:52:18 2026 +0100) (1017.85ms elapsed) ***
+CPU Power: 626 mW
+GPU Power: 32346 mW
+GPU Power: 32292 mW
+*** Sampled system activity (Mon Nov 23 01:52:19 2026 +0100) (1017.81ms elapsed) ***
+CPU Power: 717 mW
+GPU Power: 28845 mW
+GPU Power: 28534 mW
+*** Sampled system activity (Mon Nov 23 01:52:20 2026 +0100) (1017.88ms elapsed) ***
+CPU Power: 579 mW
+GPU Power: 29284 mW
+GPU Power: 29405 mW
+*** Sampled system activity (Mon Nov 23 01:52:21 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 766 mW
+GPU Power: 29452 mW
+GPU Power: 29452 mW
+*** Sampled system activity (Mon Nov 23 01:52:22 2026 +0100) (1018.06ms elapsed) ***
+CPU Power: 728 mW
+GPU Power: 28595 mW
+GPU Power: 28778 mW
+*** Sampled system activity (Mon Nov 23 01:52:23 2026 +0100) (1017.79ms elapsed) ***
+CPU Power: 848 mW
+GPU Power: 26537 mW
+GPU Power: 26557 mW
+*** Sampled system activity (Mon Nov 23 01:52:24 2026 +0100) (1017.69ms elapsed) ***
+CPU Power: 508 mW
+GPU Power: 30853 mW
+GPU Power: 30774 mW
+*** Sampled system activity (Mon Nov 23 01:52:25 2026 +0100) (1018.03ms elapsed) ***
+CPU Power: 545 mW
+GPU Power: 26407 mW
+GPU Power: 26161 mW
+*** Sampled system activity (Mon Nov 23 01:52:26 2026 +0100) (1017.94ms elapsed) ***
+CPU Power: 681 mW
+GPU Power: 28516 mW
+GPU Power: 28516 mW
+*** Sampled system activity (Mon Nov 23 01:52:27 2026 +0100) (1017.26ms elapsed) ***
+CPU Power: 610 mW
+GPU Power: 31952 mW
+GPU Power: 32241 mW
+*** Sampled system activity (Mon Nov 23 01:52:28 2026 +0100) (1018.36ms elapsed) ***
+CPU Power: 269 mW
+GPU Power: 27444 mW
+GPU Power: 27251 mW
+*** Sampled system activity (Mon Nov 23 01:52:29 2026 +0100) (1017.91ms elapsed) ***
+CPU Power: 785 mW
+GPU Power: 26268 mW
+GPU Power: 26321 mW
+*** Sampled system activity (Mon Nov 23 01:52:30 2026 +0100) (1017.83ms elapsed) ***
+CPU Power: 1230 mW
+GPU Power: 25196 mW
+GPU Power: 25211 mW
+*** Sampled system activity (Mon Nov 23 01:52:31 2026 +0100) (1017.95ms elapsed) ***
+CPU Power: 1103 mW
+GPU Power: 26974 mW
+GPU Power: 26818 mW
+*** Sampled system activity (Mon Nov 23 01:52:32 2026 +0100) (1017.94ms elapsed) ***
+CPU Power: 737 mW
+GPU Power: 25490 mW
+GPU Power: 25483 mW
+*** Sampled system activity (Mon Nov 23 01:52:33 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 760 mW
+GPU Power: 25549 mW
+GPU Power: 25549 mW
+*** Sampled system activity (Mon Nov 23 01:52:34 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 42 mW
+GPU Power: 30146 mW
+GPU Power: 30388 mW
+*** Sampled system activity (Mon Nov 23 01:52:36 2026 +0100) (1017.74ms elapsed) ***
+CPU Power: 47 mW
+GPU Power: 30572 mW
+GPU Power: 30590 mW
+*** Sampled system activity (Mon Nov 23 01:52:37 2026 +0100) (1017.83ms elapsed) ***
+CPU Power: 141 mW
+GPU Power: 32189 mW
+GPU Power: 32224 mW
+*** Sampled system activity (Mon Nov 23 01:52:38 2026 +0100) (1017.94ms elapsed) ***
+CPU Power: 368 mW
+GPU Power: 31857 mW
+GPU Power: 31906 mW
+*** Sampled system activity (Mon Nov 23 01:52:39 2026 +0100) (1017.67ms elapsed) ***
+CPU Power: 775 mW
+GPU Power: 32524 mW
+GPU Power: 32306 mW
+*** Sampled system activity (Mon Nov 23 01:52:40 2026 +0100) (1017.83ms elapsed) ***
+CPU Power: 732 mW
+GPU Power: 28682 mW
+GPU Power: 28559 mW
+*** Sampled system activity (Mon Nov 23 01:52:41 2026 +0100) (1017.97ms elapsed) ***
+CPU Power: 720 mW
+GPU Power: 30206 mW
+GPU Power: 30206 mW
+*** Sampled system activity (Mon Nov 23 01:52:42 2026 +0100) (1017.89ms elapsed) ***
+CPU Power: 1262 mW
+GPU Power: 20702 mW
+GPU Power: 21195 mW
+*** Sampled system activity (Mon Nov 23 01:52:43 2026 +0100) (1018.10ms elapsed) ***
+CPU Power: 304 mW
+GPU Power: 31405 mW
+GPU Power: 30996 mW
+*** Sampled system activity (Mon Nov 23 01:52:44 2026 +0100) (1017.90ms elapsed) ***
+CPU Power: 705 mW
+GPU Power: 25131 mW
+GPU Power: 25336 mW
+*** Sampled system activity (Mon Nov 23 01:52:45 2026 +0100) (1017.88ms elapsed) ***
+CPU Power: 257 mW
+GPU Power: 30775 mW
+GPU Power: 30734 mW
+*** Sampled system activity (Mon Nov 23 01:52:46 2026 +0100) (1018.05ms elapsed) ***
+CPU Power: 549 mW
+GPU Power: 27663 mW
+GPU Power: 27730 mW
+*** Sampled system activity (Mon Nov 23 01:52:47 2026 +0100) (1017.66ms elapsed) ***
+CPU Power: 757 mW
+GPU Power: 30258 mW
+GPU Power: 29938 mW
+*** Sampled system activity (Mon Nov 23 01:52:48 2026 +0100) (1017.76ms elapsed) ***
+CPU Power: 816 mW
+GPU Power: 30521 mW
+GPU Power: 30521 mW
+*** Sampled system activity (Mon Nov 23 01:52:49 2026 +0100) (1017.91ms elapsed) ***
+CPU Power: 741 mW
+GPU Power: 29298 mW
+GPU Power: 29577 mW
+*** Sampled system activity (Mon Nov 23 01:52:50 2026 +0100) (1017.89ms elapsed) ***
+CPU Power: 633 mW
+GPU Power: 28632 mW
+GPU Power: 28642 mW
+*** Sampled system activity (Mon Nov 23 01:52:51 2026 +0100) (1017.79ms elapsed) ***
+CPU Power: 222 mW
+GPU Power: 31435 mW
+GPU Power: 31391 mW
+*** Sampled system activity (Mon Nov 23 01:52:52 2026 +0100) (1017.95ms elapsed) ***
+CPU Power: 43 mW
+GPU Power: 30281 mW
+GPU Power: 30304 mW
+*** Sampled system activity (Mon Nov 23 01:52:53 2026 +0100) (1017.75ms elapsed) ***
+CPU Power: 121 mW
+GPU Power: 31725 mW
+GPU Power: 31561 mW
+*** Sampled system activity (Mon Nov 23 01:52:54 2026 +0100) (1018.17ms elapsed) ***
+CPU Power: 697 mW
+GPU Power: 32205 mW
+GPU Power: 32102 mW
+*** Sampled system activity (Mon Nov 23 01:52:55 2026 +0100) (1017.72ms elapsed) ***
+CPU Power: 164 mW
+GPU Power: 32045 mW
+GPU Power: 32045 mW
+*** Sampled system activity (Mon Nov 23 01:52:56 2026 +0100) (1017.87ms elapsed) ***
+CPU Power: 587 mW
+GPU Power: 32229 mW
+GPU Power: 32528 mW
+*** Sampled system activity (Mon Nov 23 01:52:57 2026 +0100) (1018.00ms elapsed) ***
+CPU Power: 229 mW
+GPU Power: 30130 mW
+GPU Power: 30088 mW

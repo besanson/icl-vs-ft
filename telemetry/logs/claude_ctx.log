@@ -1717,3 +1717,5 @@ mode=strict max_tokens=128 model=claude-sonnet-5-5 records=225 done=0 pending=22
 }
 [2026-11-22 09:33:20] end sonnet-4k-sub-rep2 exit=0: {"ts": "2026-11-22T08:33:20.316943+00:00", "step": "eval", "evaluator": "eval_claude", "name": "sonnet-4k-sub-rep2", "git_commit": "6f2fe28-dirty", "anthropic_s
 [2026-11-22 09:33:20] waiting 6 min for the 4k cache entry to expire before restarting the sweep
+[2026-11-22 09:39:20] cache sweep restarted pid 26931
+[2026-11-22 09:39:20] done

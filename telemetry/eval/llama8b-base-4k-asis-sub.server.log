@@ -1,0 +1,1667 @@
+/Users/besanson/icl-vs-ft/.venv/lib/python3.12/site-packages/mlx_lm/server.py:1894: UserWarning: mlx_lm.server is not recommended for production as it only implements basic security checks.
+  warnings.warn(
+2026-11-23 04:20:33,850 - INFO - Starting httpd at 127.0.0.1 on port 61116...
+2026-11-23 04:20:34,053 - INFO - HTTP Request: GET https://huggingface.co/api/models/mlx-community/Meta-Llama-3.1-8B-Instruct-bf16/revision/main "HTTP/1.1 200 OK"
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1693.68it/s]
+127.0.0.1 - - [23/Nov/2026 04:20:34] "GET /health HTTP/1.1" 200 -
+2026-11-23 04:20:36,848 - INFO - Prompt Cache: 0 sequences, 0.00 GB
+2026-11-23 04:20:36,848 - INFO - - assistant: 0 sequences, 0.00 GB
+2026-11-23 04:20:36,848 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:20:36,848 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:20:36] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:20:36,950 - INFO - Prompt processing progress: 35/36
+2026-11-23 04:20:36,986 - INFO - Prompt processing progress: 36/36
+2026-11-23 04:20:37,033 - INFO - Prompt Cache: 1 sequences, 0.00 GB
+2026-11-23 04:20:37,033 - INFO - - assistant: 1 sequences, 0.00 GB
+2026-11-23 04:20:37,033 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:20:37,033 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:20:37] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:20:39,134 - INFO - Prompt processing progress: 2048/3975
+2026-11-23 04:20:41,276 - INFO - Prompt processing progress: 3969/3975
+2026-11-23 04:20:41,317 - INFO - Prompt processing progress: 3974/3975
+2026-11-23 04:20:41,356 - INFO - Prompt processing progress: 3975/3975
+2026-11-23 04:20:43,443 - INFO - Prompt Cache: 2 sequences, 0.53 GB
+2026-11-23 04:20:43,443 - INFO - - assistant: 2 sequences, 0.53 GB
+2026-11-23 04:20:43,443 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:20:43,443 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:20:43] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:20:43,597 - INFO - Prompt processing progress: 48/145
+2026-11-23 04:20:43,762 - INFO - Prompt processing progress: 144/145
+2026-11-23 04:20:43,808 - INFO - Prompt processing progress: 145/145
+2026-11-23 04:20:44,452 - INFO - Prompt Cache: 3 sequences, 1.07 GB
+2026-11-23 04:20:44,452 - INFO - - assistant: 3 sequences, 1.07 GB
+2026-11-23 04:20:44,452 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:20:44,452 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:20:44] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:20:44,555 - INFO - Prompt processing progress: 19/79
+2026-11-23 04:20:44,658 - INFO - Prompt processing progress: 78/79
+2026-11-23 04:20:44,698 - INFO - Prompt processing progress: 79/79
+2026-11-23 04:20:51,356 - INFO - Prompt Cache: 4 sequences, 1.63 GB
+2026-11-23 04:20:51,356 - INFO - - assistant: 4 sequences, 1.63 GB
+2026-11-23 04:20:51,356 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:20:51,356 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:20:51] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:20:51,521 - INFO - Prompt processing progress: 85/178
+2026-11-23 04:20:51,681 - INFO - Prompt processing progress: 177/178
+2026-11-23 04:20:51,720 - INFO - Prompt processing progress: 178/178
+2026-11-23 04:21:05,001 - INFO - Prompt Cache: 5 sequences, 2.23 GB
+2026-11-23 04:21:05,001 - INFO - - assistant: 5 sequences, 2.23 GB
+2026-11-23 04:21:05,001 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:21:05,001 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:21:05] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:21:05,102 - INFO - Prompt processing progress: 21/156
+2026-11-23 04:21:05,363 - INFO - Prompt processing progress: 155/156
+2026-11-23 04:21:05,403 - INFO - Prompt processing progress: 156/156
+2026-11-23 04:21:12,624 - INFO - Prompt Cache: 6 sequences, 2.80 GB
+2026-11-23 04:21:12,624 - INFO - - assistant: 6 sequences, 2.80 GB
+2026-11-23 04:21:12,624 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:21:12,624 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:21:12] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:21:12,770 - INFO - Prompt processing progress: 38/125
+2026-11-23 04:21:13,017 - INFO - Prompt processing progress: 124/125
+2026-11-23 04:21:13,059 - INFO - Prompt processing progress: 125/125
+2026-11-23 04:21:21,623 - INFO - Prompt Cache: 7 sequences, 3.37 GB
+2026-11-23 04:21:21,623 - INFO - - assistant: 7 sequences, 3.37 GB
+2026-11-23 04:21:21,623 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:21:21,623 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:21:21] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:21:21,860 - INFO - Prompt processing progress: 96/97
+2026-11-23 04:21:21,901 - INFO - Prompt processing progress: 97/97
+2026-11-23 04:21:25,978 - INFO - Prompt Cache: 8 sequences, 3.93 GB
+2026-11-23 04:21:25,978 - INFO - - assistant: 8 sequences, 3.93 GB
+2026-11-23 04:21:25,978 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:21:25,978 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:21:25] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:21:26,224 - INFO - Prompt processing progress: 109/110
+2026-11-23 04:21:26,266 - INFO - Prompt processing progress: 110/110
+2026-11-23 04:21:36,787 - INFO - Prompt Cache: 9 sequences, 4.51 GB
+2026-11-23 04:21:36,787 - INFO - - assistant: 9 sequences, 4.51 GB
+2026-11-23 04:21:36,787 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:21:36,787 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:21:36] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:21:36,933 - INFO - Prompt processing progress: 56/177
+2026-11-23 04:21:37,182 - INFO - Prompt processing progress: 176/177
+2026-11-23 04:21:37,223 - INFO - Prompt processing progress: 177/177
+2026-11-23 04:21:42,544 - INFO - Prompt Cache: 10 sequences, 5.08 GB
+2026-11-23 04:21:42,544 - INFO - - assistant: 10 sequences, 5.08 GB
+2026-11-23 04:21:42,544 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:21:42,544 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:21:42] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:21:42,664 - INFO - Prompt processing progress: 22/143
+2026-11-23 04:21:42,912 - INFO - Prompt processing progress: 142/143
+2026-11-23 04:21:42,952 - INFO - Prompt processing progress: 143/143
+2026-11-23 04:21:48,727 - INFO - Prompt Cache: 10 sequences, 5.64 GB
+2026-11-23 04:21:48,727 - INFO - - assistant: 10 sequences, 5.64 GB
+2026-11-23 04:21:48,727 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:21:48,727 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:21:48] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:21:49,086 - INFO - Prompt processing progress: 166/167
+2026-11-23 04:21:49,126 - INFO - Prompt processing progress: 167/167
+2026-11-23 04:22:00,432 - INFO - Prompt Cache: 10 sequences, 5.70 GB
+2026-11-23 04:22:00,432 - INFO - - assistant: 10 sequences, 5.70 GB
+2026-11-23 04:22:00,432 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:22:00,432 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:22:00] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:22:00,754 - INFO - Prompt processing progress: 130/131
+2026-11-23 04:22:00,795 - INFO - Prompt processing progress: 131/131
+2026-11-23 04:22:18,364 - INFO - Prompt Cache: 10 sequences, 5.77 GB
+2026-11-23 04:22:18,364 - INFO - - assistant: 10 sequences, 5.77 GB
+2026-11-23 04:22:18,364 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:22:18,364 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:22:18] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:22:18,499 - INFO - Prompt processing progress: 39/151
+2026-11-23 04:22:18,728 - INFO - Prompt processing progress: 150/151
+2026-11-23 04:22:18,767 - INFO - Prompt processing progress: 151/151
+2026-11-23 04:22:24,748 - INFO - Prompt Cache: 10 sequences, 5.78 GB
+2026-11-23 04:22:24,748 - INFO - - assistant: 10 sequences, 5.78 GB
+2026-11-23 04:22:24,748 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:22:24,748 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:22:24] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:22:24,982 - INFO - Prompt processing progress: 107/108
+2026-11-23 04:22:25,023 - INFO - Prompt processing progress: 108/108
+2026-11-23 04:22:33,997 - INFO - Prompt Cache: 10 sequences, 5.76 GB
+2026-11-23 04:22:33,997 - INFO - - assistant: 10 sequences, 5.76 GB
+2026-11-23 04:22:33,997 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:22:33,997 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:22:33] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:22:34,307 - INFO - Prompt processing progress: 144/145
+2026-11-23 04:22:34,348 - INFO - Prompt processing progress: 145/145
+2026-11-23 04:22:35,459 - INFO - Prompt Cache: 10 sequences, 5.74 GB
+2026-11-23 04:22:35,459 - INFO - - assistant: 10 sequences, 5.74 GB
+2026-11-23 04:22:35,459 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:22:35,459 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:22:35] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:22:35,736 - INFO - Prompt processing progress: 136/137
+2026-11-23 04:22:35,777 - INFO - Prompt processing progress: 137/137
+2026-11-23 04:22:41,469 - INFO - Prompt Cache: 10 sequences, 5.74 GB
+2026-11-23 04:22:41,469 - INFO - - assistant: 10 sequences, 5.74 GB
+2026-11-23 04:22:41,469 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:22:41,469 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:22:41] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:22:41,706 - INFO - Prompt processing progress: 117/118
+2026-11-23 04:22:41,746 - INFO - Prompt processing progress: 118/118
+2026-11-23 04:22:42,432 - INFO - Prompt Cache: 10 sequences, 5.73 GB
+2026-11-23 04:22:42,432 - INFO - - assistant: 10 sequences, 5.73 GB
+2026-11-23 04:22:42,432 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:22:42,433 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:22:42] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:22:42,655 - INFO - Prompt processing progress: 107/108
+2026-11-23 04:22:42,696 - INFO - Prompt processing progress: 108/108
+2026-11-23 04:22:58,601 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:22:58,601 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:22:58,601 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:22:58,601 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:22:58] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:22:58,792 - INFO - Prompt processing progress: 93/94
+2026-11-23 04:22:58,832 - INFO - Prompt processing progress: 94/94
+2026-11-23 04:23:05,300 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:23:05,300 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:23:05,300 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:23:05,300 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:23:05] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:23:05,599 - INFO - Prompt processing progress: 161/162
+2026-11-23 04:23:05,639 - INFO - Prompt processing progress: 162/162
+2026-11-23 04:23:10,191 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:23:10,191 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:23:10,191 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:23:10,191 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:23:10] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:23:10,387 - INFO - Prompt processing progress: 85/86
+2026-11-23 04:23:10,428 - INFO - Prompt processing progress: 86/86
+2026-11-23 04:23:15,756 - INFO - Prompt Cache: 10 sequences, 5.72 GB
+2026-11-23 04:23:15,756 - INFO - - assistant: 10 sequences, 5.72 GB
+2026-11-23 04:23:15,756 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:23:15,756 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:23:15] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:23:15,870 - INFO - Prompt processing progress: 19/161
+2026-11-23 04:23:16,156 - INFO - Prompt processing progress: 160/161
+2026-11-23 04:23:16,195 - INFO - Prompt processing progress: 161/161
+2026-11-23 04:23:21,525 - INFO - Prompt Cache: 10 sequences, 5.67 GB
+2026-11-23 04:23:21,525 - INFO - - assistant: 10 sequences, 5.67 GB
+2026-11-23 04:23:21,525 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:23:21,525 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:23:21] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:23:21,739 - INFO - Prompt processing progress: 100/101
+2026-11-23 04:23:21,780 - INFO - Prompt processing progress: 101/101
+2026-11-23 04:23:38,984 - INFO - Prompt Cache: 10 sequences, 5.71 GB
+2026-11-23 04:23:38,984 - INFO - - assistant: 10 sequences, 5.71 GB
+2026-11-23 04:23:38,984 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:23:38,984 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:23:38] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:23:39,194 - INFO - Prompt processing progress: 109/110
+2026-11-23 04:23:39,235 - INFO - Prompt processing progress: 110/110
+2026-11-23 04:23:40,382 - INFO - Prompt Cache: 10 sequences, 5.67 GB
+2026-11-23 04:23:40,382 - INFO - - assistant: 10 sequences, 5.67 GB
+2026-11-23 04:23:40,382 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:23:40,382 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:23:40] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:23:43,237 - INFO - Prompt processing progress: 2048/2411
+2026-11-23 04:23:43,762 - INFO - Prompt processing progress: 2410/2411
+2026-11-23 04:23:43,805 - INFO - Prompt processing progress: 2411/2411
+2026-11-23 04:23:49,327 - INFO - Prompt Cache: 10 sequences, 5.99 GB
+2026-11-23 04:23:49,327 - INFO - - assistant: 10 sequences, 5.99 GB
+2026-11-23 04:23:49,327 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:23:49,327 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:23:49] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:23:49,509 - INFO - Prompt processing progress: 85/589
+2026-11-23 04:23:50,176 - INFO - Prompt processing progress: 588/589
+2026-11-23 04:23:50,217 - INFO - Prompt processing progress: 589/589
+2026-11-23 04:24:02,785 - INFO - Prompt Cache: 10 sequences, 6.06 GB
+2026-11-23 04:24:02,785 - INFO - - assistant: 10 sequences, 6.06 GB
+2026-11-23 04:24:02,785 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:24:02,785 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:24:02] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:24:02,893 - INFO - Prompt processing progress: 18/358
+2026-11-23 04:24:03,443 - INFO - Prompt processing progress: 357/358
+2026-11-23 04:24:03,484 - INFO - Prompt processing progress: 358/358
+2026-11-23 04:24:08,841 - INFO - Prompt Cache: 10 sequences, 6.11 GB
+2026-11-23 04:24:08,841 - INFO - - assistant: 10 sequences, 6.11 GB
+2026-11-23 04:24:08,841 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:24:08,841 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:24:08] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:24:09,021 - INFO - Prompt processing progress: 94/95
+2026-11-23 04:24:09,062 - INFO - Prompt processing progress: 95/95
+2026-11-23 04:24:15,285 - INFO - Prompt Cache: 10 sequences, 6.07 GB
+2026-11-23 04:24:15,285 - INFO - - assistant: 10 sequences, 6.07 GB
+2026-11-23 04:24:15,285 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:24:15,285 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:24:15] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:24:15,507 - INFO - Prompt processing progress: 125/126
+2026-11-23 04:24:15,547 - INFO - Prompt processing progress: 126/126
+2026-11-23 04:24:16,090 - INFO - Prompt Cache: 10 sequences, 6.05 GB
+2026-11-23 04:24:16,090 - INFO - - assistant: 10 sequences, 6.05 GB
+2026-11-23 04:24:16,090 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:24:16,090 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:24:16] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:24:16,467 - INFO - Prompt processing progress: 215/216
+2026-11-23 04:24:16,509 - INFO - Prompt processing progress: 216/216
+2026-11-23 04:24:31,844 - INFO - Prompt Cache: 10 sequences, 6.10 GB
+2026-11-23 04:24:31,844 - INFO - - assistant: 10 sequences, 6.10 GB
+2026-11-23 04:24:31,844 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:24:31,844 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:24:31] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:24:31,968 - INFO - Prompt processing progress: 38/136
+2026-11-23 04:24:32,163 - INFO - Prompt processing progress: 135/136
+2026-11-23 04:24:32,203 - INFO - Prompt processing progress: 136/136
+2026-11-23 04:24:32,818 - INFO - Prompt Cache: 10 sequences, 6.08 GB
+2026-11-23 04:24:32,818 - INFO - - assistant: 10 sequences, 6.08 GB
+2026-11-23 04:24:32,818 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:24:32,818 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:24:32] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:24:32,936 - INFO - Prompt processing progress: 39/115
+2026-11-23 04:24:33,115 - INFO - Prompt processing progress: 114/115
+2026-11-23 04:24:33,155 - INFO - Prompt processing progress: 115/115
+2026-11-23 04:24:34,369 - INFO - Prompt Cache: 10 sequences, 6.06 GB
+2026-11-23 04:24:34,369 - INFO - - assistant: 10 sequences, 6.06 GB
+2026-11-23 04:24:34,369 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:24:34,369 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:24:34] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:24:34,546 - INFO - Prompt processing progress: 74/75
+2026-11-23 04:24:34,587 - INFO - Prompt processing progress: 75/75
+2026-11-23 04:24:34,880 - INFO - Prompt Cache: 10 sequences, 6.00 GB
+2026-11-23 04:24:34,880 - INFO - - assistant: 10 sequences, 6.00 GB
+2026-11-23 04:24:34,880 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:24:34,880 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:24:34] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:24:35,002 - INFO - Prompt processing progress: 56/137
+2026-11-23 04:24:35,173 - INFO - Prompt processing progress: 136/137
+2026-11-23 04:24:35,213 - INFO - Prompt processing progress: 137/137
+2026-11-23 04:24:40,972 - INFO - Prompt Cache: 10 sequences, 6.02 GB
+2026-11-23 04:24:40,972 - INFO - - assistant: 10 sequences, 6.02 GB
+2026-11-23 04:24:40,972 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:24:40,972 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:24:40] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:24:41,171 - INFO - Prompt processing progress: 102/103
+2026-11-23 04:24:41,211 - INFO - Prompt processing progress: 103/103
+2026-11-23 04:24:47,643 - INFO - Prompt Cache: 10 sequences, 5.73 GB
+2026-11-23 04:24:47,643 - INFO - - assistant: 10 sequences, 5.73 GB
+2026-11-23 04:24:47,643 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:24:47,643 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:24:47] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:24:47,756 - INFO - Prompt processing progress: 22/155
+2026-11-23 04:24:48,025 - INFO - Prompt processing progress: 154/155
+2026-11-23 04:24:48,065 - INFO - Prompt processing progress: 155/155
+2026-11-23 04:24:55,956 - INFO - Prompt Cache: 10 sequences, 5.65 GB
+2026-11-23 04:24:55,956 - INFO - - assistant: 10 sequences, 5.65 GB
+2026-11-23 04:24:55,956 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:24:55,956 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:24:55] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:24:56,142 - INFO - Prompt processing progress: 85/86
+2026-11-23 04:24:56,182 - INFO - Prompt processing progress: 86/86
+2026-11-23 04:25:01,475 - INFO - Prompt Cache: 10 sequences, 5.62 GB
+2026-11-23 04:25:01,476 - INFO - - assistant: 10 sequences, 5.62 GB
+2026-11-23 04:25:01,476 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:25:01,476 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:25:01] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:25:01,672 - INFO - Prompt processing progress: 116/117
+2026-11-23 04:25:01,713 - INFO - Prompt processing progress: 117/117
+2026-11-23 04:25:14,060 - INFO - Prompt Cache: 10 sequences, 5.64 GB
+2026-11-23 04:25:14,060 - INFO - - assistant: 10 sequences, 5.64 GB
+2026-11-23 04:25:14,060 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:25:14,060 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:25:14] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:25:14,248 - INFO - Prompt processing progress: 73/74
+2026-11-23 04:25:14,288 - INFO - Prompt processing progress: 74/74
+2026-11-23 04:25:14,937 - INFO - Prompt Cache: 10 sequences, 5.64 GB
+2026-11-23 04:25:14,937 - INFO - - assistant: 10 sequences, 5.64 GB
+2026-11-23 04:25:14,937 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:25:14,937 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:25:14] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:25:15,139 - INFO - Prompt processing progress: 105/106
+2026-11-23 04:25:15,179 - INFO - Prompt processing progress: 106/106
+2026-11-23 04:25:33,397 - INFO - Prompt Cache: 10 sequences, 5.64 GB
+2026-11-23 04:25:33,397 - INFO - - assistant: 10 sequences, 5.64 GB
+2026-11-23 04:25:33,397 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:25:33,397 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:25:33] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:25:33,505 - INFO - Prompt processing progress: 18/132
+2026-11-23 04:25:33,697 - INFO - Prompt processing progress: 131/132
+2026-11-23 04:25:33,735 - INFO - Prompt processing progress: 132/132
+2026-11-23 04:25:34,458 - INFO - Prompt Cache: 10 sequences, 5.64 GB
+2026-11-23 04:25:34,458 - INFO - - assistant: 10 sequences, 5.64 GB
+2026-11-23 04:25:34,458 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:25:34,458 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:25:34] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:25:34,633 - INFO - Prompt processing progress: 69/70
+2026-11-23 04:25:34,673 - INFO - Prompt processing progress: 70/70
+2026-11-23 04:25:51,713 - INFO - Prompt Cache: 10 sequences, 5.70 GB
+2026-11-23 04:25:51,713 - INFO - - assistant: 10 sequences, 5.70 GB
+2026-11-23 04:25:51,713 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:25:51,713 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:25:51] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:25:51,910 - INFO - Prompt processing progress: 91/92
+2026-11-23 04:25:51,950 - INFO - Prompt processing progress: 92/92
+2026-11-23 04:25:57,071 - INFO - Prompt Cache: 10 sequences, 5.72 GB
+2026-11-23 04:25:57,071 - INFO - - assistant: 10 sequences, 5.72 GB
+2026-11-23 04:25:57,071 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:25:57,071 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:25:57] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:25:57,194 - INFO - Prompt processing progress: 60/61
+2026-11-23 04:25:57,234 - INFO - Prompt processing progress: 61/61
+2026-11-23 04:26:09,469 - INFO - Prompt Cache: 10 sequences, 5.74 GB
+2026-11-23 04:26:09,469 - INFO - - assistant: 10 sequences, 5.74 GB
+2026-11-23 04:26:09,469 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:26:09,469 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:26:09] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:26:09,580 - INFO - Prompt processing progress: 19/194
+2026-11-23 04:26:09,862 - INFO - Prompt processing progress: 193/194
+2026-11-23 04:26:09,901 - INFO - Prompt processing progress: 194/194
+2026-11-23 04:26:16,872 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:26:16,872 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:26:16,872 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:26:16,872 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:26:16] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:26:16,975 - INFO - Prompt processing progress: 21/129
+2026-11-23 04:26:17,170 - INFO - Prompt processing progress: 128/129
+2026-11-23 04:26:17,209 - INFO - Prompt processing progress: 129/129
+2026-11-23 04:26:35,429 - INFO - Prompt Cache: 10 sequences, 5.78 GB
+2026-11-23 04:26:35,429 - INFO - - assistant: 10 sequences, 5.78 GB
+2026-11-23 04:26:35,429 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:26:35,429 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:26:35] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:26:35,603 - INFO - Prompt processing progress: 85/223
+2026-11-23 04:26:35,876 - INFO - Prompt processing progress: 222/223
+2026-11-23 04:26:35,915 - INFO - Prompt processing progress: 223/223
+2026-11-23 04:26:43,096 - INFO - Prompt Cache: 10 sequences, 5.80 GB
+2026-11-23 04:26:43,096 - INFO - - assistant: 10 sequences, 5.80 GB
+2026-11-23 04:26:43,096 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:26:43,096 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:26:43] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:26:43,373 - INFO - Prompt processing progress: 156/157
+2026-11-23 04:26:43,414 - INFO - Prompt processing progress: 157/157
+2026-11-23 04:26:44,136 - INFO - Prompt Cache: 10 sequences, 5.77 GB
+2026-11-23 04:26:44,136 - INFO - - assistant: 10 sequences, 5.77 GB
+2026-11-23 04:26:44,136 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:26:44,136 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:26:44] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:26:44,318 - INFO - Prompt processing progress: 74/75
+2026-11-23 04:26:44,359 - INFO - Prompt processing progress: 75/75
+2026-11-23 04:26:49,756 - INFO - Prompt Cache: 10 sequences, 5.79 GB
+2026-11-23 04:26:49,756 - INFO - - assistant: 10 sequences, 5.79 GB
+2026-11-23 04:26:49,756 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:26:49,756 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:26:49] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:26:49,956 - INFO - Prompt processing progress: 98/99
+2026-11-23 04:26:49,997 - INFO - Prompt processing progress: 99/99
+2026-11-23 04:26:56,446 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:26:56,446 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:26:56,446 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:26:56,446 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:26:56] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:26:56,652 - INFO - Prompt processing progress: 115/116
+2026-11-23 04:26:56,692 - INFO - Prompt processing progress: 116/116
+2026-11-23 04:27:01,492 - INFO - Prompt Cache: 10 sequences, 5.77 GB
+2026-11-23 04:27:01,492 - INFO - - assistant: 10 sequences, 5.77 GB
+2026-11-23 04:27:01,492 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:27:01,492 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:27:01] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:27:01,762 - INFO - Prompt processing progress: 159/160
+2026-11-23 04:27:01,802 - INFO - Prompt processing progress: 160/160
+2026-11-23 04:27:08,956 - INFO - Prompt Cache: 10 sequences, 5.74 GB
+2026-11-23 04:27:08,956 - INFO - - assistant: 10 sequences, 5.74 GB
+2026-11-23 04:27:08,956 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:27:08,956 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:27:08] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:27:09,148 - INFO - Prompt processing progress: 126/127
+2026-11-23 04:27:09,187 - INFO - Prompt processing progress: 127/127
+2026-11-23 04:27:25,698 - INFO - Prompt Cache: 10 sequences, 5.78 GB
+2026-11-23 04:27:25,698 - INFO - - assistant: 10 sequences, 5.78 GB
+2026-11-23 04:27:25,698 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:27:25,698 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:27:25] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:27:26,073 - INFO - Prompt processing progress: 250/251
+2026-11-23 04:27:26,113 - INFO - Prompt processing progress: 251/251
+2026-11-23 04:27:35,076 - INFO - Prompt Cache: 10 sequences, 5.79 GB
+2026-11-23 04:27:35,076 - INFO - - assistant: 10 sequences, 5.79 GB
+2026-11-23 04:27:35,076 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:27:35,076 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:27:35] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:27:35,195 - INFO - Prompt processing progress: 38/231
+2026-11-23 04:27:35,490 - INFO - Prompt processing progress: 230/231
+2026-11-23 04:27:35,529 - INFO - Prompt processing progress: 231/231
+2026-11-23 04:27:44,994 - INFO - Prompt Cache: 10 sequences, 5.80 GB
+2026-11-23 04:27:44,994 - INFO - - assistant: 10 sequences, 5.80 GB
+2026-11-23 04:27:44,994 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:27:44,994 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:27:44] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:27:45,099 - INFO - Prompt processing progress: 19/120
+2026-11-23 04:27:45,295 - INFO - Prompt processing progress: 119/120
+2026-11-23 04:27:45,334 - INFO - Prompt processing progress: 120/120
+2026-11-23 04:27:51,093 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:27:51,093 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:27:51,093 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:27:51,093 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:27:51] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:27:51,365 - INFO - Prompt processing progress: 139/140
+2026-11-23 04:27:51,406 - INFO - Prompt processing progress: 140/140
+2026-11-23 04:27:58,242 - INFO - Prompt Cache: 10 sequences, 5.74 GB
+2026-11-23 04:27:58,242 - INFO - - assistant: 10 sequences, 5.74 GB
+2026-11-23 04:27:58,242 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:27:58,242 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:27:58] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:27:58,446 - INFO - Prompt processing progress: 104/105
+2026-11-23 04:27:58,486 - INFO - Prompt processing progress: 105/105
+2026-11-23 04:28:12,930 - INFO - Prompt Cache: 10 sequences, 5.78 GB
+2026-11-23 04:28:12,930 - INFO - - assistant: 10 sequences, 5.78 GB
+2026-11-23 04:28:12,930 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:28:12,930 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:28:12] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:28:13,133 - INFO - Prompt processing progress: 126/127
+2026-11-23 04:28:13,174 - INFO - Prompt processing progress: 127/127
+2026-11-23 04:28:25,477 - INFO - Prompt Cache: 10 sequences, 5.81 GB
+2026-11-23 04:28:25,477 - INFO - - assistant: 10 sequences, 5.81 GB
+2026-11-23 04:28:25,477 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:28:25,477 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:28:25] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:28:25,655 - INFO - Prompt processing progress: 85/86
+2026-11-23 04:28:25,696 - INFO - Prompt processing progress: 86/86
+2026-11-23 04:28:31,311 - INFO - Prompt Cache: 10 sequences, 5.80 GB
+2026-11-23 04:28:31,311 - INFO - - assistant: 10 sequences, 5.80 GB
+2026-11-23 04:28:31,311 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:28:31,311 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:28:31] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:28:31,487 - INFO - Prompt processing progress: 82/83
+2026-11-23 04:28:31,528 - INFO - Prompt processing progress: 83/83
+2026-11-23 04:28:41,022 - INFO - Prompt Cache: 10 sequences, 5.81 GB
+2026-11-23 04:28:41,022 - INFO - - assistant: 10 sequences, 5.81 GB
+2026-11-23 04:28:41,022 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:28:41,022 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:28:41] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:28:41,225 - INFO - Prompt processing progress: 115/116
+2026-11-23 04:28:41,266 - INFO - Prompt processing progress: 116/116
+2026-11-23 04:28:48,661 - INFO - Prompt Cache: 10 sequences, 5.80 GB
+2026-11-23 04:28:48,661 - INFO - - assistant: 10 sequences, 5.80 GB
+2026-11-23 04:28:48,661 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:28:48,661 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:28:48] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:28:48,845 - INFO - Prompt processing progress: 87/88
+2026-11-23 04:28:48,886 - INFO - Prompt processing progress: 88/88
+2026-11-23 04:28:54,608 - INFO - Prompt Cache: 10 sequences, 5.76 GB
+2026-11-23 04:28:54,608 - INFO - - assistant: 10 sequences, 5.76 GB
+2026-11-23 04:28:54,608 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:28:54,608 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:28:54] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:28:54,806 - INFO - Prompt processing progress: 110/111
+2026-11-23 04:28:54,846 - INFO - Prompt processing progress: 111/111
+2026-11-23 04:29:01,254 - INFO - Prompt Cache: 10 sequences, 5.73 GB
+2026-11-23 04:29:01,254 - INFO - - assistant: 10 sequences, 5.73 GB
+2026-11-23 04:29:01,254 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:29:01,254 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:29:01] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:29:01,364 - INFO - Prompt processing progress: 39/149
+2026-11-23 04:29:01,563 - INFO - Prompt processing progress: 148/149
+2026-11-23 04:29:01,602 - INFO - Prompt processing progress: 149/149
+2026-11-23 04:29:05,982 - INFO - Prompt Cache: 10 sequences, 5.70 GB
+2026-11-23 04:29:05,982 - INFO - - assistant: 10 sequences, 5.70 GB
+2026-11-23 04:29:05,982 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:29:05,982 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:29:05] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:29:07,283 - INFO - Prompt processing progress: 846/847
+2026-11-23 04:29:07,325 - INFO - Prompt processing progress: 847/847
+2026-11-23 04:29:19,599 - INFO - Prompt Cache: 10 sequences, 5.83 GB
+2026-11-23 04:29:19,599 - INFO - - assistant: 10 sequences, 5.83 GB
+2026-11-23 04:29:19,599 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:29:19,599 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:29:19] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:29:19,710 - INFO - Prompt processing progress: 17/18
+2026-11-23 04:29:19,750 - INFO - Prompt processing progress: 18/18
+2026-11-23 04:29:25,687 - INFO - Prompt Cache: 10 sequences, 5.82 GB
+2026-11-23 04:29:25,687 - INFO - - assistant: 10 sequences, 5.82 GB
+2026-11-23 04:29:25,687 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:29:25,687 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:29:25] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:29:25,801 - INFO - Prompt processing progress: 38/236
+2026-11-23 04:29:26,174 - INFO - Prompt processing progress: 235/236
+2026-11-23 04:29:26,213 - INFO - Prompt processing progress: 236/236
+2026-11-23 04:29:34,853 - INFO - Prompt Cache: 10 sequences, 5.81 GB
+2026-11-23 04:29:34,853 - INFO - - assistant: 10 sequences, 5.81 GB
+2026-11-23 04:29:34,853 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:29:34,853 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:29:34] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:29:35,061 - INFO - Prompt processing progress: 115/116
+2026-11-23 04:29:35,101 - INFO - Prompt processing progress: 116/116
+2026-11-23 04:29:42,074 - INFO - Prompt Cache: 10 sequences, 5.79 GB
+2026-11-23 04:29:42,074 - INFO - - assistant: 10 sequences, 5.79 GB
+2026-11-23 04:29:42,074 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:29:42,074 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:29:42] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:29:42,194 - INFO - Prompt processing progress: 63/64
+2026-11-23 04:29:42,235 - INFO - Prompt processing progress: 64/64
+2026-11-23 04:29:45,332 - INFO - Prompt Cache: 10 sequences, 5.78 GB
+2026-11-23 04:29:45,332 - INFO - - assistant: 10 sequences, 5.78 GB
+2026-11-23 04:29:45,332 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:29:45,332 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:29:45] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:29:45,599 - INFO - Prompt processing progress: 151/152
+2026-11-23 04:29:45,640 - INFO - Prompt processing progress: 152/152
+2026-11-23 04:30:02,382 - INFO - Prompt Cache: 10 sequences, 5.82 GB
+2026-11-23 04:30:02,382 - INFO - - assistant: 10 sequences, 5.82 GB
+2026-11-23 04:30:02,382 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:30:02,382 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:30:02] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:30:02,495 - INFO - Prompt processing progress: 47/48
+2026-11-23 04:30:02,536 - INFO - Prompt processing progress: 48/48
+2026-11-23 04:30:07,194 - INFO - Prompt Cache: 10 sequences, 5.80 GB
+2026-11-23 04:30:07,194 - INFO - - assistant: 10 sequences, 5.80 GB
+2026-11-23 04:30:07,194 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:30:07,194 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:30:07] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:30:07,399 - INFO - Prompt processing progress: 99/100
+2026-11-23 04:30:07,439 - INFO - Prompt processing progress: 100/100
+2026-11-23 04:30:17,578 - INFO - Prompt Cache: 10 sequences, 5.82 GB
+2026-11-23 04:30:17,578 - INFO - - assistant: 10 sequences, 5.82 GB
+2026-11-23 04:30:17,578 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:30:17,578 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:30:17] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:30:17,770 - INFO - Prompt processing progress: 119/120
+2026-11-23 04:30:17,811 - INFO - Prompt processing progress: 120/120
+2026-11-23 04:30:26,530 - INFO - Prompt Cache: 10 sequences, 5.83 GB
+2026-11-23 04:30:26,530 - INFO - - assistant: 10 sequences, 5.83 GB
+2026-11-23 04:30:26,530 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:30:26,530 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:30:26] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:30:26,706 - INFO - Prompt processing progress: 79/80
+2026-11-23 04:30:26,747 - INFO - Prompt processing progress: 80/80
+2026-11-23 04:30:32,292 - INFO - Prompt Cache: 10 sequences, 5.83 GB
+2026-11-23 04:30:32,292 - INFO - - assistant: 10 sequences, 5.83 GB
+2026-11-23 04:30:32,292 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:30:32,292 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:30:32] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:30:32,471 - INFO - Prompt processing progress: 85/166
+2026-11-23 04:30:32,649 - INFO - Prompt processing progress: 165/166
+2026-11-23 04:30:32,688 - INFO - Prompt processing progress: 166/166
+2026-11-23 04:30:37,565 - INFO - Prompt Cache: 10 sequences, 5.71 GB
+2026-11-23 04:30:37,565 - INFO - - assistant: 10 sequences, 5.71 GB
+2026-11-23 04:30:37,565 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:30:37,565 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:30:37] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:30:37,681 - INFO - Prompt processing progress: 56/170
+2026-11-23 04:30:37,877 - INFO - Prompt processing progress: 169/170
+2026-11-23 04:30:37,917 - INFO - Prompt processing progress: 170/170
+2026-11-23 04:30:38,604 - INFO - Prompt Cache: 10 sequences, 5.70 GB
+2026-11-23 04:30:38,604 - INFO - - assistant: 10 sequences, 5.70 GB
+2026-11-23 04:30:38,604 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:30:38,604 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:30:38] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:30:38,705 - INFO - Prompt processing progress: 22/206
+2026-11-23 04:30:38,997 - INFO - Prompt processing progress: 205/206
+2026-11-23 04:30:39,037 - INFO - Prompt processing progress: 206/206
+2026-11-23 04:30:52,095 - INFO - Prompt Cache: 10 sequences, 5.71 GB
+2026-11-23 04:30:52,095 - INFO - - assistant: 10 sequences, 5.71 GB
+2026-11-23 04:30:52,095 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:30:52,095 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:30:52] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:30:52,471 - INFO - Prompt processing progress: 207/208
+2026-11-23 04:30:52,512 - INFO - Prompt processing progress: 208/208
+2026-11-23 04:31:09,674 - INFO - Prompt Cache: 10 sequences, 5.76 GB
+2026-11-23 04:31:09,674 - INFO - - assistant: 10 sequences, 5.76 GB
+2026-11-23 04:31:09,674 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:31:09,674 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:31:09] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:31:10,221 - INFO - Prompt processing progress: 381/382
+2026-11-23 04:31:10,262 - INFO - Prompt processing progress: 382/382
+2026-11-23 04:31:17,812 - INFO - Prompt Cache: 10 sequences, 5.83 GB
+2026-11-23 04:31:17,812 - INFO - - assistant: 10 sequences, 5.83 GB
+2026-11-23 04:31:17,812 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:31:17,812 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:31:17] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:31:17,992 - INFO - Prompt processing progress: 86/87
+2026-11-23 04:31:18,033 - INFO - Prompt processing progress: 87/87
+2026-11-23 04:31:31,740 - INFO - Prompt Cache: 10 sequences, 5.81 GB
+2026-11-23 04:31:31,740 - INFO - - assistant: 10 sequences, 5.81 GB
+2026-11-23 04:31:31,740 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:31:31,740 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:31:31] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:31:32,037 - INFO - Prompt processing progress: 171/172
+2026-11-23 04:31:32,077 - INFO - Prompt processing progress: 172/172
+2026-11-23 04:31:50,302 - INFO - Prompt Cache: 10 sequences, 5.87 GB
+2026-11-23 04:31:50,302 - INFO - - assistant: 10 sequences, 5.87 GB
+2026-11-23 04:31:50,302 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:31:50,302 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:31:50] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:31:50,588 - INFO - Prompt processing progress: 166/167
+2026-11-23 04:31:50,629 - INFO - Prompt processing progress: 167/167
+2026-11-23 04:31:56,886 - INFO - Prompt Cache: 10 sequences, 5.87 GB
+2026-11-23 04:31:56,886 - INFO - - assistant: 10 sequences, 5.87 GB
+2026-11-23 04:31:56,886 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:31:56,886 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:31:56] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:31:56,998 - INFO - Prompt processing progress: 21/167
+2026-11-23 04:31:57,268 - INFO - Prompt processing progress: 166/167
+2026-11-23 04:31:57,307 - INFO - Prompt processing progress: 167/167
+2026-11-23 04:32:06,805 - INFO - Prompt Cache: 10 sequences, 5.87 GB
+2026-11-23 04:32:06,806 - INFO - - assistant: 10 sequences, 5.87 GB
+2026-11-23 04:32:06,806 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:32:06,806 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:32:06] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:32:07,005 - INFO - Prompt processing progress: 102/103
+2026-11-23 04:32:07,044 - INFO - Prompt processing progress: 103/103
+2026-11-23 04:32:11,663 - INFO - Prompt Cache: 10 sequences, 5.87 GB
+2026-11-23 04:32:11,663 - INFO - - assistant: 10 sequences, 5.87 GB
+2026-11-23 04:32:11,663 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:32:11,663 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:32:11] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:32:11,928 - INFO - Prompt processing progress: 141/142
+2026-11-23 04:32:11,969 - INFO - Prompt processing progress: 142/142
+2026-11-23 04:32:12,798 - INFO - Prompt Cache: 10 sequences, 5.86 GB
+2026-11-23 04:32:12,798 - INFO - - assistant: 10 sequences, 5.86 GB
+2026-11-23 04:32:12,798 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:32:12,798 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:32:12] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:32:13,004 - INFO - Prompt processing progress: 115/116
+2026-11-23 04:32:13,045 - INFO - Prompt processing progress: 116/116
+2026-11-23 04:32:13,978 - INFO - Prompt Cache: 10 sequences, 5.86 GB
+2026-11-23 04:32:13,978 - INFO - - assistant: 10 sequences, 5.86 GB
+2026-11-23 04:32:13,978 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:32:13,978 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:32:13] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:32:14,183 - INFO - Prompt processing progress: 119/120
+2026-11-23 04:32:14,223 - INFO - Prompt processing progress: 120/120
+2026-11-23 04:32:23,465 - INFO - Prompt Cache: 10 sequences, 5.84 GB
+2026-11-23 04:32:23,465 - INFO - - assistant: 10 sequences, 5.84 GB
+2026-11-23 04:32:23,465 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:32:23,465 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:32:23] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:32:23,682 - INFO - Prompt processing progress: 98/99
+2026-11-23 04:32:23,722 - INFO - Prompt processing progress: 99/99
+2026-11-23 04:32:24,586 - INFO - Prompt Cache: 10 sequences, 5.77 GB
+2026-11-23 04:32:24,586 - INFO - - assistant: 10 sequences, 5.77 GB
+2026-11-23 04:32:24,586 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:32:24,586 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:32:24] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:32:24,699 - INFO - Prompt processing progress: 18/264
+2026-11-23 04:32:25,077 - INFO - Prompt processing progress: 263/264
+2026-11-23 04:32:25,118 - INFO - Prompt processing progress: 264/264
+2026-11-23 04:32:26,307 - INFO - Prompt Cache: 10 sequences, 5.72 GB
+2026-11-23 04:32:26,307 - INFO - - assistant: 10 sequences, 5.72 GB
+2026-11-23 04:32:26,307 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:32:26,307 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:32:26] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:32:26,563 - INFO - Prompt processing progress: 132/133
+2026-11-23 04:32:26,603 - INFO - Prompt processing progress: 133/133
+2026-11-23 04:32:29,334 - INFO - Prompt Cache: 10 sequences, 5.68 GB
+2026-11-23 04:32:29,334 - INFO - - assistant: 10 sequences, 5.68 GB
+2026-11-23 04:32:29,334 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:32:29,334 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:32:29] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:32:29,443 - INFO - Prompt processing progress: 19/140
+2026-11-23 04:32:29,633 - INFO - Prompt processing progress: 139/140
+2026-11-23 04:32:29,672 - INFO - Prompt processing progress: 140/140
+2026-11-23 04:32:41,085 - INFO - Prompt Cache: 10 sequences, 5.65 GB
+2026-11-23 04:32:41,085 - INFO - - assistant: 10 sequences, 5.65 GB
+2026-11-23 04:32:41,085 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:32:41,085 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:32:41] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:32:41,294 - INFO - Prompt processing progress: 125/126
+2026-11-23 04:32:41,335 - INFO - Prompt processing progress: 126/126
+2026-11-23 04:32:56,392 - INFO - Prompt Cache: 10 sequences, 5.67 GB
+2026-11-23 04:32:56,392 - INFO - - assistant: 10 sequences, 5.67 GB
+2026-11-23 04:32:56,392 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:32:56,392 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:32:56] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:32:56,559 - INFO - Prompt processing progress: 32/33
+2026-11-23 04:32:56,600 - INFO - Prompt processing progress: 33/33
+2026-11-23 04:33:00,507 - INFO - Prompt Cache: 10 sequences, 5.64 GB
+2026-11-23 04:33:00,507 - INFO - - assistant: 10 sequences, 5.64 GB
+2026-11-23 04:33:00,507 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:33:00,507 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:33:00] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:33:00,882 - INFO - Prompt processing progress: 215/216
+2026-11-23 04:33:00,923 - INFO - Prompt processing progress: 216/216
+2026-11-23 04:33:07,847 - INFO - Prompt Cache: 10 sequences, 5.67 GB
+2026-11-23 04:33:07,847 - INFO - - assistant: 10 sequences, 5.67 GB
+2026-11-23 04:33:07,847 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:33:07,847 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:33:07] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:33:08,124 - INFO - Prompt processing progress: 142/143
+2026-11-23 04:33:08,164 - INFO - Prompt processing progress: 143/143
+2026-11-23 04:33:13,891 - INFO - Prompt Cache: 10 sequences, 5.68 GB
+2026-11-23 04:33:13,891 - INFO - - assistant: 10 sequences, 5.68 GB
+2026-11-23 04:33:13,891 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:33:13,891 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:33:13] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:33:14,015 - INFO - Prompt processing progress: 51/52
+2026-11-23 04:33:14,056 - INFO - Prompt processing progress: 52/52
+2026-11-23 04:33:19,637 - INFO - Prompt Cache: 10 sequences, 5.69 GB
+2026-11-23 04:33:19,637 - INFO - - assistant: 10 sequences, 5.69 GB
+2026-11-23 04:33:19,637 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:33:19,637 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:33:19] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:33:19,902 - INFO - Prompt processing progress: 130/131
+2026-11-23 04:33:19,942 - INFO - Prompt processing progress: 131/131
+2026-11-23 04:33:26,596 - INFO - Prompt Cache: 10 sequences, 5.68 GB
+2026-11-23 04:33:26,596 - INFO - - assistant: 10 sequences, 5.68 GB
+2026-11-23 04:33:26,596 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:33:26,596 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:33:26] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:33:26,798 - INFO - Prompt processing progress: 103/104
+2026-11-23 04:33:26,839 - INFO - Prompt processing progress: 104/104
+2026-11-23 04:33:27,454 - INFO - Prompt Cache: 10 sequences, 5.68 GB
+2026-11-23 04:33:27,454 - INFO - - assistant: 10 sequences, 5.68 GB
+2026-11-23 04:33:27,454 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:33:27,454 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:33:27] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:33:27,661 - INFO - Prompt processing progress: 97/98
+2026-11-23 04:33:27,702 - INFO - Prompt processing progress: 98/98
+2026-11-23 04:33:33,536 - INFO - Prompt Cache: 10 sequences, 5.68 GB
+2026-11-23 04:33:33,536 - INFO - - assistant: 10 sequences, 5.68 GB
+2026-11-23 04:33:33,536 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:33:33,536 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:33:33] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:33:33,738 - INFO - Prompt processing progress: 106/107
+2026-11-23 04:33:33,779 - INFO - Prompt processing progress: 107/107
+2026-11-23 04:33:44,700 - INFO - Prompt Cache: 10 sequences, 5.71 GB
+2026-11-23 04:33:44,700 - INFO - - assistant: 10 sequences, 5.71 GB
+2026-11-23 04:33:44,700 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:33:44,700 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:33:44] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:33:45,002 - INFO - Prompt processing progress: 185/186
+2026-11-23 04:33:45,043 - INFO - Prompt processing progress: 186/186
+2026-11-23 04:33:59,437 - INFO - Prompt Cache: 10 sequences, 5.73 GB
+2026-11-23 04:33:59,437 - INFO - - assistant: 10 sequences, 5.73 GB
+2026-11-23 04:33:59,437 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:33:59,437 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:33:59] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:33:59,716 - INFO - Prompt processing progress: 159/160
+2026-11-23 04:33:59,757 - INFO - Prompt processing progress: 160/160
+2026-11-23 04:34:09,576 - INFO - Prompt Cache: 10 sequences, 5.71 GB
+2026-11-23 04:34:09,576 - INFO - - assistant: 10 sequences, 5.71 GB
+2026-11-23 04:34:09,576 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:34:09,576 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:34:09] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:34:09,753 - INFO - Prompt processing progress: 85/212
+2026-11-23 04:34:09,960 - INFO - Prompt processing progress: 211/212
+2026-11-23 04:34:10,000 - INFO - Prompt processing progress: 212/212
+2026-11-23 04:34:18,785 - INFO - Prompt Cache: 10 sequences, 5.74 GB
+2026-11-23 04:34:18,785 - INFO - - assistant: 10 sequences, 5.74 GB
+2026-11-23 04:34:18,785 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:34:18,785 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:34:18] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:34:19,070 - INFO - Prompt processing progress: 167/168
+2026-11-23 04:34:19,110 - INFO - Prompt processing progress: 168/168
+2026-11-23 04:34:30,499 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:34:30,499 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:34:30,499 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:34:30,499 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:34:30] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:34:30,690 - INFO - Prompt processing progress: 97/98
+2026-11-23 04:34:30,730 - INFO - Prompt processing progress: 98/98
+2026-11-23 04:34:36,426 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:34:36,426 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:34:36,426 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:34:36,426 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:34:36] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:34:36,543 - INFO - Prompt processing progress: 39/300
+2026-11-23 04:34:36,992 - INFO - Prompt processing progress: 299/300
+2026-11-23 04:34:37,033 - INFO - Prompt processing progress: 300/300
+2026-11-23 04:34:37,721 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:34:37,721 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:34:37,721 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:34:37,721 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:34:37] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:34:37,847 - INFO - Prompt processing progress: 55/56
+2026-11-23 04:34:37,888 - INFO - Prompt processing progress: 56/56
+2026-11-23 04:34:50,714 - INFO - Prompt Cache: 10 sequences, 5.77 GB
+2026-11-23 04:34:50,714 - INFO - - assistant: 10 sequences, 5.77 GB
+2026-11-23 04:34:50,714 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:34:50,714 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:34:50] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:34:50,986 - INFO - Prompt processing progress: 141/142
+2026-11-23 04:34:51,026 - INFO - Prompt processing progress: 142/142
+2026-11-23 04:34:56,758 - INFO - Prompt Cache: 10 sequences, 5.80 GB
+2026-11-23 04:34:56,758 - INFO - - assistant: 10 sequences, 5.80 GB
+2026-11-23 04:34:56,758 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:34:56,758 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:34:56] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:34:56,937 - INFO - Prompt processing progress: 77/78
+2026-11-23 04:34:56,978 - INFO - Prompt processing progress: 78/78
+2026-11-23 04:35:07,615 - INFO - Prompt Cache: 10 sequences, 5.81 GB
+2026-11-23 04:35:07,615 - INFO - - assistant: 10 sequences, 5.81 GB
+2026-11-23 04:35:07,615 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:35:07,615 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:35:07] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:35:07,734 - INFO - Prompt processing progress: 56/160
+2026-11-23 04:35:07,933 - INFO - Prompt processing progress: 159/160
+2026-11-23 04:35:07,972 - INFO - Prompt processing progress: 160/160
+2026-11-23 04:35:15,729 - INFO - Prompt Cache: 10 sequences, 5.80 GB
+2026-11-23 04:35:15,729 - INFO - - assistant: 10 sequences, 5.80 GB
+2026-11-23 04:35:15,729 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:35:15,729 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:35:15] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:35:16,005 - INFO - Prompt processing progress: 151/152
+2026-11-23 04:35:16,046 - INFO - Prompt processing progress: 152/152
+2026-11-23 04:35:16,980 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:35:16,980 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:35:16,980 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:35:16,980 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:35:16] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:35:17,089 - INFO - Prompt processing progress: 21/190
+2026-11-23 04:35:17,374 - INFO - Prompt processing progress: 189/190
+2026-11-23 04:35:17,414 - INFO - Prompt processing progress: 190/190
+2026-11-23 04:35:28,434 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:35:28,435 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:35:28,435 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:35:28,435 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:35:28] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:35:28,632 - INFO - Prompt processing progress: 107/108
+2026-11-23 04:35:28,673 - INFO - Prompt processing progress: 108/108
+2026-11-23 04:35:34,445 - INFO - Prompt Cache: 10 sequences, 5.74 GB
+2026-11-23 04:35:34,445 - INFO - - assistant: 10 sequences, 5.74 GB
+2026-11-23 04:35:34,445 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:35:34,445 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:35:34] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:35:34,710 - INFO - Prompt processing progress: 134/135
+2026-11-23 04:35:34,751 - INFO - Prompt processing progress: 135/135
+2026-11-23 04:35:42,230 - INFO - Prompt Cache: 10 sequences, 5.73 GB
+2026-11-23 04:35:42,230 - INFO - - assistant: 10 sequences, 5.73 GB
+2026-11-23 04:35:42,230 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:35:42,230 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:35:42] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:35:42,352 - INFO - Prompt processing progress: 62/63
+2026-11-23 04:35:42,392 - INFO - Prompt processing progress: 63/63
+2026-11-23 04:35:52,922 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:35:52,922 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:35:52,922 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:35:52,922 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:35:52] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:35:53,134 - INFO - Prompt processing progress: 117/118
+2026-11-23 04:35:53,174 - INFO - Prompt processing progress: 118/118
+2026-11-23 04:35:54,180 - INFO - Prompt Cache: 10 sequences, 5.73 GB
+2026-11-23 04:35:54,180 - INFO - - assistant: 10 sequences, 5.73 GB
+2026-11-23 04:35:54,180 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:35:54,180 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:35:54] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:35:54,288 - INFO - Prompt processing progress: 22/122
+2026-11-23 04:35:54,485 - INFO - Prompt processing progress: 121/122
+2026-11-23 04:35:54,524 - INFO - Prompt processing progress: 122/122
+2026-11-23 04:36:01,845 - INFO - Prompt Cache: 10 sequences, 5.71 GB
+2026-11-23 04:36:01,845 - INFO - - assistant: 10 sequences, 5.71 GB
+2026-11-23 04:36:01,845 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:36:01,845 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:36:01] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:36:01,950 - INFO - Prompt processing progress: 18/141
+2026-11-23 04:36:02,151 - INFO - Prompt processing progress: 140/141
+2026-11-23 04:36:02,190 - INFO - Prompt processing progress: 141/141
+2026-11-23 04:36:02,911 - INFO - Prompt Cache: 10 sequences, 5.69 GB
+2026-11-23 04:36:02,911 - INFO - - assistant: 10 sequences, 5.69 GB
+2026-11-23 04:36:02,911 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:36:02,911 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:36:02] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:36:03,089 - INFO - Prompt processing progress: 96/97
+2026-11-23 04:36:03,129 - INFO - Prompt processing progress: 97/97
+2026-11-23 04:36:05,478 - INFO - Prompt Cache: 10 sequences, 5.66 GB
+2026-11-23 04:36:05,478 - INFO - - assistant: 10 sequences, 5.66 GB
+2026-11-23 04:36:05,478 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:36:05,478 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:36:05] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:36:05,654 - INFO - Prompt processing progress: 81/82
+2026-11-23 04:36:05,694 - INFO - Prompt processing progress: 82/82
+2026-11-23 04:36:05,776 - INFO - Prompt Cache: 10 sequences, 5.62 GB
+2026-11-23 04:36:05,776 - INFO - - assistant: 10 sequences, 5.62 GB
+2026-11-23 04:36:05,776 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:36:05,776 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:36:05] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:36:05,982 - INFO - Prompt processing progress: 127/128
+2026-11-23 04:36:06,023 - INFO - Prompt processing progress: 128/128
+2026-11-23 04:36:11,861 - INFO - Prompt Cache: 10 sequences, 5.64 GB
+2026-11-23 04:36:11,861 - INFO - - assistant: 10 sequences, 5.64 GB
+2026-11-23 04:36:11,861 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:36:11,861 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:36:11] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:36:12,047 - INFO - Prompt processing progress: 65/66
+2026-11-23 04:36:12,088 - INFO - Prompt processing progress: 66/66
+2026-11-23 04:36:18,376 - INFO - Prompt Cache: 10 sequences, 5.61 GB
+2026-11-23 04:36:18,376 - INFO - - assistant: 10 sequences, 5.61 GB
+2026-11-23 04:36:18,377 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:36:18,377 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:36:18] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:36:18,554 - INFO - Prompt processing progress: 79/80
+2026-11-23 04:36:18,594 - INFO - Prompt processing progress: 80/80
+2026-11-23 04:36:18,712 - INFO - Prompt Cache: 10 sequences, 5.58 GB
+2026-11-23 04:36:18,712 - INFO - - assistant: 10 sequences, 5.58 GB
+2026-11-23 04:36:18,712 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:36:18,712 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:36:18] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:36:18,842 - INFO - Prompt processing progress: 60/61
+2026-11-23 04:36:18,883 - INFO - Prompt processing progress: 61/61
+2026-11-23 04:36:27,383 - INFO - Prompt Cache: 10 sequences, 5.58 GB
+2026-11-23 04:36:27,383 - INFO - - assistant: 10 sequences, 5.58 GB
+2026-11-23 04:36:27,383 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:36:27,383 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:36:27] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:36:27,497 - INFO - Prompt processing progress: 39/136
+2026-11-23 04:36:27,674 - INFO - Prompt processing progress: 135/136
+2026-11-23 04:36:27,713 - INFO - Prompt processing progress: 136/136
+2026-11-23 04:36:31,876 - INFO - Prompt Cache: 10 sequences, 5.55 GB
+2026-11-23 04:36:31,876 - INFO - - assistant: 10 sequences, 5.55 GB
+2026-11-23 04:36:31,876 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:36:31,876 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:36:31] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:36:31,980 - INFO - Prompt processing progress: 39/250
+2026-11-23 04:36:32,356 - INFO - Prompt processing progress: 249/250
+2026-11-23 04:36:32,395 - INFO - Prompt processing progress: 250/250
+2026-11-23 04:36:37,379 - INFO - Prompt Cache: 10 sequences, 5.58 GB
+2026-11-23 04:36:37,379 - INFO - - assistant: 10 sequences, 5.58 GB
+2026-11-23 04:36:37,379 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:36:37,379 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:36:37] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:36:37,568 - INFO - Prompt processing progress: 81/82
+2026-11-23 04:36:37,608 - INFO - Prompt processing progress: 82/82
+2026-11-23 04:36:44,366 - INFO - Prompt Cache: 10 sequences, 5.57 GB
+2026-11-23 04:36:44,367 - INFO - - assistant: 10 sequences, 5.57 GB
+2026-11-23 04:36:44,367 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:36:44,367 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:36:44] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:36:44,641 - INFO - Prompt processing progress: 156/157
+2026-11-23 04:36:44,682 - INFO - Prompt processing progress: 157/157
+2026-11-23 04:36:50,731 - INFO - Prompt Cache: 10 sequences, 5.60 GB
+2026-11-23 04:36:50,731 - INFO - - assistant: 10 sequences, 5.60 GB
+2026-11-23 04:36:50,731 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:36:50,731 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:36:50] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:36:50,908 - INFO - Prompt processing progress: 79/80
+2026-11-23 04:36:50,948 - INFO - Prompt processing progress: 80/80
+2026-11-23 04:37:00,940 - INFO - Prompt Cache: 10 sequences, 5.62 GB
+2026-11-23 04:37:00,940 - INFO - - assistant: 10 sequences, 5.62 GB
+2026-11-23 04:37:00,940 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:37:00,940 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:37:00] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:37:01,116 - INFO - Prompt processing progress: 85/264
+2026-11-23 04:37:01,416 - INFO - Prompt processing progress: 263/264
+2026-11-23 04:37:01,458 - INFO - Prompt processing progress: 264/264
+2026-11-23 04:37:12,600 - INFO - Prompt Cache: 10 sequences, 5.68 GB
+2026-11-23 04:37:12,600 - INFO - - assistant: 10 sequences, 5.68 GB
+2026-11-23 04:37:12,600 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:37:12,600 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:37:12] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:37:12,721 - INFO - Prompt processing progress: 38/142
+2026-11-23 04:37:12,920 - INFO - Prompt processing progress: 141/142
+2026-11-23 04:37:12,959 - INFO - Prompt processing progress: 142/142
+2026-11-23 04:37:22,670 - INFO - Prompt Cache: 10 sequences, 5.70 GB
+2026-11-23 04:37:22,670 - INFO - - assistant: 10 sequences, 5.70 GB
+2026-11-23 04:37:22,670 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:37:22,670 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:37:22] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:37:22,878 - INFO - Prompt processing progress: 106/107
+2026-11-23 04:37:22,919 - INFO - Prompt processing progress: 107/107
+2026-11-23 04:37:36,378 - INFO - Prompt Cache: 10 sequences, 5.73 GB
+2026-11-23 04:37:36,378 - INFO - - assistant: 10 sequences, 5.73 GB
+2026-11-23 04:37:36,378 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:37:36,378 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:37:36] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:37:36,480 - INFO - Prompt processing progress: 19/218
+2026-11-23 04:37:36,852 - INFO - Prompt processing progress: 217/218
+2026-11-23 04:37:36,892 - INFO - Prompt processing progress: 218/218
+2026-11-23 04:37:47,109 - INFO - Prompt Cache: 10 sequences, 5.78 GB
+2026-11-23 04:37:47,109 - INFO - - assistant: 10 sequences, 5.78 GB
+2026-11-23 04:37:47,109 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:37:47,109 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:37:47] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:37:47,322 - INFO - Prompt processing progress: 103/104
+2026-11-23 04:37:47,363 - INFO - Prompt processing progress: 104/104
+2026-11-23 04:37:48,048 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:37:48,048 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:37:48,048 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:37:48,048 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:37:48] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:37:48,254 - INFO - Prompt processing progress: 100/101
+2026-11-23 04:37:48,295 - INFO - Prompt processing progress: 101/101
+2026-11-23 04:37:52,914 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:37:52,914 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:37:52,914 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:37:52,914 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:37:52] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:37:53,174 - INFO - Prompt processing progress: 131/132
+2026-11-23 04:37:53,214 - INFO - Prompt processing progress: 132/132
+2026-11-23 04:38:05,846 - INFO - Prompt Cache: 10 sequences, 5.77 GB
+2026-11-23 04:38:05,846 - INFO - - assistant: 10 sequences, 5.77 GB
+2026-11-23 04:38:05,846 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:38:05,846 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:38:05] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:38:05,964 - INFO - Prompt processing progress: 56/242
+2026-11-23 04:38:06,262 - INFO - Prompt processing progress: 241/242
+2026-11-23 04:38:06,302 - INFO - Prompt processing progress: 242/242
+2026-11-23 04:38:07,029 - INFO - Prompt Cache: 10 sequences, 5.76 GB
+2026-11-23 04:38:07,029 - INFO - - assistant: 10 sequences, 5.76 GB
+2026-11-23 04:38:07,029 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:38:07,029 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:38:07] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:38:07,406 - INFO - Prompt processing progress: 241/242
+2026-11-23 04:38:07,446 - INFO - Prompt processing progress: 242/242
+2026-11-23 04:38:23,116 - INFO - Prompt Cache: 10 sequences, 5.81 GB
+2026-11-23 04:38:23,116 - INFO - - assistant: 10 sequences, 5.81 GB
+2026-11-23 04:38:23,116 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:38:23,116 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:38:23] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:38:23,390 - INFO - Prompt processing progress: 132/133
+2026-11-23 04:38:23,431 - INFO - Prompt processing progress: 133/133
+2026-11-23 04:38:26,420 - INFO - Prompt Cache: 10 sequences, 5.79 GB
+2026-11-23 04:38:26,420 - INFO - - assistant: 10 sequences, 5.79 GB
+2026-11-23 04:38:26,420 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:38:26,420 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:38:26] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:38:26,679 - INFO - Prompt processing progress: 132/133
+2026-11-23 04:38:26,719 - INFO - Prompt processing progress: 133/133
+2026-11-23 04:38:34,125 - INFO - Prompt Cache: 10 sequences, 5.76 GB
+2026-11-23 04:38:34,125 - INFO - - assistant: 10 sequences, 5.76 GB
+2026-11-23 04:38:34,125 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:38:34,125 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:38:34] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:38:34,243 - INFO - Prompt processing progress: 39/270
+2026-11-23 04:38:34,634 - INFO - Prompt processing progress: 269/270
+2026-11-23 04:38:34,674 - INFO - Prompt processing progress: 270/270
+2026-11-23 04:38:49,992 - INFO - Prompt Cache: 10 sequences, 5.80 GB
+2026-11-23 04:38:49,992 - INFO - - assistant: 10 sequences, 5.80 GB
+2026-11-23 04:38:49,992 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:38:49,992 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:38:49] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:38:50,206 - INFO - Prompt processing progress: 118/119
+2026-11-23 04:38:50,246 - INFO - Prompt processing progress: 119/119
+2026-11-23 04:39:02,311 - INFO - Prompt Cache: 10 sequences, 5.80 GB
+2026-11-23 04:39:02,311 - INFO - - assistant: 10 sequences, 5.80 GB
+2026-11-23 04:39:02,311 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:39:02,311 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:39:02] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:39:02,427 - INFO - Prompt processing progress: 39/199
+2026-11-23 04:39:02,697 - INFO - Prompt processing progress: 198/199
+2026-11-23 04:39:02,736 - INFO - Prompt processing progress: 199/199
+2026-11-23 04:39:06,336 - INFO - Prompt Cache: 10 sequences, 5.77 GB
+2026-11-23 04:39:06,336 - INFO - - assistant: 10 sequences, 5.77 GB
+2026-11-23 04:39:06,336 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:39:06,336 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:39:06] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:39:06,538 - INFO - Prompt processing progress: 118/119
+2026-11-23 04:39:06,579 - INFO - Prompt processing progress: 119/119
+2026-11-23 04:39:12,383 - INFO - Prompt Cache: 10 sequences, 5.80 GB
+2026-11-23 04:39:12,383 - INFO - - assistant: 10 sequences, 5.80 GB
+2026-11-23 04:39:12,383 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:39:12,383 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:39:12] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:39:12,581 - INFO - Prompt processing progress: 128/129
+2026-11-23 04:39:12,621 - INFO - Prompt processing progress: 129/129
+2026-11-23 04:39:20,095 - INFO - Prompt Cache: 10 sequences, 5.81 GB
+2026-11-23 04:39:20,095 - INFO - - assistant: 10 sequences, 5.81 GB
+2026-11-23 04:39:20,095 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:39:20,095 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:39:20] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:39:20,276 - INFO - Prompt processing progress: 85/214
+2026-11-23 04:39:20,480 - INFO - Prompt processing progress: 213/214
+2026-11-23 04:39:20,520 - INFO - Prompt processing progress: 214/214
+2026-11-23 04:39:21,419 - INFO - Prompt Cache: 10 sequences, 5.77 GB
+2026-11-23 04:39:21,419 - INFO - - assistant: 10 sequences, 5.77 GB
+2026-11-23 04:39:21,419 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:39:21,419 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:39:21] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:39:21,621 - INFO - Prompt processing progress: 102/103
+2026-11-23 04:39:21,662 - INFO - Prompt processing progress: 103/103
+2026-11-23 04:39:31,871 - INFO - Prompt Cache: 10 sequences, 5.79 GB
+2026-11-23 04:39:31,871 - INFO - - assistant: 10 sequences, 5.79 GB
+2026-11-23 04:39:31,871 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:39:31,871 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:39:31] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:39:32,134 - INFO - Prompt processing progress: 155/156
+2026-11-23 04:39:32,175 - INFO - Prompt processing progress: 156/156
+2026-11-23 04:39:43,029 - INFO - Prompt Cache: 10 sequences, 5.76 GB
+2026-11-23 04:39:43,029 - INFO - - assistant: 10 sequences, 5.76 GB
+2026-11-23 04:39:43,029 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:39:43,029 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:39:43] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:39:43,141 - INFO - Prompt processing progress: 21/166
+2026-11-23 04:39:43,415 - INFO - Prompt processing progress: 165/166
+2026-11-23 04:39:43,455 - INFO - Prompt processing progress: 166/166
+2026-11-23 04:39:52,422 - INFO - Prompt Cache: 10 sequences, 5.79 GB
+2026-11-23 04:39:52,422 - INFO - - assistant: 10 sequences, 5.79 GB
+2026-11-23 04:39:52,422 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:39:52,422 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:39:52] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:39:52,532 - INFO - Prompt processing progress: 29/30
+2026-11-23 04:39:52,573 - INFO - Prompt processing progress: 30/30
+2026-11-23 04:39:56,237 - INFO - Prompt Cache: 10 sequences, 5.77 GB
+2026-11-23 04:39:56,237 - INFO - - assistant: 10 sequences, 5.77 GB
+2026-11-23 04:39:56,237 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:39:56,237 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:39:56] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:39:56,440 - INFO - Prompt processing progress: 124/125
+2026-11-23 04:39:56,481 - INFO - Prompt processing progress: 125/125
+2026-11-23 04:40:06,452 - INFO - Prompt Cache: 10 sequences, 5.74 GB
+2026-11-23 04:40:06,452 - INFO - - assistant: 10 sequences, 5.74 GB
+2026-11-23 04:40:06,452 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:40:06,452 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:40:06] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:40:06,728 - INFO - Prompt processing progress: 134/135
+2026-11-23 04:40:06,769 - INFO - Prompt processing progress: 135/135
+2026-11-23 04:40:13,139 - INFO - Prompt Cache: 10 sequences, 5.72 GB
+2026-11-23 04:40:13,139 - INFO - - assistant: 10 sequences, 5.72 GB
+2026-11-23 04:40:13,139 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:40:13,139 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:40:13] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:40:13,321 - INFO - Prompt processing progress: 73/74
+2026-11-23 04:40:13,360 - INFO - Prompt processing progress: 74/74
+2026-11-23 04:40:22,073 - INFO - Prompt Cache: 10 sequences, 5.72 GB
+2026-11-23 04:40:22,073 - INFO - - assistant: 10 sequences, 5.72 GB
+2026-11-23 04:40:22,073 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:40:22,073 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:40:22] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:40:22,351 - INFO - Prompt processing progress: 149/150
+2026-11-23 04:40:22,392 - INFO - Prompt processing progress: 150/150
+2026-11-23 04:40:30,260 - INFO - Prompt Cache: 10 sequences, 5.73 GB
+2026-11-23 04:40:30,260 - INFO - - assistant: 10 sequences, 5.73 GB
+2026-11-23 04:40:30,260 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:40:30,260 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:40:30] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:40:30,368 - INFO - Prompt processing progress: 18/146
+2026-11-23 04:40:30,568 - INFO - Prompt processing progress: 145/146
+2026-11-23 04:40:30,607 - INFO - Prompt processing progress: 146/146
+2026-11-23 04:40:38,649 - INFO - Prompt Cache: 10 sequences, 5.73 GB
+2026-11-23 04:40:38,649 - INFO - - assistant: 10 sequences, 5.73 GB
+2026-11-23 04:40:38,649 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:40:38,649 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:40:38] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:40:39,018 - INFO - Prompt processing progress: 206/207
+2026-11-23 04:40:39,059 - INFO - Prompt processing progress: 207/207
+2026-11-23 04:40:50,033 - INFO - Prompt Cache: 10 sequences, 5.77 GB
+2026-11-23 04:40:50,033 - INFO - - assistant: 10 sequences, 5.77 GB
+2026-11-23 04:40:50,033 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:40:50,033 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:40:50] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:40:50,302 - INFO - Prompt processing progress: 153/154
+2026-11-23 04:40:50,342 - INFO - Prompt processing progress: 154/154
+2026-11-23 04:40:51,703 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:40:51,703 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:40:51,703 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:40:51,703 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:40:51] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:40:51,817 - INFO - Prompt processing progress: 39/269
+2026-11-23 04:40:52,196 - INFO - Prompt processing progress: 268/269
+2026-11-23 04:40:52,237 - INFO - Prompt processing progress: 269/269
+2026-11-23 04:41:02,267 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:41:02,267 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:41:02,267 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:41:02,267 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:41:02] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:41:02,374 - INFO - Prompt processing progress: 19/214
+2026-11-23 04:41:02,744 - INFO - Prompt processing progress: 213/214
+2026-11-23 04:41:02,784 - INFO - Prompt processing progress: 214/214
+2026-11-23 04:41:12,783 - INFO - Prompt Cache: 10 sequences, 5.76 GB
+2026-11-23 04:41:12,783 - INFO - - assistant: 10 sequences, 5.76 GB
+2026-11-23 04:41:12,783 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:41:12,783 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:41:12] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:41:13,065 - INFO - Prompt processing progress: 190/191
+2026-11-23 04:41:13,105 - INFO - Prompt processing progress: 191/191
+2026-11-23 04:41:23,002 - INFO - Prompt Cache: 10 sequences, 5.80 GB
+2026-11-23 04:41:23,002 - INFO - - assistant: 10 sequences, 5.80 GB
+2026-11-23 04:41:23,002 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:41:23,002 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:41:23] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:41:23,184 - INFO - Prompt processing progress: 88/89
+2026-11-23 04:41:23,225 - INFO - Prompt processing progress: 89/89
+2026-11-23 04:41:30,801 - INFO - Prompt Cache: 10 sequences, 5.78 GB
+2026-11-23 04:41:30,801 - INFO - - assistant: 10 sequences, 5.78 GB
+2026-11-23 04:41:30,801 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:41:30,801 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:41:30] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:41:30,982 - INFO - Prompt processing progress: 79/80
+2026-11-23 04:41:31,023 - INFO - Prompt processing progress: 80/80
+2026-11-23 04:41:41,299 - INFO - Prompt Cache: 10 sequences, 5.78 GB
+2026-11-23 04:41:41,299 - INFO - - assistant: 10 sequences, 5.78 GB
+2026-11-23 04:41:41,299 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:41:41,299 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:41:41] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:41:41,429 - INFO - Prompt processing progress: 56/150
+2026-11-23 04:41:41,606 - INFO - Prompt processing progress: 149/150
+2026-11-23 04:41:41,645 - INFO - Prompt processing progress: 150/150
+2026-11-23 04:41:42,331 - INFO - Prompt Cache: 10 sequences, 5.76 GB
+2026-11-23 04:41:42,331 - INFO - - assistant: 10 sequences, 5.76 GB
+2026-11-23 04:41:42,331 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:41:42,331 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:41:42] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:41:42,452 - INFO - Prompt processing progress: 55/56
+2026-11-23 04:41:42,493 - INFO - Prompt processing progress: 56/56
+2026-11-23 04:41:52,224 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:41:52,224 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:41:52,224 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:41:52,224 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:41:52] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:41:52,676 - INFO - Prompt processing progress: 314/315
+2026-11-23 04:41:52,717 - INFO - Prompt processing progress: 315/315
+2026-11-23 04:41:55,104 - INFO - Prompt Cache: 10 sequences, 5.76 GB
+2026-11-23 04:41:55,104 - INFO - - assistant: 10 sequences, 5.76 GB
+2026-11-23 04:41:55,104 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:41:55,104 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:41:55] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:41:55,370 - INFO - Prompt processing progress: 159/160
+2026-11-23 04:41:55,410 - INFO - Prompt processing progress: 160/160
+2026-11-23 04:42:11,074 - INFO - Prompt Cache: 10 sequences, 5.77 GB
+2026-11-23 04:42:11,074 - INFO - - assistant: 10 sequences, 5.77 GB
+2026-11-23 04:42:11,074 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:42:11,074 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:42:11] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:42:11,286 - INFO - Prompt processing progress: 121/122
+2026-11-23 04:42:11,327 - INFO - Prompt processing progress: 122/122
+2026-11-23 04:42:17,125 - INFO - Prompt Cache: 10 sequences, 5.78 GB
+2026-11-23 04:42:17,125 - INFO - - assistant: 10 sequences, 5.78 GB
+2026-11-23 04:42:17,125 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:42:17,125 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:42:17] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:42:17,317 - INFO - Prompt processing progress: 85/347
+2026-11-23 04:42:17,771 - INFO - Prompt processing progress: 346/347
+2026-11-23 04:42:17,812 - INFO - Prompt processing progress: 347/347
+2026-11-23 04:42:26,673 - INFO - Prompt Cache: 10 sequences, 5.78 GB
+2026-11-23 04:42:26,673 - INFO - - assistant: 10 sequences, 5.78 GB
+2026-11-23 04:42:26,673 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:42:26,673 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:42:26] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:42:26,784 - INFO - Prompt processing progress: 39/132
+2026-11-23 04:42:26,964 - INFO - Prompt processing progress: 131/132
+2026-11-23 04:42:27,003 - INFO - Prompt processing progress: 132/132
+2026-11-23 04:42:27,121 - INFO - Prompt Cache: 10 sequences, 5.74 GB
+2026-11-23 04:42:27,121 - INFO - - assistant: 10 sequences, 5.74 GB
+2026-11-23 04:42:27,121 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:42:27,121 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:42:27] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:42:27,340 - INFO - Prompt processing progress: 102/103
+2026-11-23 04:42:27,381 - INFO - Prompt processing progress: 103/103
+2026-11-23 04:42:31,535 - INFO - Prompt Cache: 10 sequences, 5.71 GB
+2026-11-23 04:42:31,535 - INFO - - assistant: 10 sequences, 5.71 GB
+2026-11-23 04:42:31,535 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:42:31,535 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:42:31] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:42:31,649 - INFO - Prompt processing progress: 39/369
+2026-11-23 04:42:32,184 - INFO - Prompt processing progress: 368/369
+2026-11-23 04:42:32,225 - INFO - Prompt processing progress: 369/369
+2026-11-23 04:42:39,797 - INFO - Prompt Cache: 10 sequences, 5.74 GB
+2026-11-23 04:42:39,797 - INFO - - assistant: 10 sequences, 5.74 GB
+2026-11-23 04:42:39,797 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:42:39,797 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:42:39] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:42:40,011 - INFO - Prompt processing progress: 121/122
+2026-11-23 04:42:40,051 - INFO - Prompt processing progress: 122/122
+2026-11-23 04:42:47,234 - INFO - Prompt Cache: 10 sequences, 5.73 GB
+2026-11-23 04:42:47,234 - INFO - - assistant: 10 sequences, 5.73 GB
+2026-11-23 04:42:47,234 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:42:47,234 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:42:47] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:42:47,348 - INFO - Prompt processing progress: 38/180
+2026-11-23 04:42:47,622 - INFO - Prompt processing progress: 179/180
+2026-11-23 04:42:47,661 - INFO - Prompt processing progress: 180/180
+2026-11-23 04:42:48,384 - INFO - Prompt Cache: 10 sequences, 5.74 GB
+2026-11-23 04:42:48,384 - INFO - - assistant: 10 sequences, 5.74 GB
+2026-11-23 04:42:48,384 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:42:48,384 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:42:48] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:42:48,660 - INFO - Prompt processing progress: 157/158
+2026-11-23 04:42:48,701 - INFO - Prompt processing progress: 158/158
+2026-11-23 04:42:56,265 - INFO - Prompt Cache: 10 sequences, 5.74 GB
+2026-11-23 04:42:56,265 - INFO - - assistant: 10 sequences, 5.74 GB
+2026-11-23 04:42:56,265 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:42:56,265 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:42:56] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:42:56,469 - INFO - Prompt processing progress: 104/105
+2026-11-23 04:42:56,509 - INFO - Prompt processing progress: 105/105
+2026-11-23 04:43:05,159 - INFO - Prompt Cache: 10 sequences, 5.74 GB
+2026-11-23 04:43:05,159 - INFO - - assistant: 10 sequences, 5.74 GB
+2026-11-23 04:43:05,159 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:43:05,159 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:43:05] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:43:08,202 - INFO - Prompt processing progress: 2048/2710
+2026-11-23 04:43:09,144 - INFO - Prompt processing progress: 2709/2710
+2026-11-23 04:43:09,188 - INFO - Prompt processing progress: 2710/2710
+2026-11-23 04:43:11,978 - INFO - Prompt Cache: 10 sequences, 6.03 GB
+2026-11-23 04:43:11,978 - INFO - - assistant: 10 sequences, 6.03 GB
+2026-11-23 04:43:11,978 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:43:11,978 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:43:11] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:43:12,241 - INFO - Prompt processing progress: 159/160
+2026-11-23 04:43:12,281 - INFO - Prompt processing progress: 160/160
+2026-11-23 04:43:17,950 - INFO - Prompt Cache: 10 sequences, 6.03 GB
+2026-11-23 04:43:17,950 - INFO - - assistant: 10 sequences, 6.03 GB
+2026-11-23 04:43:17,950 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:43:17,950 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:43:17] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:43:18,214 - INFO - Prompt processing progress: 177/178
+2026-11-23 04:43:18,255 - INFO - Prompt processing progress: 178/178
+2026-11-23 04:43:18,972 - INFO - Prompt Cache: 10 sequences, 5.99 GB
+2026-11-23 04:43:18,972 - INFO - - assistant: 10 sequences, 5.99 GB
+2026-11-23 04:43:18,972 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:43:18,972 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:43:18] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:43:19,075 - INFO - Prompt processing progress: 19/200
+2026-11-23 04:43:19,343 - INFO - Prompt processing progress: 199/200
+2026-11-23 04:43:19,382 - INFO - Prompt processing progress: 200/200
+2026-11-23 04:43:30,583 - INFO - Prompt Cache: 10 sequences, 6.04 GB
+2026-11-23 04:43:30,584 - INFO - - assistant: 10 sequences, 6.04 GB
+2026-11-23 04:43:30,584 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:43:30,584 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:43:30] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:43:30,934 - INFO - Prompt processing progress: 202/203
+2026-11-23 04:43:30,973 - INFO - Prompt processing progress: 203/203
+2026-11-23 04:43:38,079 - INFO - Prompt Cache: 10 sequences, 6.06 GB
+2026-11-23 04:43:38,079 - INFO - - assistant: 10 sequences, 6.06 GB
+2026-11-23 04:43:38,079 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:43:38,079 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:43:38] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:43:38,279 - INFO - Prompt processing progress: 97/98
+2026-11-23 04:43:38,320 - INFO - Prompt processing progress: 98/98
+2026-11-23 04:43:47,687 - INFO - Prompt Cache: 10 sequences, 6.04 GB
+2026-11-23 04:43:47,687 - INFO - - assistant: 10 sequences, 6.04 GB
+2026-11-23 04:43:47,687 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:43:47,687 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:43:47] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:43:47,892 - INFO - Prompt processing progress: 97/98
+2026-11-23 04:43:47,932 - INFO - Prompt processing progress: 98/98
+2026-11-23 04:43:55,577 - INFO - Prompt Cache: 10 sequences, 6.03 GB
+2026-11-23 04:43:55,577 - INFO - - assistant: 10 sequences, 6.03 GB
+2026-11-23 04:43:55,577 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:43:55,577 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:43:55] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:43:55,695 - INFO - Prompt processing progress: 56/156
+2026-11-23 04:43:55,894 - INFO - Prompt processing progress: 155/156
+2026-11-23 04:43:55,933 - INFO - Prompt processing progress: 156/156
+2026-11-23 04:43:56,799 - INFO - Prompt Cache: 10 sequences, 6.03 GB
+2026-11-23 04:43:56,799 - INFO - - assistant: 10 sequences, 6.03 GB
+2026-11-23 04:43:56,799 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:43:56,799 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:43:56] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:43:57,066 - INFO - Prompt processing progress: 130/131
+2026-11-23 04:43:57,107 - INFO - Prompt processing progress: 131/131
+2026-11-23 04:44:06,496 - INFO - Prompt Cache: 10 sequences, 6.03 GB
+2026-11-23 04:44:06,496 - INFO - - assistant: 10 sequences, 6.03 GB
+2026-11-23 04:44:06,496 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:44:06,496 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:44:06] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:44:06,683 - INFO - Prompt processing progress: 92/93
+2026-11-23 04:44:06,724 - INFO - Prompt processing progress: 93/93
+2026-11-23 04:44:21,394 - INFO - Prompt Cache: 10 sequences, 6.06 GB
+2026-11-23 04:44:21,394 - INFO - - assistant: 10 sequences, 6.06 GB
+2026-11-23 04:44:21,394 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:44:21,394 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:44:21] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:44:24,436 - INFO - Prompt processing progress: 2048/2127
+2026-11-23 04:44:24,629 - INFO - Prompt processing progress: 2126/2127
+2026-11-23 04:44:24,672 - INFO - Prompt processing progress: 2127/2127
+2026-11-23 04:44:27,449 - INFO - Prompt Cache: 10 sequences, 5.98 GB
+2026-11-23 04:44:27,449 - INFO - - assistant: 10 sequences, 5.98 GB
+2026-11-23 04:44:27,449 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:44:27,449 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:44:27] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:44:27,621 - INFO - Prompt processing progress: 69/70
+2026-11-23 04:44:27,661 - INFO - Prompt processing progress: 70/70
+2026-11-23 04:44:28,376 - INFO - Prompt Cache: 10 sequences, 5.95 GB
+2026-11-23 04:44:28,376 - INFO - - assistant: 10 sequences, 5.95 GB
+2026-11-23 04:44:28,376 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:44:28,376 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:44:28] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:44:28,553 - INFO - Prompt processing progress: 85/229
+2026-11-23 04:44:28,805 - INFO - Prompt processing progress: 228/229
+2026-11-23 04:44:28,845 - INFO - Prompt processing progress: 229/229
+2026-11-23 04:44:38,276 - INFO - Prompt Cache: 10 sequences, 5.98 GB
+2026-11-23 04:44:38,276 - INFO - - assistant: 10 sequences, 5.98 GB
+2026-11-23 04:44:38,276 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:44:38,276 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:44:38] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:44:38,449 - INFO - Prompt processing progress: 91/92
+2026-11-23 04:44:38,489 - INFO - Prompt processing progress: 92/92
+2026-11-23 04:44:43,727 - INFO - Prompt Cache: 10 sequences, 5.95 GB
+2026-11-23 04:44:43,728 - INFO - - assistant: 10 sequences, 5.95 GB
+2026-11-23 04:44:43,728 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:44:43,728 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:44:43] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:44:43,919 - INFO - Prompt processing progress: 119/120
+2026-11-23 04:44:43,960 - INFO - Prompt processing progress: 120/120
+2026-11-23 04:44:55,902 - INFO - Prompt Cache: 10 sequences, 5.96 GB
+2026-11-23 04:44:55,902 - INFO - - assistant: 10 sequences, 5.96 GB
+2026-11-23 04:44:55,902 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:44:55,902 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:44:55] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:44:56,016 - INFO - Prompt processing progress: 38/141
+2026-11-23 04:44:56,211 - INFO - Prompt processing progress: 140/141
+2026-11-23 04:44:56,251 - INFO - Prompt processing progress: 141/141
+2026-11-23 04:45:13,277 - INFO - Prompt Cache: 10 sequences, 5.99 GB
+2026-11-23 04:45:13,277 - INFO - - assistant: 10 sequences, 5.99 GB
+2026-11-23 04:45:13,277 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:45:13,277 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:45:13] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:45:13,460 - INFO - Prompt processing progress: 96/97
+2026-11-23 04:45:13,500 - INFO - Prompt processing progress: 97/97
+2026-11-23 04:45:19,653 - INFO - Prompt Cache: 10 sequences, 5.98 GB
+2026-11-23 04:45:19,653 - INFO - - assistant: 10 sequences, 5.98 GB
+2026-11-23 04:45:19,653 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:45:19,653 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:45:19] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:45:19,859 - INFO - Prompt processing progress: 105/106
+2026-11-23 04:45:19,899 - INFO - Prompt processing progress: 106/106
+2026-11-23 04:45:23,388 - INFO - Prompt Cache: 10 sequences, 5.99 GB
+2026-11-23 04:45:23,388 - INFO - - assistant: 10 sequences, 5.99 GB
+2026-11-23 04:45:23,388 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:45:23,388 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:45:23] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:45:23,491 - INFO - Prompt processing progress: 21/131
+2026-11-23 04:45:23,685 - INFO - Prompt processing progress: 130/131
+2026-11-23 04:45:23,725 - INFO - Prompt processing progress: 131/131
+2026-11-23 04:45:30,915 - INFO - Prompt Cache: 10 sequences, 5.98 GB
+2026-11-23 04:45:30,915 - INFO - - assistant: 10 sequences, 5.98 GB
+2026-11-23 04:45:30,915 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:45:30,915 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:45:30] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:45:31,093 - INFO - Prompt processing progress: 66/67
+2026-11-23 04:45:31,133 - INFO - Prompt processing progress: 67/67
+2026-11-23 04:45:40,957 - INFO - Prompt Cache: 10 sequences, 5.95 GB
+2026-11-23 04:45:40,957 - INFO - - assistant: 10 sequences, 5.95 GB
+2026-11-23 04:45:40,957 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:45:40,957 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:45:40] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:45:41,157 - INFO - Prompt processing progress: 104/105
+2026-11-23 04:45:41,197 - INFO - Prompt processing progress: 105/105
+2026-11-23 04:45:47,427 - INFO - Prompt Cache: 10 sequences, 5.70 GB
+2026-11-23 04:45:47,427 - INFO - - assistant: 10 sequences, 5.70 GB
+2026-11-23 04:45:47,427 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:45:47,427 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:45:47] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:45:47,640 - INFO - Prompt processing progress: 124/125
+2026-11-23 04:45:47,681 - INFO - Prompt processing progress: 125/125
+2026-11-23 04:45:48,438 - INFO - Prompt Cache: 10 sequences, 5.70 GB
+2026-11-23 04:45:48,438 - INFO - - assistant: 10 sequences, 5.70 GB
+2026-11-23 04:45:48,438 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:45:48,438 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:45:48] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:45:48,545 - INFO - Prompt processing progress: 18/106
+2026-11-23 04:45:48,723 - INFO - Prompt processing progress: 105/106
+2026-11-23 04:45:48,762 - INFO - Prompt processing progress: 106/106
+2026-11-23 04:45:51,997 - INFO - Prompt Cache: 10 sequences, 5.67 GB
+2026-11-23 04:45:51,998 - INFO - - assistant: 10 sequences, 5.67 GB
+2026-11-23 04:45:51,998 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:45:51,998 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:45:51] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:45:52,189 - INFO - Prompt processing progress: 100/101
+2026-11-23 04:45:52,230 - INFO - Prompt processing progress: 101/101
+2026-11-23 04:45:52,738 - INFO - Prompt Cache: 10 sequences, 5.65 GB
+2026-11-23 04:45:52,738 - INFO - - assistant: 10 sequences, 5.65 GB
+2026-11-23 04:45:52,738 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:45:52,738 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:45:52] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:45:52,924 - INFO - Prompt processing progress: 93/94
+2026-11-23 04:45:52,964 - INFO - Prompt processing progress: 94/94
+2026-11-23 04:46:08,810 - INFO - Prompt Cache: 10 sequences, 5.66 GB
+2026-11-23 04:46:08,810 - INFO - - assistant: 10 sequences, 5.66 GB
+2026-11-23 04:46:08,810 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:46:08,810 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:46:08] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:46:08,994 - INFO - Prompt processing progress: 80/81
+2026-11-23 04:46:09,034 - INFO - Prompt processing progress: 81/81
+2026-11-23 04:46:20,486 - INFO - Prompt Cache: 10 sequences, 5.64 GB
+2026-11-23 04:46:20,486 - INFO - - assistant: 10 sequences, 5.64 GB
+2026-11-23 04:46:20,486 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:46:20,486 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:46:20] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:46:20,664 - INFO - Prompt processing progress: 85/317
+2026-11-23 04:46:21,064 - INFO - Prompt processing progress: 316/317
+2026-11-23 04:46:21,106 - INFO - Prompt processing progress: 317/317
+2026-11-23 04:46:35,903 - INFO - Prompt Cache: 10 sequences, 5.69 GB
+2026-11-23 04:46:35,903 - INFO - - assistant: 10 sequences, 5.69 GB
+2026-11-23 04:46:35,903 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:46:35,903 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:46:35] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:46:38,899 - INFO - Prompt processing progress: 2048/3722
+2026-11-23 04:46:41,201 - INFO - Prompt processing progress: 3721/3722
+2026-11-23 04:46:41,246 - INFO - Prompt processing progress: 3722/3722
+2026-11-23 04:46:47,502 - INFO - Prompt Cache: 10 sequences, 6.18 GB
+2026-11-23 04:46:47,502 - INFO - - assistant: 10 sequences, 6.18 GB
+2026-11-23 04:46:47,502 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:46:47,502 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:46:47] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:46:47,794 - INFO - Prompt processing progress: 162/163
+2026-11-23 04:46:47,835 - INFO - Prompt processing progress: 163/163
+2026-11-23 04:46:56,319 - INFO - Prompt Cache: 10 sequences, 6.19 GB
+2026-11-23 04:46:56,319 - INFO - - assistant: 10 sequences, 6.19 GB
+2026-11-23 04:46:56,319 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:46:56,319 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:46:56] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:46:56,442 - INFO - Prompt processing progress: 56/280
+2026-11-23 04:46:56,829 - INFO - Prompt processing progress: 279/280
+2026-11-23 04:46:56,870 - INFO - Prompt processing progress: 280/280
+2026-11-23 04:47:03,864 - INFO - Prompt Cache: 10 sequences, 6.21 GB
+2026-11-23 04:47:03,864 - INFO - - assistant: 10 sequences, 6.21 GB
+2026-11-23 04:47:03,864 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:47:03,864 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:47:03] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:47:03,985 - INFO - Prompt processing progress: 39/191
+2026-11-23 04:47:04,262 - INFO - Prompt processing progress: 190/191
+2026-11-23 04:47:04,301 - INFO - Prompt processing progress: 191/191
+2026-11-23 04:47:12,379 - INFO - Prompt Cache: 10 sequences, 6.22 GB
+2026-11-23 04:47:12,380 - INFO - - assistant: 10 sequences, 6.22 GB
+2026-11-23 04:47:12,380 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:47:12,380 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:47:12] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:47:12,571 - INFO - Prompt processing progress: 89/90
+2026-11-23 04:47:12,613 - INFO - Prompt processing progress: 90/90
+2026-11-23 04:47:18,406 - INFO - Prompt Cache: 10 sequences, 6.24 GB
+2026-11-23 04:47:18,406 - INFO - - assistant: 10 sequences, 6.24 GB
+2026-11-23 04:47:18,406 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:47:18,406 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:47:18] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:47:18,678 - INFO - Prompt processing progress: 139/140
+2026-11-23 04:47:18,719 - INFO - Prompt processing progress: 140/140
+2026-11-23 04:47:19,085 - INFO - Prompt Cache: 10 sequences, 6.24 GB
+2026-11-23 04:47:19,085 - INFO - - assistant: 10 sequences, 6.24 GB
+2026-11-23 04:47:19,085 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:47:19,085 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:47:19] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:47:19,388 - INFO - Prompt processing progress: 147/148
+2026-11-23 04:47:19,429 - INFO - Prompt processing progress: 148/148
+2026-11-23 04:47:37,657 - INFO - Prompt Cache: 10 sequences, 6.31 GB
+2026-11-23 04:47:37,657 - INFO - - assistant: 10 sequences, 6.31 GB
+2026-11-23 04:47:37,657 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:47:37,657 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:47:37] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:47:37,933 - INFO - Prompt processing progress: 139/140
+2026-11-23 04:47:37,975 - INFO - Prompt processing progress: 140/140
+2026-11-23 04:47:48,967 - INFO - Prompt Cache: 10 sequences, 6.30 GB
+2026-11-23 04:47:48,967 - INFO - - assistant: 10 sequences, 6.30 GB
+2026-11-23 04:47:48,967 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:47:48,967 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:47:48] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:47:49,245 - INFO - Prompt processing progress: 140/141
+2026-11-23 04:47:49,285 - INFO - Prompt processing progress: 141/141
+2026-11-23 04:47:56,753 - INFO - Prompt Cache: 10 sequences, 6.30 GB
+2026-11-23 04:47:56,753 - INFO - - assistant: 10 sequences, 6.30 GB
+2026-11-23 04:47:56,753 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:47:56,753 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:47:56] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:47:56,870 - INFO - Prompt processing progress: 39/150
+2026-11-23 04:47:57,070 - INFO - Prompt processing progress: 149/150
+2026-11-23 04:47:57,109 - INFO - Prompt processing progress: 150/150
+2026-11-23 04:47:58,292 - INFO - Prompt Cache: 10 sequences, 6.23 GB
+2026-11-23 04:47:58,292 - INFO - - assistant: 10 sequences, 6.23 GB
+2026-11-23 04:47:58,292 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:47:58,292 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:47:58] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:47:58,492 - INFO - Prompt processing progress: 112/113
+2026-11-23 04:47:58,532 - INFO - Prompt processing progress: 113/113
+2026-11-23 04:48:16,762 - INFO - Prompt Cache: 10 sequences, 5.80 GB
+2026-11-23 04:48:16,762 - INFO - - assistant: 10 sequences, 5.80 GB
+2026-11-23 04:48:16,762 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:48:16,762 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:48:16] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:48:16,935 - INFO - Prompt processing progress: 74/75
+2026-11-23 04:48:16,976 - INFO - Prompt processing progress: 75/75
+2026-11-23 04:48:17,768 - INFO - Prompt Cache: 10 sequences, 5.76 GB
+2026-11-23 04:48:17,768 - INFO - - assistant: 10 sequences, 5.76 GB
+2026-11-23 04:48:17,768 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:48:17,768 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:48:17] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:48:17,978 - INFO - Prompt processing progress: 122/123
+2026-11-23 04:48:18,019 - INFO - Prompt processing progress: 123/123
+2026-11-23 04:48:27,158 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:48:27,158 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:48:27,158 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:48:27,158 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:48:27] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:48:27,340 - INFO - Prompt processing progress: 91/92
+2026-11-23 04:48:27,380 - INFO - Prompt processing progress: 92/92
+2026-11-23 04:48:29,701 - INFO - Prompt Cache: 10 sequences, 5.72 GB
+2026-11-23 04:48:29,701 - INFO - - assistant: 10 sequences, 5.72 GB
+2026-11-23 04:48:29,701 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:48:29,701 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:48:29] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:48:29,883 - INFO - Prompt processing progress: 87/88
+2026-11-23 04:48:29,922 - INFO - Prompt processing progress: 88/88
+2026-11-23 04:48:38,352 - INFO - Prompt Cache: 10 sequences, 5.73 GB
+2026-11-23 04:48:38,352 - INFO - - assistant: 10 sequences, 5.73 GB
+2026-11-23 04:48:38,352 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:48:38,352 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:48:38] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:48:38,465 - INFO - Prompt processing progress: 22/143
+2026-11-23 04:48:38,660 - INFO - Prompt processing progress: 142/143
+2026-11-23 04:48:38,699 - INFO - Prompt processing progress: 143/143
+2026-11-23 04:48:47,481 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:48:47,481 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:48:47,481 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:48:47,481 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:48:47] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:48:47,685 - INFO - Prompt processing progress: 125/126
+2026-11-23 04:48:47,725 - INFO - Prompt processing progress: 126/126
+2026-11-23 04:48:51,497 - INFO - Prompt Cache: 10 sequences, 5.69 GB
+2026-11-23 04:48:51,497 - INFO - - assistant: 10 sequences, 5.69 GB
+2026-11-23 04:48:51,497 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:48:51,497 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:48:51] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:48:51,609 - INFO - Prompt processing progress: 19/512
+2026-11-23 04:48:52,337 - INFO - Prompt processing progress: 511/512
+2026-11-23 04:48:52,379 - INFO - Prompt processing progress: 512/512
+2026-11-23 04:49:06,318 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:49:06,318 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:49:06,318 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:49:06,318 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:49:06] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:49:06,504 - INFO - Prompt processing progress: 86/87
+2026-11-23 04:49:06,545 - INFO - Prompt processing progress: 87/87
+2026-11-23 04:49:11,559 - INFO - Prompt Cache: 10 sequences, 5.73 GB
+2026-11-23 04:49:11,559 - INFO - - assistant: 10 sequences, 5.73 GB
+2026-11-23 04:49:11,559 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:49:11,559 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:49:11] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:49:11,745 - INFO - Prompt processing progress: 92/93
+2026-11-23 04:49:11,785 - INFO - Prompt processing progress: 93/93
+2026-11-23 04:49:18,614 - INFO - Prompt Cache: 10 sequences, 5.75 GB
+2026-11-23 04:49:18,614 - INFO - - assistant: 10 sequences, 5.75 GB
+2026-11-23 04:49:18,614 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:49:18,614 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:49:18] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:49:18,728 - INFO - Prompt processing progress: 38/894
+2026-11-23 04:49:20,058 - INFO - Prompt processing progress: 893/894
+2026-11-23 04:49:20,100 - INFO - Prompt processing progress: 894/894
+2026-11-23 04:49:38,378 - INFO - Prompt Cache: 10 sequences, 5.85 GB
+2026-11-23 04:49:38,378 - INFO - - assistant: 10 sequences, 5.85 GB
+2026-11-23 04:49:38,378 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:49:38,378 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:49:38] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:49:39,704 - INFO - Prompt processing progress: 856/857
+2026-11-23 04:49:39,746 - INFO - Prompt processing progress: 857/857
+2026-11-23 04:49:49,686 - INFO - Prompt Cache: 10 sequences, 5.98 GB
+2026-11-23 04:49:49,686 - INFO - - assistant: 10 sequences, 5.98 GB
+2026-11-23 04:49:49,686 - INFO - - user: 0 sequences, 0.00 GB
+2026-11-23 04:49:49,686 - INFO - - system: 0 sequences, 0.00 GB
+127.0.0.1 - - [23/Nov/2026 04:49:49] "POST /v1/chat/completions HTTP/1.1" 200 -
+2026-11-23 04:49:49,869 - INFO - Prompt processing progress: 93/94
+2026-11-23 04:49:49,909 - INFO - Prompt processing progress: 94/94

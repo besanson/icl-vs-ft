@@ -1,0 +1,11 @@
+[INFO] Loading
+[INFO] Using dtype: bfloat16
+
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching 10 files:  60%|██████    | 6/10 [00:00<00:00, 13.37it/s]
+Fetching 10 files:  60%|██████    | 6/10 [00:20<00:00, 13.37it/s]
+Fetching 10 files:  70%|███████   | 7/10 [02:03<01:11, 23.69s/it]
+Fetching 10 files:  80%|████████  | 8/10 [02:26<00:47, 23.67s/it]
+Fetching 10 files:  90%|█████████ | 9/10 [03:16<00:29, 29.74s/it]
+Fetching 10 files: 100%|██████████| 10/10 [03:35<00:00, 26.97s/it]
+Fetching 10 files: 100%|██████████| 10/10 [03:35<00:00, 21.51s/it]

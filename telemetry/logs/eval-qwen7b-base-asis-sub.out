@@ -1,0 +1,313 @@
+mode=asis max_tokens=512 model=mlx-community/Qwen2.5-7B-Instruct-bf16 adapter=None records=225 done=0 pending=225
+  niv.389698       ttft=0.3641s prompt=145 out=329 norm_em=0
+  niv.196934       ttft=0.259s prompt=82 out=160 norm_em=0
+  niv.133863       ttft=0.4203s prompt=181 out=352 norm_em=0
+  t0.1750433       ttft=0.3759s prompt=165 out=512 norm_em=0
+  niv.412766       ttft=0.3177s prompt=131 out=218 norm_em=0
+  niv.78144        ttft=0.249s prompt=152 out=257 norm_em=0
+  niv.171032       ttft=0.2478s prompt=154 out=241 norm_em=0
+  niv.252017       ttft=0.3341s prompt=185 out=295 norm_em=0
+  t0.1057977       ttft=0.3172s prompt=156 out=398 norm_em=0
+  t0.1309220       ttft=0.3207s prompt=202 out=427 norm_em=0
+  t0.1915503       ttft=0.2913s prompt=168 out=270 norm_em=0
+  t0.1065248       ttft=0.3228s prompt=162 out=306 norm_em=0
+  niv.80711        ttft=0.2752s prompt=196 out=356 norm_em=0
+  niv.333806       ttft=0.2907s prompt=188 out=262 norm_em=0
+  niv.75484        ttft=0.2926s prompt=186 out=321 norm_em=0
+  niv.247471       ttft=0.2449s prompt=183 out=314 norm_em=0
+  niv.287542       ttft=0.2431s prompt=143 out=358 norm_em=0
+  niv.242678       ttft=0.2306s prompt=142 out=353 norm_em=0
+  t0.1586053       ttft=0.3133s prompt=216 out=254 norm_em=0
+  t0.1687767       ttft=0.233s prompt=119 out=383 norm_em=0
+  niv.368855       ttft=0.3585s prompt=164 out=214 norm_em=0
+  t0.1496188       ttft=0.2428s prompt=134 out=421 norm_em=0
+  niv.210004       ttft=0.2451s prompt=133 out=209 norm_em=0
+  t0.895441        ttft=2.861s prompt=2523 out=512 norm_em=0
+  niv.147414       ttft=0.836s prompt=598 out=506 norm_em=0
+  niv.283819       ttft=0.5776s prompt=368 out=241 norm_em=0
+  t0.1498961       ttft=0.2432s prompt=190 out=495 norm_em=0
+  niv.212508       ttft=0.2478s prompt=152 out=85 norm_em=0
+  niv.419487       ttft=0.3627s prompt=250 out=80 norm_em=0
+  niv.41097        ttft=0.3144s prompt=141 out=215 norm_em=0
+  niv.134617       ttft=0.3057s prompt=124 out=275 norm_em=0
+  niv.98364        ttft=0.2605s prompt=163 out=182 norm_em=0
+  niv.277446       ttft=0.312s prompt=146 out=254 norm_em=0
+  t0.9844          ttft=0.2441s prompt=153 out=250 norm_em=0
+  t0.133344        ttft=0.3581s prompt=164 out=407 norm_em=0
+  t0.281264        ttft=0.2325s prompt=119 out=317 norm_em=0
+  t0.674194        ttft=0.2474s prompt=203 out=434 norm_em=0
+  niv.119290       ttft=0.2284s prompt=138 out=285 norm_em=0
+  t0.890368        ttft=0.2456s prompt=142 out=255 norm_em=0
+  niv.124458       ttft=0.3145s prompt=140 out=141 norm_em=0
+  t0.1294159       ttft=0.2293s prompt=153 out=268 norm_em=0
+  t0.181183        ttft=0.231s prompt=141 out=302 norm_em=0
+  t0.484869        ttft=0.1835s prompt=141 out=431 norm_em=0
+  niv.367904       ttft=0.3864s prompt=197 out=277 norm_em=0
+  t0.1303643       ttft=0.3108s prompt=140 out=399 norm_em=0
+  niv.38530        ttft=0.4621s prompt=229 out=319 norm_em=0
+  niv.23990        ttft=0.3517s prompt=246 out=303 norm_em=0
+  niv.248002       ttft=0.2291s prompt=139 out=238 norm_em=0
+  t0.530730        ttft=0.2445s prompt=182 out=512 norm_em=0
+  niv.328583       ttft=0.2468s prompt=166 out=270 norm_em=0
+  t0.1430891       ttft=0.3158s prompt=202 out=512 norm_em=0
+  t0.1562793       ttft=0.2882s prompt=165 out=423 norm_em=0
+  niv.101623       ttft=0.3675s prompt=286 out=255 norm_em=0
+  niv.334657       ttft=0.3978s prompt=236 out=310 norm_em=0
+  niv.394418       ttft=0.3104s prompt=123 out=192 norm_em=0
+  t0.700358        ttft=0.2903s prompt=173 out=376 norm_em=0
+  t0.1114052       ttft=0.2435s prompt=160 out=307 norm_em=0
+  niv.342995       ttft=0.2462s prompt=158 out=360 norm_em=0
+  niv.249989       ttft=0.2307s prompt=108 out=178 norm_em=0
+  niv.149676       ttft=0.2286s prompt=105 out=147 norm_em=0
+  t0.1310317       ttft=0.2441s prompt=168 out=264 norm_em=0
+  t0.1785609       ttft=0.2307s prompt=120 out=512 norm_em=0
+  niv.275559       ttft=0.2455s prompt=161 out=291 norm_em=0
+  niv.58350        ttft=0.3195s prompt=152 out=365 norm_em=0
+  t0.333486        ttft=1.1019s prompt=914 out=319 norm_em=0
+  niv.311709       ttft=0.168s prompt=106 out=177 norm_em=0
+  niv.34605        ttft=0.4464s prompt=241 out=261 norm_em=0
+  niv.402679       ttft=0.2458s prompt=159 out=359 norm_em=0
+  niv.50598        ttft=0.1765s prompt=108 out=218 norm_em=0
+  t0.622597        ttft=0.3145s prompt=204 out=354 norm_em=0
+  t0.1598613       ttft=0.1794s prompt=131 out=512 norm_em=0
+  niv.337863       ttft=0.2419s prompt=143 out=250 norm_em=0
+  t0.1013436       ttft=0.2472s prompt=170 out=336 norm_em=0
+  niv.316481       ttft=0.2296s prompt=123 out=201 norm_em=0
+  niv.190028       ttft=0.3959s prompt=169 out=255 norm_em=0
+  niv.336435       ttft=0.3249s prompt=183 out=301 norm_em=0
+  t0.259761        ttft=0.387s prompt=222 out=341 norm_em=0
+  niv.108620       ttft=0.3688s prompt=254 out=290 norm_em=0
+  niv.434334       ttft=0.6128s prompt=480 out=242 norm_em=0
+  niv.277719       ttft=0.2622s prompt=175 out=283 norm_em=0
+  t0.860197        ttft=0.3167s prompt=203 out=362 norm_em=0
+  t0.472921        ttft=0.3195s prompt=229 out=327 norm_em=0
+  t0.304050        ttft=0.3831s prompt=180 out=448 norm_em=0
+  t0.1267463       ttft=0.2439s prompt=156 out=275 norm_em=0
+  niv.250856       ttft=0.2912s prompt=173 out=336 norm_em=0
+  niv.202583       ttft=0.246s prompt=177 out=278 norm_em=0
+  t0.1146225       ttft=0.2467s prompt=211 out=314 norm_em=0
+  niv.16486        ttft=0.2449s prompt=149 out=232 norm_em=0
+  niv.68674        ttft=0.4392s prompt=275 out=90 norm_em=0
+  niv.198213       ttft=0.2881s prompt=164 out=94 norm_em=0
+  niv.95622        ttft=0.3089s prompt=143 out=181 norm_em=0
+  t0.789464        ttft=0.2897s prompt=163 out=512 norm_em=0
+  t0.1518678       ttft=0.1796s prompt=134 out=261 norm_em=0
+  niv.223443       ttft=0.3674s prompt=259 out=232 norm_em=0
+  niv.296415       ttft=0.2928s prompt=165 out=255 norm_em=0
+  t0.918013        ttft=0.1804s prompt=135 out=319 norm_em=0
+  niv.307239       ttft=0.2913s prompt=162 out=380 norm_em=0
+  niv.146288       ttft=0.2336s prompt=134 out=229 norm_em=0
+  t0.952723        ttft=0.2431s prompt=149 out=297 norm_em=0
+  niv.88264        ttft=0.2436s prompt=138 out=310 norm_em=0
+  t0.1140024       ttft=0.3191s prompt=219 out=285 norm_em=0
+  niv.89003        ttft=0.3187s prompt=186 out=153 norm_em=0
+  niv.50418        ttft=0.4096s prompt=217 out=220 norm_em=0
+  t0.152756        ttft=0.3195s prompt=233 out=307 norm_em=0
+  t0.1102606       ttft=0.2416s prompt=146 out=352 norm_em=0
+  niv.8081         ttft=0.5301s prompt=303 out=325 norm_em=0
+  niv.325917       ttft=0.2125s prompt=144 out=229 norm_em=0
+  t0.486007        ttft=0.314s prompt=194 out=289 norm_em=0
+  niv.430228       ttft=0.2322s prompt=126 out=334 norm_em=0
+  niv.367491       ttft=0.3241s prompt=169 out=248 norm_em=0
+  niv.173832       ttft=0.3124s prompt=174 out=105 norm_em=0
+  t0.1716500       ttft=0.3813s prompt=200 out=370 norm_em=0
+  t0.1394524       ttft=0.2479s prompt=215 out=277 norm_em=0
+  t0.1609345       ttft=0.2913s prompt=238 out=255 norm_em=0
+  niv.413272       ttft=0.1825s prompt=127 out=289 norm_em=0
+  niv.34408        ttft=0.2762s prompt=204 out=282 norm_em=0
+  t0.271160        ttft=0.3124s prompt=131 out=403 norm_em=0
+  niv.313841       ttft=0.3142s prompt=149 out=41 norm_em=0
+  niv.245566       ttft=0.2274s prompt=128 out=244 norm_em=0
+  niv.418607       ttft=0.2293s prompt=114 out=243 norm_em=1
+  t0.1221143       ttft=0.2919s prompt=167 out=307 norm_em=0
+  niv.38350        ttft=0.2296s prompt=131 out=280 norm_em=0
+  niv.39219        ttft=0.2311s prompt=147 out=306 norm_em=0
+  t0.1046347       ttft=0.1812s prompt=146 out=378 norm_em=0
+  niv.165647       ttft=0.307s prompt=145 out=179 norm_em=0
+  niv.6189         ttft=0.444s prompt=255 out=337 norm_em=0
+  niv.29416        ttft=0.2295s prompt=124 out=384 norm_em=0
+  t0.474355        ttft=0.317s prompt=196 out=257 norm_em=0
+  niv.287025       ttft=0.231s prompt=111 out=366 norm_em=0
+  niv.439943       ttft=0.4881s prompt=268 out=268 norm_em=0
+  niv.206064       ttft=0.322s prompt=148 out=406 norm_em=0
+  niv.274637       ttft=0.277s prompt=195 out=217 norm_em=0
+  niv.35649        ttft=0.4357s prompt=219 out=196 norm_em=0
+  niv.96958        ttft=0.2433s prompt=147 out=280 norm_em=0
+  niv.121790       ttft=0.2436s prompt=134 out=222 norm_em=0
+  t0.148534        ttft=0.2904s prompt=169 out=279 norm_em=0
+  niv.273341       ttft=0.4032s prompt=242 out=385 norm_em=0
+  niv.259453       ttft=0.3807s prompt=306 out=278 norm_em=0
+  niv.19977        ttft=0.2896s prompt=156 out=130 norm_em=0
+  niv.344508       ttft=0.2867s prompt=155 out=192 norm_em=0
+  niv.248012       ttft=0.4503s prompt=272 out=317 norm_em=0
+  niv.171381       ttft=0.2449s prompt=192 out=288 norm_em=0
+  t0.1201944       ttft=0.3962s prompt=211 out=369 norm_em=0
+  t0.605750        ttft=0.2471s prompt=210 out=248 norm_em=0
+  t0.1329218       ttft=0.2893s prompt=168 out=310 norm_em=0
+  niv.102417       ttft=0.4612s prompt=218 out=260 norm_em=0
+  niv.372609       ttft=0.2425s prompt=151 out=287 norm_em=0
+  t0.87916         ttft=0.3152s prompt=208 out=297 norm_em=0
+  t0.1759916       ttft=0.3821s prompt=187 out=405 norm_em=0
+  t0.926468        ttft=0.1669s prompt=125 out=222 norm_em=0
+  niv.204429       ttft=0.291s prompt=194 out=311 norm_em=0
+  niv.211886       ttft=0.2902s prompt=166 out=291 norm_em=0
+  niv.395892       ttft=0.2295s prompt=128 out=291 norm_em=0
+  niv.106552       ttft=0.3141s prompt=187 out=244 norm_em=0
+  niv.338971       ttft=0.315s prompt=154 out=49 norm_em=0
+  t0.704335        ttft=0.3639s prompt=246 out=396 norm_em=0
+  niv.107948       ttft=0.3152s prompt=202 out=283 norm_em=0
+  niv.168800       ttft=0.4477s prompt=272 out=368 norm_em=0
+  niv.228751       ttft=0.4368s prompt=236 out=204 norm_em=0
+  niv.300289       ttft=0.3174s prompt=213 out=295 norm_em=0
+  t0.729000        ttft=0.2329s prompt=123 out=337 norm_em=0
+  t0.1140963       ttft=0.2298s prompt=112 out=506 norm_em=0
+  niv.178323       ttft=0.314s prompt=159 out=234 norm_em=0
+  niv.164396       ttft=0.1828s prompt=93 out=303 norm_em=0
+  niv.164619       ttft=0.5027s prompt=349 out=57 norm_em=0
+  t0.1626314       ttft=0.3106s prompt=200 out=298 norm_em=0
+  niv.146143       ttft=0.2453s prompt=144 out=241 norm_em=0
+  niv.153340       ttft=0.6201s prompt=352 out=281 norm_em=0
+  niv.154563       ttft=0.3108s prompt=135 out=182 norm_em=0
+  niv.313007       ttft=0.2428s prompt=151 out=272 norm_em=0
+  t0.642471        ttft=0.5942s prompt=403 out=283 norm_em=0
+  t0.116710        ttft=0.2491s prompt=156 out=512 norm_em=0
+  niv.101153       ttft=0.3698s prompt=177 out=365 norm_em=0
+  t0.591386        ttft=0.3165s prompt=201 out=311 norm_em=0
+  niv.374820       ttft=0.242s prompt=147 out=305 norm_em=0
+  t0.996314        ttft=3.2869s prompt=2796 out=221 norm_em=0
+  t0.452409        ttft=0.3059s prompt=210 out=257 norm_em=0
+  niv.343473       ttft=0.3105s prompt=221 out=319 norm_em=0
+  niv.433555       ttft=0.3778s prompt=210 out=175 norm_em=0
+  t0.1589978       ttft=0.3622s prompt=274 out=282 norm_em=0
+  niv.166673       ttft=0.2484s prompt=129 out=263 norm_em=0
+  niv.129672       ttft=0.2433s prompt=120 out=181 norm_em=0
+  niv.163956       ttft=0.3235s prompt=164 out=289 norm_em=0
+  niv.324123       ttft=0.2899s prompt=163 out=215 norm_em=0
+  niv.432232       ttft=0.2333s prompt=157 out=319 norm_em=0
+  t0.267973        ttft=2.719s prompt=2251 out=258 norm_em=0
+  niv.71242        ttft=0.2244s prompt=118 out=285 norm_em=0
+  niv.262061       ttft=0.4687s prompt=240 out=288 norm_em=0
+  t0.1735731       ttft=0.2326s prompt=125 out=247 norm_em=0
+  niv.153952       ttft=0.2463s prompt=161 out=349 norm_em=0
+  niv.2586         ttft=0.3216s prompt=146 out=381 norm_em=0
+  t0.9312          ttft=0.2302s prompt=128 out=345 norm_em=0
+  niv.296078       ttft=0.2441s prompt=128 out=182 norm_em=0
+  t0.919927        ttft=0.3113s prompt=143 out=511 norm_em=0
+  niv.203451       ttft=0.2294s prompt=99 out=232 norm_em=0
+  niv.274761       ttft=0.2439s prompt=128 out=217 norm_em=0
+  niv.358907       ttft=0.249s prompt=168 out=277 norm_em=0
+  niv.434284       ttft=0.2995s prompt=114 out=29 norm_em=0
+  niv.159616       ttft=0.2428s prompt=132 out=218 norm_em=0
+  t0.1158504       ttft=0.2427s prompt=130 out=292 norm_em=0
+  niv.237475       ttft=0.2292s prompt=108 out=68 norm_em=0
+  niv.24054        ttft=0.5406s prompt=320 out=231 norm_em=0
+  t0.743302        ttft=4.4584s prompt=3911 out=354 norm_em=0
+  niv.162600       ttft=0.3233s prompt=225 out=284 norm_em=0
+  niv.13014        ttft=0.4363s prompt=288 out=300 norm_em=0
+  niv.420735       ttft=0.4012s prompt=203 out=221 norm_em=0
+  t0.1503008       ttft=0.2323s prompt=139 out=283 norm_em=0
+  niv.5361         ttft=0.2945s prompt=206 out=256 norm_em=0
+  t0.1426074       ttft=0.3329s prompt=192 out=425 norm_em=0
+  niv.78166        ttft=0.2922s prompt=167 out=96 norm_em=0
+  niv.14191        ttft=0.2897s prompt=214 out=322 norm_em=0
+  niv.165330       ttft=0.3219s prompt=154 out=315 norm_em=0
+  t0.830592        ttft=0.2463s prompt=162 out=334 norm_em=0
+  niv.389469       ttft=0.2318s prompt=139 out=285 norm_em=0
+  t0.1478997       ttft=0.2464s prompt=159 out=455 norm_em=0
+  niv.139564       ttft=0.2335s prompt=118 out=69 norm_em=0
+  niv.359740       ttft=0.2291s prompt=129 out=352 norm_em=0
+  niv.189626       ttft=0.3153s prompt=152 out=366 norm_em=0
+  niv.310605       ttft=0.2459s prompt=152 out=68 norm_em=0
+  niv.252842       ttft=0.724s prompt=515 out=320 norm_em=0
+  t0.928119        ttft=0.2317s prompt=135 out=292 norm_em=0
+  niv.190712       ttft=0.2325s prompt=124 out=205 norm_em=0
+  niv.199168       ttft=1.1946s prompt=913 out=269 norm_em=0
+  niv.339667       ttft=1.0995s prompt=919 out=314 norm_em=0
+  niv.123535       ttft=0.2276s prompt=136 out=282 norm_em=0
+{
+  "ts": "2026-11-23T04:32:43.286074+00:00",
+  "step": "eval",
+  "evaluator": "eval_local",
+  "name": "qwen7b-base-asis-sub",
+  "git_commit": "bbe4e10",
+  "mlx_lm_version": "0.32.2",
+  "model": "mlx-community/Qwen2.5-7B-Instruct-bf16",
+  "adapter_path": null,
+  "refdoc": null,
+  "data": "data/test_sub.jsonl",
+  "limit": null,
+  "concurrency": 1,
+  "mode": "asis",
+  "max_tokens": 512,
+  "server_args": null,
+  "temperature": 0.0,
+  "output": "telemetry/eval/qwen7b-base-asis-sub.jsonl",
+  "status": "ok",
+  "refdoc_tokens": null,
+  "refdoc_tokens_note": "model tokenizer, incl. chat-template overhead of one system turn",
+  "n_records": 225,
+  "n_scored": 225,
+  "n_errors_this_run": 0,
+  "metrics": {
+    "classification": {
+      "n": 200,
+      "strict_em": 0.0,
+      "norm_em": 0.005,
+      "norm_em_ci95": [
+        0.0,
+        0.015
+      ],
+      "extracted_em": 0.575,
+      "token_f1": 0.0149,
+      "no_parseable_share": 0.985,
+      "mean_output_tokens": 294.19,
+      "hit_token_cap_share": 0.04
+    },
+    "entity": {
+      "n": 25,
+      "strict_em": 0.0,
+      "norm_em": 0.0,
+      "norm_em_ci95": [
+        0.0,
+        0.0
+      ],
+      "extracted_em": 0.16,
+      "token_f1": 0.1796,
+      "no_parseable_share": 1.0,
+      "mean_output_tokens": 242.64,
+      "hit_token_cap_share": 0.0,
+      "entity_precision": 0.0,
+      "entity_recall": 0.0,
+      "entity_f1": 0.0,
+      "entity_f1_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "latency": {
+    "ttft_s": {
+      "p50": 0.291,
+      "p95": 0.5909,
+      "mean": 0.3683
+    },
+    "e2e_s": {
+      "p50": 9.2708,
+      "p95": 15.7603,
+      "mean": 9.3436
+    }
+  },
+  "usage": {
+    "prompt_tokens": 53288,
+    "completion_tokens": 64904
+  },
+  "watt_hours": 12.219958,
+  "cpu_wh": 0.416766,
+  "gpu_wh": 11.803192,
+  "avg_gpu_w": 20.21,
+  "energy_samples": 2066,
+  "energy_log": "telemetry/energy/eval-qwen7b-base-asis-sub.txt",
+  "energy_window_s": 2102.5,
+  "energy_note": "this run's pending records only; resumed records are not re-measured",
+  "wall_s": 2107.0
+}

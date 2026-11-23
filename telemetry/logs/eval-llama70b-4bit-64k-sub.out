@@ -1,0 +1,313 @@
+mode=strict max_tokens=128 model=mlx-community/Llama-3.3-70B-Instruct-4bit adapter=None records=225 done=0 pending=225
+  niv.389698       ttft=7.2264s prompt=64148 out=128 norm_em=0
+  niv.196934       ttft=5.7435s prompt=64086 out=128 norm_em=0
+  niv.133863       ttft=8.3667s prompt=64184 out=128 norm_em=0
+  t0.1750433       ttft=7.3936s prompt=64168 out=128 norm_em=0
+  niv.412766       ttft=7.3407s prompt=64134 out=128 norm_em=0
+  niv.78144        ttft=5.5935s prompt=64154 out=128 norm_em=0
+  niv.171032       ttft=5.3264s prompt=64157 out=128 norm_em=0
+  niv.252017       ttft=8.1277s prompt=64188 out=128 norm_em=0
+  t0.1057977       ttft=7.2496s prompt=64155 out=128 norm_em=0
+  t0.1309220       ttft=8.0556s prompt=64200 out=128 norm_em=0
+  t0.1915503       ttft=7.2358s prompt=64165 out=128 norm_em=0
+  t0.1065248       ttft=7.1583s prompt=64163 out=128 norm_em=0
+  niv.80711        ttft=8.3111s prompt=64199 out=128 norm_em=0
+  niv.333806       ttft=9.0939s prompt=64191 out=128 norm_em=0
+  niv.75484        ttft=8.0409s prompt=64189 out=128 norm_em=0
+  niv.247471       ttft=8.1594s prompt=64186 out=128 norm_em=0
+  niv.287542       ttft=6.499s prompt=64144 out=128 norm_em=0
+  niv.242678       ttft=7.1371s prompt=64145 out=128 norm_em=0
+  t0.1586053       ttft=7.3067s prompt=64213 out=128 norm_em=0
+  t0.1687767       ttft=6.4945s prompt=64119 out=128 norm_em=0
+  niv.368855       ttft=7.4315s prompt=64167 out=128 norm_em=0
+  t0.1496188       ttft=6.8154s prompt=64137 out=128 norm_em=0
+  niv.210004       ttft=6.4344s prompt=64135 out=128 norm_em=0
+  t0.895441        ttft=75.8671s prompt=66444 out=128 norm_em=0
+  niv.147414       ttft=20.5699s prompt=64595 out=128 norm_em=0
+  niv.283819       ttft=14.3479s prompt=64369 out=128 norm_em=0
+  t0.1498961       ttft=8.39s prompt=64180 out=128 norm_em=0
+  niv.212508       ttft=7.3656s prompt=64156 out=128 norm_em=0
+  niv.419487       ttft=10.3874s prompt=64241 out=128 norm_em=0
+  niv.41097        ttft=7.2551s prompt=64144 out=128 norm_em=0
+  niv.134617       ttft=6.2418s prompt=64127 out=128 norm_em=0
+  niv.98364        ttft=6.9264s prompt=64166 out=128 norm_em=0
+  niv.277446       ttft=7.6008s prompt=64149 out=128 norm_em=0
+  t0.9844          ttft=7.2415s prompt=64154 out=128 norm_em=0
+  t0.133344        ttft=7.2525s prompt=64167 out=128 norm_em=0
+  t0.281264        ttft=5.5403s prompt=64120 out=128 norm_em=0
+  t0.674194        ttft=7.2058s prompt=64199 out=128 norm_em=0
+  niv.119290       ttft=6.2904s prompt=64141 out=128 norm_em=0
+  t0.890368        ttft=6.4691s prompt=64140 out=128 norm_em=0
+  niv.124458       ttft=7.2679s prompt=64143 out=128 norm_em=0
+  t0.1294159       ttft=7.3069s prompt=64152 out=128 norm_em=0
+  t0.181183        ttft=7.1971s prompt=64143 out=128 norm_em=0
+  t0.484869        ttft=6.4704s prompt=64143 out=128 norm_em=0
+  niv.367904       ttft=8.5815s prompt=64200 out=128 norm_em=0
+  t0.1303643       ttft=6.4s prompt=64141 out=128 norm_em=0
+  niv.38530        ttft=8.7745s prompt=64229 out=128 norm_em=0
+  niv.23990        ttft=7.3202s prompt=64249 out=128 norm_em=0
+  niv.248002       ttft=6.3408s prompt=64142 out=128 norm_em=0
+  t0.530730        ttft=8.2403s prompt=64183 out=128 norm_em=0
+  niv.328583       ttft=8.0493s prompt=64167 out=128 norm_em=0
+  t0.1430891       ttft=8.0881s prompt=64193 out=128 norm_em=0
+  t0.1562793       ttft=6.3559s prompt=64160 out=128 norm_em=0
+  niv.101623       ttft=11.5625s prompt=64285 out=128 norm_em=0
+  niv.334657       ttft=10.312s prompt=64239 out=128 norm_em=0
+  niv.394418       ttft=6.5014s prompt=64126 out=128 norm_em=0
+  t0.700358        ttft=7.2365s prompt=64174 out=128 norm_em=0
+  t0.1114052       ttft=7.214s prompt=64156 out=128 norm_em=0
+  niv.342995       ttft=7.2221s prompt=64161 out=128 norm_em=0
+  niv.249989       ttft=6.8374s prompt=64111 out=128 norm_em=0
+  niv.149676       ttft=5.5355s prompt=64108 out=128 norm_em=0
+  t0.1310317       ttft=8.0493s prompt=64167 out=128 norm_em=0
+  t0.1785609       ttft=6.4909s prompt=64121 out=128 norm_em=0
+  niv.275559       ttft=7.8256s prompt=64164 out=128 norm_em=0
+  niv.58350        ttft=7.5937s prompt=64155 out=128 norm_em=0
+  t0.333486        ttft=28.6175s prompt=64898 out=128 norm_em=0
+  niv.311709       ttft=6.5983s prompt=64109 out=128 norm_em=0
+  niv.34605        ttft=10.5189s prompt=64244 out=128 norm_em=0
+  niv.402679       ttft=8.0493s prompt=64161 out=128 norm_em=0
+  niv.50598        ttft=6.2294s prompt=64111 out=128 norm_em=0
+  t0.622597        ttft=8.8348s prompt=64203 out=128 norm_em=0
+  t0.1598613       ttft=6.5484s prompt=64132 out=128 norm_em=0
+  niv.337863       ttft=7.6428s prompt=64146 out=128 norm_em=0
+  t0.1013436       ttft=7.9899s prompt=64171 out=128 norm_em=0
+  niv.316481       ttft=6.2033s prompt=64126 out=128 norm_em=0
+  niv.190028       ttft=7.8454s prompt=64172 out=128 norm_em=0
+  niv.336435       ttft=8.3523s prompt=64181 out=128 norm_em=0
+  t0.259761        ttft=9.3028s prompt=64218 out=128 norm_em=0
+  niv.108620       ttft=10.5928s prompt=64254 out=128 norm_em=0
+  niv.434334       ttft=16.8834s prompt=64473 out=128 norm_em=0
+  niv.277719       ttft=5.6055s prompt=64178 out=128 norm_em=0
+  t0.860197        ttft=8.2804s prompt=64206 out=128 norm_em=0
+  t0.472921        ttft=9.0554s prompt=64218 out=128 norm_em=0
+  t0.304050        ttft=8.238s prompt=64179 out=128 norm_em=0
+  t0.1267463       ttft=7.2215s prompt=64154 out=128 norm_em=0
+  niv.250856       ttft=7.2749s prompt=64176 out=128 norm_em=0
+  niv.202583       ttft=8.1104s prompt=64183 out=128 norm_em=0
+  t0.1146225       ttft=8.2541s prompt=64206 out=128 norm_em=0
+  niv.16486        ttft=7.6056s prompt=64152 out=128 norm_em=0
+  niv.68674        ttft=11.4053s prompt=64275 out=128 norm_em=0
+  niv.198213       ttft=7.326s prompt=64167 out=128 norm_em=0
+  niv.95622        ttft=7.6452s prompt=64146 out=128 norm_em=0
+  t0.789464        ttft=7.1937s prompt=64159 out=128 norm_em=0
+  t0.1518678       ttft=7.2308s prompt=64136 out=128 norm_em=0
+  niv.223443       ttft=11.4653s prompt=64262 out=128 norm_em=0
+  niv.296415       ttft=7.3636s prompt=64168 out=128 norm_em=0
+  t0.918013        ttft=6.5097s prompt=64138 out=128 norm_em=0
+  niv.307239       ttft=6.3332s prompt=64165 out=128 norm_em=0
+  niv.146288       ttft=5.4923s prompt=64146 out=128 norm_em=0
+  t0.952723        ttft=7.001s prompt=64149 out=128 norm_em=0
+  niv.88264        ttft=6.4822s prompt=64141 out=128 norm_em=0
+  t0.1140024       ttft=8.3065s prompt=64220 out=128 norm_em=0
+  niv.89003        ttft=8.2748s prompt=64185 out=128 norm_em=0
+  niv.50418        ttft=8.8036s prompt=64218 out=128 norm_em=0
+  t0.152756        ttft=9.0463s prompt=64219 out=128 norm_em=0
+  t0.1102606       ttft=5.5074s prompt=64149 out=128 norm_em=0
+  niv.8081         ttft=12.3453s prompt=64306 out=128 norm_em=0
+  niv.325917       ttft=7.0245s prompt=64147 out=128 norm_em=0
+  t0.486007        ttft=8.0015s prompt=64193 out=128 norm_em=0
+  niv.430228       ttft=4.4665s prompt=64129 out=128 norm_em=0
+  niv.367491       ttft=7.2197s prompt=64172 out=128 norm_em=0
+  niv.173832       ttft=8.3795s prompt=64177 out=128 norm_em=0
+  t0.1716500       ttft=8.184s prompt=64202 out=128 norm_em=0
+  t0.1394524       ttft=9.0254s prompt=64211 out=128 norm_em=0
+  t0.1609345       ttft=8.3582s prompt=64237 out=128 norm_em=0
+  niv.413272       ttft=6.3153s prompt=64130 out=128 norm_em=0
+  niv.34408        ttft=9.1669s prompt=64209 out=128 norm_em=0
+  t0.271160        ttft=6.4803s prompt=64134 out=128 norm_em=0
+  niv.313841       ttft=7.2272s prompt=64152 out=128 norm_em=0
+  niv.245566       ttft=6.6746s prompt=64131 out=128 norm_em=0
+  niv.418607       ttft=5.5762s prompt=64117 out=128 norm_em=0
+  t0.1221143       ttft=6.2787s prompt=64162 out=128 norm_em=0
+  niv.38350        ttft=6.338s prompt=64134 out=128 norm_em=0
+  niv.39219        ttft=5.6112s prompt=64148 out=128 norm_em=0
+  t0.1046347       ttft=7.5124s prompt=64147 out=128 norm_em=0
+  niv.165647       ttft=7.172s prompt=64148 out=128 norm_em=0
+  niv.6189         ttft=11.3419s prompt=64256 out=128 norm_em=0
+  niv.29416        ttft=5.5111s prompt=64127 out=128 norm_em=0
+  t0.474355        ttft=8.1657s prompt=64191 out=128 norm_em=0
+  niv.287025       ttft=4.4825s prompt=64114 out=128 norm_em=0
+  niv.439943       ttft=11.5804s prompt=64270 out=128 norm_em=0
+  niv.206064       ttft=7.2573s prompt=64151 out=128 norm_em=0
+  niv.274637       ttft=7.9788s prompt=64198 out=128 norm_em=0
+  niv.35649        ttft=9.1993s prompt=64224 out=128 norm_em=0
+  niv.96958        ttft=7.231s prompt=64150 out=128 norm_em=0
+  niv.121790       ttft=6.4862s prompt=64137 out=128 norm_em=0
+  t0.148534        ttft=6.3662s prompt=64166 out=128 norm_em=0
+  niv.273341       ttft=10.5696s prompt=64253 out=128 norm_em=0
+  niv.259453       ttft=9.9602s prompt=64309 out=128 norm_em=0
+  niv.19977        ttft=7.3393s prompt=64159 out=128 norm_em=0
+  niv.344508       ttft=6.3597s prompt=64158 out=128 norm_em=0
+  niv.248012       ttft=11.2867s prompt=64276 out=128 norm_em=0
+  niv.171381       ttft=8.1652s prompt=64194 out=128 norm_em=0
+  t0.1201944       ttft=9.0867s prompt=64211 out=128 norm_em=0
+  t0.605750        ttft=8.2412s prompt=64203 out=128 norm_em=0
+  t0.1329218       ttft=6.3214s prompt=64163 out=128 norm_em=0
+  niv.102417       ttft=8.9165s prompt=64221 out=128 norm_em=0
+  niv.372609       ttft=7.2375s prompt=64154 out=128 norm_em=0
+  t0.87916         ttft=7.3454s prompt=64207 out=128 norm_em=0
+  t0.1759916       ttft=8.2996s prompt=64178 out=128 norm_em=0
+  t0.926468        ttft=6.1992s prompt=64127 out=128 norm_em=0
+  niv.204429       ttft=7.8694s prompt=64192 out=128 norm_em=0
+  niv.211886       ttft=7.2865s prompt=64169 out=128 norm_em=0
+  niv.395892       ttft=6.1651s prompt=64131 out=128 norm_em=0
+  niv.106552       ttft=8.1992s prompt=64190 out=128 norm_em=0
+  niv.338971       ttft=7.4805s prompt=64157 out=128 norm_em=0
+  t0.704335        ttft=9.1094s prompt=64240 out=128 norm_em=0
+  niv.107948       ttft=8.9482s prompt=64205 out=128 norm_em=0
+  niv.168800       ttft=11.5306s prompt=64275 out=128 norm_em=0
+  niv.228751       ttft=9.2741s prompt=64221 out=128 norm_em=0
+  niv.300289       ttft=8.3668s prompt=64216 out=128 norm_em=0
+  t0.729000        ttft=6.5617s prompt=64123 out=128 norm_em=0
+  t0.1140963       ttft=5.3749s prompt=64113 out=128 norm_em=0
+  niv.178323       ttft=7.0149s prompt=64162 out=128 norm_em=0
+  niv.164396       ttft=5.4481s prompt=64096 out=128 norm_em=0
+  niv.164619       ttft=13.1678s prompt=64344 out=128 norm_em=0
+  t0.1626314       ttft=8.2712s prompt=64194 out=128 norm_em=0
+  niv.146143       ttft=7.6806s prompt=64147 out=128 norm_em=0
+  niv.153340       ttft=13.0116s prompt=64354 out=128 norm_em=0
+  niv.154563       ttft=7.2519s prompt=64138 out=128 norm_em=0
+  niv.313007       ttft=5.5351s prompt=64149 out=128 norm_em=0
+  t0.642471        ttft=14.2564s prompt=64382 out=128 norm_em=0
+  t0.116710        ttft=7.3179s prompt=64155 out=128 norm_em=0
+  niv.101153       ttft=8.3908s prompt=64188 out=128 norm_em=0
+  t0.591386        ttft=8.2066s prompt=64192 out=128 norm_em=0
+  niv.374820       ttft=7.2065s prompt=64150 out=128 norm_em=0
+  t0.996314        ttft=86.6522s prompt=66744 out=128 norm_em=0
+  t0.452409        ttft=9.2616s prompt=64211 out=128 norm_em=0
+  niv.343473       ttft=10.5881s prompt=64224 out=128 norm_em=0
+  niv.433555       ttft=9.3898s prompt=64206 out=128 norm_em=0
+  t0.1589978       ttft=10.6197s prompt=64254 out=128 norm_em=0
+  niv.166673       ttft=6.5437s prompt=64132 out=128 norm_em=0
+  niv.129672       ttft=6.874s prompt=64124 out=128 norm_em=0
+  niv.163956       ttft=7.1123s prompt=64167 out=128 norm_em=0
+  niv.324123       ttft=7.4672s prompt=64164 out=128 norm_em=0
+  niv.432232       ttft=7.1953s prompt=64160 out=128 norm_em=0
+  t0.267973        ttft=67.2378s prompt=66161 out=128 norm_em=0
+  niv.71242        ttft=6.4168s prompt=64121 out=128 norm_em=0
+  niv.262061       ttft=10.1741s prompt=64236 out=128 norm_em=0
+  t0.1735731       ttft=7.0062s prompt=64126 out=128 norm_em=0
+  niv.153952       ttft=6.4482s prompt=64162 out=128 norm_em=0
+  niv.2586         ttft=7.3149s prompt=64149 out=128 norm_em=0
+  t0.9312          ttft=6.4431s prompt=64131 out=128 norm_em=0
+  niv.296078       ttft=6.4477s prompt=64131 out=128 norm_em=0
+  t0.919927        ttft=6.3967s prompt=64143 out=128 norm_em=0
+  niv.203451       ttft=5.495s prompt=64102 out=128 norm_em=0
+  niv.274761       ttft=6.7628s prompt=64130 out=128 norm_em=0
+  niv.358907       ttft=7.968s prompt=64171 out=128 norm_em=0
+  niv.434284       ttft=6.3731s prompt=64117 out=128 norm_em=0
+  niv.159616       ttft=6.403s prompt=64135 out=128 norm_em=0
+  t0.1158504       ttft=5.4854s prompt=64129 out=128 norm_em=0
+  niv.237475       ttft=6.3535s prompt=64111 out=128 norm_em=0
+  niv.24054        ttft=12.1179s prompt=64323 out=128 norm_em=0
+  t0.743302        ttft=116.2592s prompt=67755 out=128 norm_em=0
+  niv.162600       ttft=10.4477s prompt=64228 out=128 norm_em=0
+  niv.13014        ttft=11.6766s prompt=64291 out=128 norm_em=0
+  niv.420735       ttft=9.2347s prompt=64203 out=128 norm_em=0
+  t0.1503008       ttft=5.568s prompt=64141 out=128 norm_em=0
+  niv.5361         ttft=8.2446s prompt=64207 out=128 norm_em=0
+  t0.1426074       ttft=8.1349s prompt=64185 out=128 norm_em=0
+  niv.78166        ttft=7.2401s prompt=64170 out=128 norm_em=0
+  niv.14191        ttft=8.9998s prompt=64215 out=128 norm_em=0
+  niv.165330       ttft=7.5507s prompt=64157 out=128 norm_em=0
+  t0.830592        ttft=8.0471s prompt=64164 out=128 norm_em=0
+  niv.389469       ttft=6.2835s prompt=64142 out=128 norm_em=0
+  t0.1478997       ttft=7.1736s prompt=64156 out=128 norm_em=0
+  niv.139564       ttft=6.4347s prompt=64121 out=128 norm_em=0
+  niv.359740       ttft=7.3073s prompt=64133 out=128 norm_em=0
+  niv.189626       ttft=7.6025s prompt=64155 out=128 norm_em=0
+  niv.310605       ttft=7.231s prompt=64155 out=128 norm_em=0
+  niv.252842       ttft=17.7505s prompt=64518 out=128 norm_em=0
+  t0.928119        ttft=7.228s prompt=64138 out=128 norm_em=0
+  niv.190712       ttft=6.432s prompt=64127 out=128 norm_em=0
+  niv.199168       ttft=29.6827s prompt=64902 out=128 norm_em=0
+  niv.339667       ttft=29.9123s prompt=64908 out=128 norm_em=0
+  niv.123535       ttft=7.4725s prompt=64139 out=128 norm_em=0
+{
+  "ts": "2026-11-23T03:20:31.763101+00:00",
+  "step": "eval",
+  "evaluator": "eval_local",
+  "name": "llama70b-4bit-64k-sub",
+  "git_commit": "bbe4e10",
+  "mlx_lm_version": "0.32.2",
+  "model": "mlx-community/Llama-3.3-70B-Instruct-4bit",
+  "adapter_path": null,
+  "refdoc": "data/refdoc_64k.md",
+  "data": "data/test_sub.jsonl",
+  "limit": null,
+  "concurrency": 1,
+  "mode": "strict",
+  "max_tokens": 128,
+  "server_args": "--prompt-cache-bytes 34359738368",
+  "temperature": 0.0,
+  "output": "telemetry/eval/llama70b-4bit-64k-sub.jsonl",
+  "status": "ok",
+  "refdoc_tokens": 63959,
+  "refdoc_tokens_note": "model tokenizer, incl. chat-template overhead of one system turn",
+  "n_records": 225,
+  "n_scored": 225,
+  "n_errors_this_run": 0,
+  "metrics": {
+    "classification": {
+      "n": 200,
+      "strict_em": 0.0,
+      "norm_em": 0.0,
+      "norm_em_ci95": [
+        0.0,
+        0.0
+      ],
+      "extracted_em": 0.0,
+      "token_f1": 0.0011,
+      "no_parseable_share": 1.0,
+      "mean_output_tokens": 128.0,
+      "hit_token_cap_share": 1.0
+    },
+    "entity": {
+      "n": 25,
+      "strict_em": 0.0,
+      "norm_em": 0.0,
+      "norm_em_ci95": [
+        0.0,
+        0.0
+      ],
+      "extracted_em": 0.0,
+      "token_f1": 0.0029,
+      "no_parseable_share": 1.0,
+      "mean_output_tokens": 128.0,
+      "hit_token_cap_share": 1.0,
+      "entity_precision": 0.0,
+      "entity_recall": 0.0,
+      "entity_f1": 0.0,
+      "entity_f1_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "latency": {
+    "ttft_s": {
+      "p50": 7.3407,
+      "p95": 14.0387,
+      "mean": 9.5697
+    },
+    "e2e_s": {
+      "p50": 30.5379,
+      "p95": 39.8103,
+      "mean": 33.0445
+    }
+  },
+  "usage": {
+    "prompt_tokens": 14453065,
+    "completion_tokens": 28800
+  },
+  "watt_hours": 48.182578,
+  "cpu_wh": 1.011155,
+  "gpu_wh": 47.171424,
+  "avg_gpu_w": 22.84,
+  "energy_samples": 7305,
+  "energy_log": "telemetry/energy/eval-llama70b-4bit-64k-sub.txt",
+  "energy_window_s": 7435.3,
+  "energy_note": "this run's pending records only; resumed records are not re-measured",
+  "wall_s": 8851.6
+}
