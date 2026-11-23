@@ -69,9 +69,16 @@ def build_messages(refdoc_text, record, mode, merge_system=False):
     return msgs
 
 
-def stream_chat(base_url, messages, max_tokens, timeout=600):
+REFDOC_BEGIN = "<<<BEGIN REFERENCE DOCUMENT>>>"
+REFDOC_END = ("<<<END REFERENCE DOCUMENT>>>\n"
+              "The reference document above is background only. Do not continue it.")
+
+
+def stream_chat(base_url, messages, max_tokens, timeout=600, stop=None):
     body = {"model": "default_model", "messages": messages, "max_tokens": max_tokens,
             "temperature": 0.0, "stream": True, "stream_options": {"include_usage": True}}
+    if stop:
+        body["stop"] = stop
     t0 = time.perf_counter()
     ttft = None
     parts = []
@@ -123,6 +130,10 @@ def main() -> int:
     ap.add_argument("--request-timeout", type=float, default=600,
                     help="seconds without a streamed byte before a request fails (a 64k-token\n"
                          "prefill on a 70B model needs more than the default)")
+    ap.add_argument("--refdoc-markers", action="store_true",
+                    help=f"wrap the reference document in {REFDOC_BEGIN} ... {REFDOC_END.splitlines()[0]}")
+    ap.add_argument("--stop", action="append", default=[],
+                    help="stop sequence for the assistant turn (repeatable)")
     ap.add_argument("--server-args", default="",
                     help="extra mlx_lm.server flags, e.g. \"--prompt-cache-bytes 34359738368\"")
     args = ap.parse_args()
@@ -142,13 +153,16 @@ def main() -> int:
     max_tokens = ec.MODE_MAX_TOKENS[args.mode]
     pending = [r for r in records if r["id"] not in done]
     refdoc_text = (ec.ROOT / args.refdoc).read_text() if args.refdoc else None
+    if refdoc_text and args.refdoc_markers:
+        refdoc_text = f"{REFDOC_BEGIN}\n{refdoc_text.rstrip()}\n{REFDOC_END}"
 
     base = {
         "step": "eval", "evaluator": "eval_local", "name": args.name,
         "git_commit": ec.git_commit(), "mlx_lm_version": mlx_lm.__version__,
         "model": args.model, "adapter_path": args.adapter, "refdoc": args.refdoc,
         "data": args.data, "limit": args.limit, "concurrency": args.concurrency,
-        "mode": args.mode, "max_tokens": max_tokens, "server_args": args.server_args or None, "temperature": 0.0, "output": ec.rel(out_path),
+        "mode": args.mode, "max_tokens": max_tokens, "server_args": args.server_args or None,
+        "refdoc_markers": args.refdoc_markers, "stop": args.stop or None, "temperature": 0.0, "output": ec.rel(out_path),
     }
     print(f"mode={args.mode} max_tokens={max_tokens} model={args.model} adapter={args.adapter} records={len(records)} done={len(done)} pending={len(pending)}")
 
@@ -208,7 +222,7 @@ def main() -> int:
             row = {"id": r["id"], "family": r["family"], "mode": args.mode, "ts": time.time()}
             try:
                 res = stream_chat(base_url, build_messages(refdoc_text, r, args.mode, merge_system), max_tokens,
-                                  timeout=args.request_timeout)
+                                  timeout=args.request_timeout, stop=args.stop or None)
                 row.update(res, **scoring.score_record(r, res["output"]))
                 done[r["id"]] = row
                 print(f"  {r['id']:<16} ttft={row['ttft_s']}s prompt={row['prompt_tokens']} "
