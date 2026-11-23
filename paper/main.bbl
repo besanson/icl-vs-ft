@@ -1,0 +1,128 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bercovich et~al.(2025)Bercovich, Levy, Golan,
+  et~al.]{bercovich2025nemotron}
+Akhiad Bercovich, Itay Levy, Izik Golan, et~al.
+\newblock {Llama-Nemotron}: Efficient reasoning models.
+\newblock \emph{arXiv preprint arXiv:2505.00949}, 2025.
+
+\bibitem[Besanson(2026)]{besanson2026gating}
+Gaston Besanson.
+\newblock {SARC-DQ}: Runtime data-quality gating for agentic {AI}: Silent
+  evidence defects, the incompetence shield, and downstream-only remediation.
+\newblock \emph{arXiv preprint arXiv:2607.26313}, 2026.
+
+\bibitem[Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and
+  Zettlemoyer]{dettmers2023qlora}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer.
+\newblock {QLoRA}: Efficient finetuning of quantized {LLMs}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, 2023.
+
+\bibitem[Djan(2026)]{djan2026}
+Azad Djan.
+\newblock Three fine-tuned small models vs. frontier models: Where {LLM} cost
+  optimization ends.
+\newblock
+  \url{https://azaddjan.com/2026/09/19/three-fine-tuned-small-models-vs-frontier-models-where-llm-cost-optimization-ends/},
+  September 2026.
+\newblock Accessed 22 November 2026.
+
+\bibitem[{FinOps LLM}(2026)]{finops2026}
+{FinOps LLM}.
+\newblock {OpenAI} fine-tuning sunset economics.
+\newblock
+  \url{https://finopsllm.com/research/openai-fine-tuning-sunset-economics},
+  2026.
+\newblock Accessed 22 November 2026.
+
+\bibitem[Ghosh et~al.(2026)Ghosh, Das, Speicher, Wu, Khan, Garg, Gummadi, and
+  Terzi]{arxiv2604.23267}
+Bishwamittra Ghosh, Soumi Das, Till Speicher, Qinyuan Wu, Mohammad~Aflah Khan,
+  Deepak Garg, Krishna~P. Gummadi, and Evimaria Terzi.
+\newblock Fine-tuning vs. in-context learning in large language models: A
+  formal language learning perspective.
+\newblock \emph{arXiv preprint arXiv:2604.23267}, 2026.
+
+\bibitem[Grattafiori et~al.(2024)Grattafiori, Dubey, Jauhri,
+  et~al.]{grattafiori2024llama3}
+Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, et~al.
+\newblock The {Llama} 3 herd of models.
+\newblock \emph{arXiv preprint arXiv:2407.21783}, 2024.
+
+\bibitem[Hannun et~al.(2023)Hannun, Digani, Katharopoulos, and
+  Collobert]{mlx2023}
+Awni Hannun, Jagrit Digani, Angelos Katharopoulos, and Ronan Collobert.
+\newblock {MLX}: Efficient and flexible machine learning on {Apple} silicon.
+\newblock \url{https://github.com/ml-explore/mlx}, 2023.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+
+\bibitem[Lian et~al.(2023)Lian, Goodson, Pentland, Cook, Vong, and
+  {Teknium}]{openorca2023}
+Wing Lian, Bleys Goodson, Eugene Pentland, Austin Cook, Chanvichet Vong, and
+  {Teknium}.
+\newblock {OpenOrca}: An open dataset of {GPT} augmented {FLAN} reasoning
+  traces.
+\newblock \url{https://huggingface.co/datasets/Open-Orca/OpenOrca}, 2023.
+
+\bibitem[Liu et~al.(2022)Liu, Tam, Muqeeth, Mohta, Huang, Bansal, and
+  Raffel]{liu2022fewshot}
+Haokun Liu, Derek Tam, Mohammed Muqeeth, Jay Mohta, Tenghao Huang, Mohit
+  Bansal, and Colin Raffel.
+\newblock Few-shot parameter-efficient fine-tuning is better and cheaper than
+  in-context learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, 2022.
+
+\bibitem[{LLM Stats}(2026)]{llmstats2026}
+{LLM Stats}.
+\newblock Fine-tuning vs. prompt engineering in 2026.
+\newblock
+  \url{https://llm-stats.com/blog/research/fine-tuning-vs-prompt-engineering-2026},
+  2026.
+\newblock Accessed 22 November 2026.
+
+\bibitem[Mosbach et~al.(2023)Mosbach, Pimentel, Ravfogel, Klakow, and
+  Elazar]{fairfewshot}
+Marius Mosbach, Tiago Pimentel, Shauli Ravfogel, Dietrich Klakow, and Yanai
+  Elazar.
+\newblock Few-shot fine-tuning vs. in-context learning: A fair comparison and
+  evaluation.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2023}, 2023.
+
+\bibitem[Mukherjee et~al.(2023)Mukherjee, Mitra, Jawahar, Agarwal, Palangi, and
+  Awadallah]{mukherjee2023orca}
+Subhabrata Mukherjee, Arindam Mitra, Ganesh Jawahar, Sahaj Agarwal, Hamid
+  Palangi, and Ahmed Awadallah.
+\newblock Orca: Progressive learning from complex explanation traces of
+  {GPT-4}.
+\newblock \emph{arXiv preprint arXiv:2306.02707}, 2023.
+
+\bibitem[{Qwen Team} et~al.(2024){Qwen Team}, Yang, Yang,
+  et~al.]{qwen2025qwen25}
+{Qwen Team}, An~Yang, Baosong Yang, et~al.
+\newblock {Qwen2.5} technical report.
+\newblock \emph{arXiv preprint arXiv:2412.15115}, 2024.
+
+\bibitem[{Red Hat}(2025)]{redhat2025mlperf}
+{Red Hat}.
+\newblock Efficient and reproducible {LLM} inference: {Red Hat} {MLPerf}
+  inference v5.1 results.
+\newblock
+  \url{https://www.redhat.com/en/blog/efficient-and-reproducible-llm-inference-red-hat-mlperf-inference-v51-results},
+  October 2025.
+\newblock Published 31 October 2025.
+
+\end{thebibliography}

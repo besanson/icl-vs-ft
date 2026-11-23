@@ -45,3 +45,11 @@ telemetry/energy/smoke-nemotron8b-bf16-e1.txt
 
 # drift test records (scripts/build_drift.py rebuilds them)
 data/drift/*.jsonl
+
+# LaTeX build artefacts (paper/main.bbl is kept: arXiv needs it)
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.out
+paper/*.pdf
+!paper/figures/*.pdf
