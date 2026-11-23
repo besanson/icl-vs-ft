@@ -26,7 +26,7 @@ Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer.
 
 \bibitem[Djan(2026)]{djan2026}
 Azad Djan.
-\newblock Three fine-tuned small models vs. frontier models: Where {LLM} cost
+\newblock Three fine-tuned small models vs. frontier models: where {LLM} cost
   optimization ends.
 \newblock
   \url{https://azaddjan.com/2026/09/19/three-fine-tuned-small-models-vs-frontier-models-where-llm-cost-optimization-ends/},
@@ -87,7 +87,7 @@ Haokun Liu, Derek Tam, Mohammed Muqeeth, Jay Mohta, Tenghao Huang, Mohit
 
 \bibitem[{LLM Stats}(2026)]{llmstats2026}
 {LLM Stats}.
-\newblock Fine-tuning vs. prompt engineering in 2026.
+\newblock Is fine-tuning better than prompt engineering in 2026?
 \newblock
   \url{https://llm-stats.com/blog/research/fine-tuning-vs-prompt-engineering-2026},
   2026.

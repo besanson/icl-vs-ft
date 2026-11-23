@@ -55,13 +55,9 @@ Contributions: a measured instantiation of the fine-tuning versus in-context cos
 \section{Related work}
 \label{sec:related}
 
-\paragraph{Fine-tuning versus in-context learning.} That parameter-efficient fine-tuning can beat in-context learning on narrow tasks at lower inference cost was established early \citep{liu2022fewshot}. Recent work studies the comparison formally \citep{arxiv2604.23267} and in fair few-shot settings \citep{fairfewshot}. These papers compare accuracy and, at most, inference FLOPs; none measures the deployment cost model end to end, and none includes prompt caching, which did not exist when the comparison was first drawn.
+Parameter-efficient fine-tuning has been compared with in-context learning on accuracy and, at most, inference FLOPs \citep{liu2022fewshot,arxiv2604.23267,fairfewshot}; none of these comparisons measures the deployment cost model end to end or includes prompt caching. The cost argument lives mostly in practitioner analyses \citep{llmstats2026,finops2026}, which place the crossover at about 10k requests per day before caching and 50k to 100k after it, or at 15 to 30 cache hits per unique context; the closest design to ours compares three fine-tuned small models with two frontier models on intent classification with caching \citep{djan2026}. These analyses assume a cache hit rate near 90 percent and that longer context improves frontier accuracy; we measure both.
 
-\paragraph{Deployment economics.} The cost argument lives mostly outside the peer-reviewed literature. Practitioner analyses in 2026 report per-million-classification costs for a fine-tuned 7B model against a prompted frontier model \citep{llmstats2026}, argue that caching moved the crossover from about 10k requests per day to 50k to 100k, and in one vendor-economics note put the point at which caching beats fine-tuning at 15 to 30 cache hits per unique context \citep{finops2026}. The closest design to ours is a September 2026 practitioner study of three fine-tuned small models against two frontier models on intent classification with caching, which found that the frontier tier bought nothing on that task \citep{djan2026}. These analyses share two assumptions we measure rather than adopt: a cache hit rate near 90 percent, and that longer context improves frontier accuracy.
-
-\paragraph{Parameter-efficient fine-tuning on consumer hardware.} LoRA \citep{hu2022lora} and its quantized variant QLoRA \citep{dettmers2023qlora} made single-device fine-tuning of 7B to 8B models routine. Apple's MLX framework \citep{mlx2023} extends this to unified-memory laptops. We use it as given and add two things the fine-tuning literature rarely reports: wall-plug energy per run, and the training instability of a recipe transferred from long-sequence instruction tuning to three-token targets.
-
-\paragraph{Validation of empirical pipelines.} Our Section~\ref{sec:checks} reports defects caught by checks placed ahead of training and evaluation. The design of those checks follows prior work on runtime data-quality checks for agentic systems, and the practice of reporting instrument failures alongside results follows pre-registration norms in empirical software engineering. We know of no fine-tuning versus in-context comparison that reports what its pipeline rejected.
+LoRA \citep{hu2022lora}, QLoRA \citep{dettmers2023qlora} and Apple's MLX framework \citep{mlx2023} make single-device fine-tuning of 7B to 8B models routine, including on unified-memory laptops. We add what the fine-tuning literature rarely reports: wall-plug energy per run, the training instability of a recipe transferred from long-sequence instruction tuning to three-token targets, and, following pre-registration norms in empirical software engineering, the defects our pipeline's checks caught (Section~\ref{sec:checks}); we know of no fine-tuning versus in-context comparison that reports what its pipeline rejected.
 
 % ---------------------------------------------------------------------------
 \section{Cost model}
@@ -72,23 +68,21 @@ We compare the cumulative cost of answering $N$ queries under two architectures.
 \subsection{In-context arm}
 \label{sec:icl-arm}
 
-The in-context arm has no upfront cost. Its cumulative cost is the sum over queries of the dynamic query tokens, the output tokens, and the reference document priced at the cache-hit rate when the cache is warm and at the cache-write rate when it is cold:
+The in-context arm has no upfront cost. Its cumulative cost is the sum over queries of the dynamic query tokens, the output tokens, and the reference document priced at the cache-hit rate when the cache is warm and at the cache-write rate when it is cold, with cache hit rate $\alpha$ (measured in Section~\ref{sec:latency}):
 \begin{equation}
 C_{ICL}(N) = \sum_{i=1}^{N} \left[ p_{in} L_{q,i} + p_{out} L_{o,i} + p_{eff}(\alpha)\, L_{doc} \right],
 \qquad p_{eff}(\alpha) = \alpha\, p_{hit} + (1-\alpha)\, p_{write}
 \label{eq:icl}
 \end{equation}
-Here $\alpha$ is the cache hit rate, which depends on the gap between consecutive queries relative to the provider's cache lifetime. Section~\ref{sec:latency} measures $\alpha$ as a function of that gap.
 
 \subsection{Self-hosted arm}
 \label{sec:ft-arm}
 
-The self-hosted arm pays a fixed cost to curate and train, then a marginal cost per query that depends only on how the hardware is priced:
+The self-hosted arm pays a fixed cost to curate and train, then a marginal cost $c_{serve}$ for the $t_q$ machine-seconds each query occupies, which depends only on how the hardware is priced:
 \begin{equation}
 C_{FT}(N) = C_{curate} + C_{train} + \sum_{i=1}^{N} c_{serve}\,(t_{q,i})
 \label{eq:ft}
 \end{equation}
-The reference document does not appear: its content is in the adapter weights. The marginal term $c_{serve}$ is the cost of the machine-seconds each query occupies, $t_q$, under a hardware scenario.
 
 \subsection{Hardware scenarios}
 \label{sec:scenarios}
@@ -100,12 +94,11 @@ Measured energy in watt-hours is the one term that is the same under every scena
 \subsection{Crossover}
 \label{sec:crossover-def}
 
-Setting $C_{ICL}(N^*) = C_{FT}(N^*)$ with mean token lengths gives the query volume at which the self-hosted arm becomes cheaper:
+Setting $C_{ICL}(N^*) = C_{FT}(N^*)$ with mean token lengths gives the query volume at which the self-hosted arm becomes cheaper (reported in Section~\ref{sec:crossover}):
 \begin{equation}
 N^{*} = \frac{C_{curate} + C_{train}}{\left[ p_{in}\bar{L}_q + p_{out}\bar{L}_o + p_{eff}(\alpha) L_{doc} \right] - \bar{c}_{serve}}
 \label{eq:nstar}
 \end{equation}
-The denominator grows with $L_{doc}$ and shrinks with $\alpha$. A longer reference document or a colder cache lowers $N^*$. A hardware scenario with expensive machine-seconds raises it. Section~\ref{sec:crossover} reports $N^*$ for each document length, each measured $\alpha$, and each scenario.
 
 % ---------------------------------------------------------------------------
 \section{Experimental setup}
@@ -321,7 +314,7 @@ Classification accuracy stays between 0.815 and 0.830 from 4k to 64k. Every toke
 
 \paragraph{Run-to-run variance.} Two identical cached 4k runs on the subsample scored 0.820 and 0.815. One record of 225 changed its score; five outputs differed in text. Differences under one point between arms are therefore not interpretable, which places the Llama adapter and the frontier arm at parity.
 
-\paragraph{Cache lifetime.} Over 41 hours and 353 first-request probes at gaps from 1 to 20 minutes, the first request after a gap of 5 minutes or less read the cached document in every case but one (at 3 minutes, 38 of 39 hit and one missed), and the first request after 6 minutes or more wrote it in every case (Figure~\ref{fig:cache}). At 5 minutes 39 of 39 probes hit; at 6 minutes 0 of 41 did. The documented 5-minute lifetime is exact; there is no decay and no grace period. The hit rate $\alpha$ in Section~\ref{sec:costmodel} is therefore a step function of the inter-arrival gap, and a deployment's cache economics depend entirely on whether its traffic arrives faster than one request per five minutes per distinct document.
+\paragraph{Cache lifetime.} Over 41 hours and 353 first-request probes at gaps from 1 to 20 minutes, the first request after a gap of 5 minutes or less read the cached document in every case but one (at 3 minutes, 38 of 39 hit and one missed), and the first request after 6 minutes or more wrote it in every case (Figure~\ref{fig:cache}). At 5 minutes 39 of 39 probes hit; at 6 minutes 0 of 41 did. The documented 5-minute lifetime is exact; there is no decay and no grace period. The hit rate $\alpha$ in Section~\ref{sec:costmodel} is therefore a step function of the inter-arrival gap, and a deployment's cache economics depend entirely on whether its traffic arrives faster than one request per five minutes per distinct document. Caching saves money, not time: warm first requests had a median time to first token of 1.64\,s ($n=195$) and cold ones 1.68\,s ($n=158$), so the 14-fold price difference between a hit and a miss has no latency counterpart visible at this document length.
 
 \begin{figure}[htbp]
 \centering
@@ -329,8 +322,6 @@ Classification accuracy stays between 0.815 and 0.830 from 4k to 64k. Every toke
 \caption{Left: cache hit rate of the first request after a planned gap, with 95\% Wilson intervals; the dotted line marks the documented 5-minute lifetime. Right: time to first token of first requests that read (warm) or wrote (cold) the cached document; bars mark medians.}
 \label{fig:cache}
 \end{figure}
-
-\paragraph{Caching saves money, not time.} Warm first requests had a median time to first token of 1.64\,s ($n=195$) and cold ones 1.68\,s ($n=158$). The 14-fold price difference between a hit and a miss has no latency counterpart visible at this document length.
 
 \paragraph{Time to first token.} Measured from the same machine, the adapter answers in 0.38\,s against 1.44\,s for the frontier arm at 4k, a 3.8-fold difference; the 4-bit adapter answers in 0.29\,s.
 
@@ -387,22 +378,22 @@ Four defects were intercepted before any of them reached a reported number (Tabl
 \toprule
 Check & What it caught & Consequence if missed \\
 \midrule
-Answer normalization with rejection & 36\% of records passing all surface checks had no extractable answer & Adapter trained to emit explanations; scored against labels (Section~\ref{sec:ablations} measures this: 16 points) \\
+Answer normalization with rejection & 36\% of records passing all surface checks had no extractable answer & Explanations as answers: $-16$ points \\
 \addlinespace
 Loss-mask audit & The trainer scored one padding token per example, inflating starting loss from 7.7 to 16.4 & Reported improvement roughly doubled \\
 \addlinespace
-Smoke run, 20 updates & Passed; the full run then diverged at update 30 under a $2\times10^{-4}$ learning rate & 5.7 hours and 201\,Wh produced an unusable adapter \\
+Smoke run, 20 updates & Passed; the full run then diverged at update 30 under a $2\times10^{-4}$ learning rate & 5.7\,h, 201\,Wh wasted \\
 \addlinespace
 Smoke run, 100 updates, curve-shape criterion & Passed Qwen correctly after an absolute threshold had rejected it on its higher starting loss & A sound run discarded \\
 \addlinespace
-Budget gate, cost estimate & Over-estimated cached runs by 17-fold and blocked two runs costing USD 1.50 and 3 & Conservative false positive; recalibrated from its own log, actual cost then fell within 17\% of the new estimate \\
+Budget gate, cost estimate & Over-estimated cached runs by 17-fold and blocked two runs costing USD 1.50 and 3 & Recalibrated; then within 17\% \\
 \addlinespace
-Score validity (absent) & A 70B run with zero parseable outputs was logged as successful & Found by inspection; a zero-score check is now in the queue \\
+Score validity (absent) & A 70B run with zero parseable outputs was logged as successful & Found only by inspection \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The third row is the one failure that reached a full run: the smoke horizon was shorter than the instability window. The gate was lengthened and reformulated on the shape of the curve rather than its level, and the fourth row is the reformulated gate working as intended. The fifth row is a gate failing in the safe direction and being recalibrated from the costs it had itself logged. The sixth is a check that did not exist and should have. Total overhead of all checks: under 3 hours of compute out of about 60, and no API spend beyond the blocked runs' estimates.
+The third row is the one failure that reached a full run, because the smoke horizon was shorter than the instability window; the fourth row is the lengthened, curve-shape smoke criterion working as intended, and the fifth is a budget gate failing in the safe direction and being recalibrated from the costs it had itself logged. All checks together cost under 3 hours of compute out of about 60, and no API spend beyond the blocked runs' estimates.
 
 % ---------------------------------------------------------------------------
 \section{Discussion}
@@ -416,11 +407,10 @@ The author's prior was that fine-tuning would win on cost for a task like this, 
 
 \paragraph{The gain is predictable; the level is not.} Across three base models the fine-tuning gain ranked exactly with the zero-shot gap, which gives a practitioner a cheap test to run before training: evaluate the base model zero-shot with the answer-only instruction, and the gap to the target is roughly what fine-tuning will recover. The final level, however, depended on the interaction between the schedule and the model's post-training, and a schedule chosen on Llama under-fit Qwen and over-fit Nemotron. The practical consequence is that the training cost in the crossover formula should include a small per-model schedule search, perhaps three runs rather than one. On this hardware that is a weekend rather than a night, and $N^*$ rises by a factor of about three. It remains in the low thousands.
 
-\paragraph{Prompt discipline is worth more than context.} The same frontier model on the same records scored 0.35 with the records' original instructions and 0.85 with one appended sentence, and then gained nothing from sixteen times more reference material. The small models showed the mirror image: the reference document did not teach them the format, and the adapter did. On tasks of this shape the output format is the binding constraint, and the two routes to satisfying it are an instruction the frontier model will follow or weights that make the small model unable to do otherwise.
+\paragraph{Prompt discipline is worth more than context.} The same frontier model on the same records scored 0.35 with the records' original instructions and 0.85 with one appended sentence, and then gained nothing from sixteen times more reference material. The small models showed the mirror image: the reference document did not teach them the format, and the adapter did. On tasks of this shape the output format is the binding constraint.
 
 \paragraph{Caching changes cost, not latency, and only inside its lifetime.} The hit rate is a step at exactly five minutes with no decay. The common assumption of a 90 percent hit rate describes a traffic pattern, not a property of the cache; a deployment whose requests for a given document arrive less often than every five minutes pays the full price on every call. The first-token latency of a hit and a miss were indistinguishable at these document lengths.
 
-\paragraph{What the checks were worth.} The pipeline's validation checks cost under three hours of compute and caught, before any number was reported, a corpus defect worth 16 points, a loss-function defect that doubled the apparent improvement, and a training recipe that passed a short smoke test and failed a long run. One check did not exist and should have. We report this because comparisons of this kind rarely state what their pipelines rejected, and because two of the three large defects would have produced a confident, wrong headline.
 
 % ---------------------------------------------------------------------------
 \section*{Conclusion}
@@ -433,7 +423,7 @@ Asked whether to fine-tune or call the API, the answer is that it depends on the
 \section{Limitations}
 \label{sec:limitations}
 
-\paragraph{One task.} The corpus is 98 percent short-label classification with answers of two to four tokens. The results say nothing about generation, multi-document reasoning, or tasks where the answer is longer than the question. Entity extraction has 25 test records and its intervals are wide.
+\paragraph{One task.} The corpus is 98 percent short-label classification with answers of two to four tokens. The results say nothing about generation, multi-document reasoning, or tasks where the answer is longer than the question. Entity extraction has 25 test records and its intervals are wide. Format and knowledge are not separated for the base models: an attempt to score their free-form outputs with the same extractor used to build the training labels did not transfer, so the share of their shortfall that is knowledge rather than format is not measured.
 
 \paragraph{Labels distilled from one frontier model and scored against another.} OpenOrca responses were generated by GPT-4. The adapters therefore learned a frontier model's answers, and the frontier arm we compare against is a different vendor's model. A reader may regard the fidelity comparison as adapter-versus-frontier or as frontier-versus-frontier through a distillation step; the data do not separate the two.
 
@@ -441,15 +431,11 @@ Asked whether to fine-tune or call the API, the answer is that it depends on the
 
 \paragraph{One recipe.} The training schedule was selected on Llama and applied unchanged to the other two models. Section~\ref{sec:basemodels} shows this under-fit one and over-fit the other. The non-replication across base models is therefore partly a non-replication of the schedule.
 
-\paragraph{One frontier vendor, non-deterministic sampling.} The API no longer exposes a temperature setting. Two identical runs differed by half a point, which bounds the noise but does not remove it.
-
 \paragraph{One machine, serial serving.} The concurrency ceiling of 2 requests per second is a property of the serving stack used, not of the hardware; a batching server would raise it. The dedicated-box and cloud scenarios use assumed throughputs, marked as such.
-
-\paragraph{Format and knowledge not separated for base models.} An attempt to score the base models' free-form outputs with the same extractor used to build the training labels did not transfer, so the share of the base models' shortfall that is knowledge rather than format is not measured.
 
 \paragraph{A failed arm.} The 70B self-hosted in-context control collapsed at 16k and 64k for reasons specific to its quantization or long-context handling under MLX. We could not resolve the cause within the study and excluded the arm from the cost analysis.
 
-\paragraph{Duration.} All measurements were taken over four days. The cache sweep covers 41 hours of one provider's behaviour and the latency figures one network path.
+\paragraph{Duration and one frontier vendor.} All measurements were taken over four days, against one frontier vendor whose API no longer exposes a temperature setting; two identical runs differed by half a point, which bounds the noise but does not remove it. The cache sweep covers 41 hours of one provider's behaviour and the latency figures one network path.
 
 % ---------------------------------------------------------------------------
 \section{Reproducibility and acknowledgements}
