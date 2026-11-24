@@ -1,0 +1,5 @@
+[2026-11-24 12:41:33] smoke smoke-nemotron8b-bf16-e1-lr2e5 (models/nemotron8b-bf16) LORA_CONFIG=configs/lora_lr2e5.yaml
+[2026-11-24 13:52:27] smoke exit=0 status=ok verdict=pass val@100=0.2106 max_rise={'from_update': 40, 'to_update': 50, 'rise': 0.1031}
+[2026-11-24 13:52:27] train nemotron8b-bf16-e1-lr2e5 (models/nemotron8b-bf16) LORA_CONFIG=configs/lora_lr2e5.yaml
+[2026-11-24 19:36:15] train exit=0 status=ok best_val=0.1733 best_iter=300 wall_s=20622 Wh=200.279136
+[2026-11-24 19:36:15] done

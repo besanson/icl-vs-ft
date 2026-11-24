@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-24T10:20:43.305059+00:00",
-  "git_commit": "d1153f1",
+  "generated": "2026-11-24T20:05:45.106924+00:00",
+  "git_commit": "8d34f19",
   "assumptions": {
     "currency": "EUR",
     "usd_to_eur": 0.86,
@@ -1363,6 +1363,48 @@
         "watt_hours": 187.489469
       },
       "cls_em_diff": 0.006299999999999972
+    },
+    {
+      "model": "Nemotron-Nano-8B",
+      "shared": {
+        "eval_run": "nemotron8b-adapter",
+        "train_run": "nemotron8b-bf16-e1",
+        "lora_config": "configs/lora.yaml",
+        "cls_em": 0.8198,
+        "cls_em_ci95": [
+          0.7935,
+          0.843
+        ],
+        "cls_raw_em": 0.8198,
+        "mean_output_tokens": 2.67,
+        "entity_f1": 0.8034,
+        "no_parse": 0.0021,
+        "ttft_p50_s": 0.4023,
+        "best_val_loss": 0.1451,
+        "best_update": 300,
+        "wall_s": 20398,
+        "watt_hours": 205.399875
+      },
+      "tuned": {
+        "eval_run": "nemotron8b-adapter-lr2e5",
+        "train_run": "nemotron8b-bf16-e1-lr2e5",
+        "lora_config": "configs/lora_lr2e5.yaml",
+        "cls_em": 0.8072,
+        "cls_em_ci95": [
+          0.7819,
+          0.8325
+        ],
+        "cls_raw_em": 0.8072,
+        "mean_output_tokens": 2.69,
+        "entity_f1": 0.7803,
+        "no_parse": 0.0074,
+        "ttft_p50_s": 0.4158,
+        "best_val_loss": 0.1733,
+        "best_update": 300,
+        "wall_s": 20622,
+        "watt_hours": 200.279136
+      },
+      "cls_em_diff": -0.012599999999999945
     }
   ],
   "frontier_4k_cached_replicates": [
