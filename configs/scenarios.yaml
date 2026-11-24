@@ -89,6 +89,16 @@ revision:
     - {model: Nemotron-Nano-8B, base: nemotron8b-base, doc: nemotron8b-base-4k, adapter: nemotron8b-adapter}
   idle_box_utilization: 0.01                  # share of the box's ceiling actually used
   prompt_pilot: {asis: sonnet-4k-lim20, strict: sonnet-4k-strict-lim20}   # same 20 records
+  # Third frontier configuration: system block = the seven format rules of data/refdoc_4k.md,
+  # no worked examples (data/refdoc_rules.md, 461 tokens: below the 512-token cache minimum,
+  # so it is billed as plain input although sent with cache_control).
+  rules_run: sonnet-rules-strict
+  # 4k vs 64k on the same subsample classification records (Table 6 lists rep1).
+  doclength_pair: {short: sonnet-4k-sub-rep1, long: sonnet-64k-sub}
+  llama70b_runs: {doc4k: llama70b-4bit-4k-diag20, doc16k: llama70b-4bit-16k-diag20,
+                  doc16k_delimited: llama70b-4bit-16k-markers-diag20, doc64k: llama70b-4bit-64k-sub}
+  fixed_cost_multiplier: 3          # per-model schedule search of about three runs
+  extra_setup_eur: 1000             # illustrative adapter-specific setup cost
   tuned_schedule:                             # per-model learning-rate retune: Qwen higher (lora_lr1e4.yaml), Nemotron lower (lora_lr2e5.yaml)
     - {model: Qwen2.5-7B, shared_eval: qwen7b-adapter, shared_train: qwen7b-bf16-e1,
        tuned_eval: qwen7b-adapter-lr1e4, tuned_train: qwen7b-bf16-e1-lr1e4}
@@ -103,16 +113,19 @@ cache_sweep:
     # used the same cache entry 6 minutes before.
     - sweep-1795336761
 
-# Fidelity plot rows: (label, run name, group). Runs missing from eval.jsonl are skipped.
+# Fidelity plot rows (Figure 1): grouped by model, one row per arm. Runs missing from
+# eval.jsonl are skipped. Labels carry identity; colour by group is redundant encoding.
 fidelity:
-  - {label: Claude Sonnet 5.5 + 4k doc, run: sonnet-4k-strict, group: frontier}
-  - {label: Llama-3.1-8B adapter, run: llama8b-adapter, group: adapter}
-  - {label: Llama-3.1-8B adapter (4-bit), run: llama8b-4bit-e1, group: adapter}
-  - {label: Llama-3.1-8B base + 4k doc, run: llama8b-base-4k, group: base+doc}
-  - {label: Llama-3.1-8B base, run: llama8b-base, group: base}
-  - {label: Qwen2.5-7B adapter, run: qwen7b-adapter, group: adapter}
-  - {label: Qwen2.5-7B base + 4k doc, run: qwen7b-base-4k, group: base+doc}
-  - {label: Qwen2.5-7B base, run: qwen7b-base, group: base}
-  - {label: Nemotron-Nano-8B adapter, run: nemotron8b-adapter, group: adapter}
-  - {label: Nemotron-Nano-8B base + 4k doc, run: nemotron8b-base-4k, group: base+doc}
-  - {label: Nemotron-Nano-8B base, run: nemotron8b-base, group: base}
+  - {model: Claude Sonnet 5.5, arm: + 4k document, run: sonnet-4k-strict, group: frontier}
+  - {model: Claude Sonnet 5.5, arm: + format rules only, run: sonnet-rules-strict, group: frontier}
+  - {model: Claude Sonnet 5.5, arm: no document, run: sonnet-nodoc-strict, group: frontier}
+  - {model: Llama-3.1-8B, arm: adapter, run: llama8b-adapter, group: adapter}
+  - {model: Llama-3.1-8B, arm: adapter (4-bit base), run: llama8b-4bit-e1, group: adapter}
+  - {model: Llama-3.1-8B, arm: + 4k document, run: llama8b-base-4k, group: base+doc}
+  - {model: Llama-3.1-8B, arm: zero-shot, run: llama8b-base, group: base}
+  - {model: Qwen2.5-7B, arm: adapter, run: qwen7b-adapter, group: adapter}
+  - {model: Qwen2.5-7B, arm: + 4k document, run: qwen7b-base-4k, group: base+doc}
+  - {model: Qwen2.5-7B, arm: zero-shot, run: qwen7b-base, group: base}
+  - {model: Nemotron-Nano-8B, arm: adapter, run: nemotron8b-adapter, group: adapter}
+  - {model: Nemotron-Nano-8B, arm: + 4k document, run: nemotron8b-base-4k, group: base+doc}
+  - {model: Nemotron-Nano-8B, arm: zero-shot, run: nemotron8b-base, group: base}

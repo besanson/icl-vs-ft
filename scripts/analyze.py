@@ -303,22 +303,119 @@ def ladder(evals, rev):
     return out
 
 
-def nodoc_arm(evals, rev, cfg, hosted, primary_em):
-    r = evals.get(rev["nodoc_run"])
+def frontier_arm(evals, name, cfg, hosted, primary_em):
+    """Full-test frontier configuration: fidelity, tokens, price per request and its own N*."""
+    r = evals.get(name)
     if not r:
         return None
     c, e = r["metrics"]["classification"], r["metrics"]["entity"]
     usd_q = r["usd_total"] / r["n_scored"]
     eur_q = usd_q * cfg["usd_to_eur"]
     u = r["usage"]
-    return {"run": r["name"], "cls_em": c["norm_em"], "cls_em_ci95": c["norm_em_ci95"], "cls_strict_em": c["strict_em"],
+    return {"run": r["name"], "refdoc": r.get("refdoc"), "refdoc_tokens": r.get("refdoc_tokens"),
+            "cls_em": c["norm_em"], "cls_em_ci95": c["norm_em_ci95"], "cls_strict_em": c["strict_em"],
             "no_parse": c["no_parseable_share"], "entity_f1": e["entity_f1"], "entity_f1_ci95": e["entity_f1_ci95"],
             "n_cls": c["n"], "n_ent": e["n"], "input_tokens_per_request": u["input_tokens"] / r["n_scored"],
+            "cache_creation_tokens_per_request": u["cache_creation_input_tokens"] / r["n_scored"],
+            "cache_read_tokens_per_request": u["cache_read_input_tokens"] / r["n_scored"],
             "output_tokens_per_request": u["output_tokens"] / r["n_scored"], "usd_per_request": usd_q,
             "eur_per_request": eur_q, "usd_total": r["usd_total"], "ttft_p50_s": r["latency"]["ttft_s"]["p50"],
             "gap_to_primary": primary_em - c["norm_em"],
-            "is_primary": abs(primary_em - c["norm_em"]) <= rev["primary_switch_margin"],
+            "is_primary": abs(primary_em - c["norm_em"]) <= cfg["revision"]["primary_switch_margin"],
             "n_star": {k: nstar(h["c_train_eur"], eur_q, h["eur_per_query"]) for k, h in hosted.items()}}
+
+
+def nodoc_arm(evals, rev, cfg, hosted, primary_em):
+    return frontier_arm(evals, rev["nodoc_run"], cfg, hosted, primary_em)
+
+
+def paired_counts(evals, a_name, b_name):
+    """Classification records scored by both runs, matched by id: a's gains and losses against b."""
+    if a_name not in evals or b_name not in evals:
+        return None
+    A, B = rows_of(evals[a_name]), rows_of(evals[b_name])
+    ids = sorted(set(A) & set(B))
+    gains = sum(1 for i in ids if A[i]["norm_em"] == 1 and B[i]["norm_em"] == 0)
+    losses = sum(1 for i in ids if A[i]["norm_em"] == 0 and B[i]["norm_em"] == 1)
+    return {"a": a_name, "b": b_name, "n": len(ids), "a_correct": int(sum(A[i]["norm_em"] for i in ids)),
+            "b_correct": int(sum(B[i]["norm_em"] for i in ids)), "gains": gains, "losses": losses,
+            "net": gains - losses}
+
+
+def cost_ratios(sweep, front):
+    """Price of a cache miss relative to a hit, with document length and billing mode."""
+    hit = [r["usd"] for r in sweep if r.get("cache_read_input_tokens", 0) > 0 and r.get("cache_creation_input_tokens", 0) == 0]
+    miss = [r["usd"] for r in sweep if r.get("cache_creation_input_tokens", 0) > 0]
+    out = {"sweep_4k_5min": {"refdoc_tokens": sweep[0]["refdoc_tokens"] if sweep else None,
+                             "miss_billing": "cache write (5-minute)", "hit_billing": "cache read",
+                             "n_hit": len(hit), "n_miss": len(miss), "hit_usd_median": median(hit),
+                             "miss_usd_median": median(miss), "ratio_of_medians": median(miss) / median(hit)}}
+    for L in LENGTHS:
+        c, u = front[(L, "cached")], front[(L, "uncached")]
+        out[f"{L}_uncached_over_cached"] = {"ratio": u["usd_per_query"] / c["usd_per_query"],
+                                           "uncached_source": u["source"], "cached_source": c["source"]}
+    return out
+
+
+def doclength_pair(evals, rev):
+    p = rev["doclength_pair"]
+    return paired_counts(evals, p["long"], p["short"])   # gains/losses of the long document vs the short
+
+
+def llama70b(evals, rev):
+    out = {}
+    for k, n in rev["llama70b_runs"].items():
+        if n not in evals:
+            continue
+        rows = [r for r in jsonl(ROOT / evals[n]["output"]) if r.get("family") == "classification"]
+        out[k] = {"run": n, "n": len(rows), "correct": int(sum(r.get("norm_em") or 0 for r in rows)),
+                  "parseable": sum(1 for r in rows if r.get("parseable"))}
+    return out
+
+
+def worked_laptop(cfg, train, hosted, front):
+    """The laptop's fixed and per-query costs term by term (C_fix = C_curate + C_train)."""
+    h = hosted["laptop"]; kwh = cfg["electricity_eur_per_kwh"] / 1000
+    cur_wh = h["fixed_wh"] - train["watt_hours"]
+    c_curate = h["eur_per_hour"] * h["curation_hours"] + cur_wh * kwh
+    c_train = h["eur_per_hour"] * h["train_hours"] + train["watt_hours"] * kwh
+    t_q_h = h["serving_s_per_query"] / 3600
+    c_f = front[("4k", "cached")]["eur_per_query"]
+    return {"eur_per_hour": h["eur_per_hour"], "curation_hours": h["curation_hours"], "curation_wh": cur_wh,
+            "train_hours": h["train_hours"], "train_wh": train["watt_hours"], "eur_per_kwh": cfg["electricity_eur_per_kwh"],
+            "c_curate_eur": c_curate, "c_train_eur": c_train, "c_fix_eur": c_curate + c_train,
+            "serve_s_per_query": h["serving_s_per_query"], "serve_hw_eur_per_query": h["eur_per_hour"] * t_q_h,
+            "serve_wh_per_query": h["wh_per_query"], "serve_energy_eur_per_query": h["wh_per_query"] * kwh,
+            "c_s_eur": h["eur_per_query"], "c_f_4k_cached_eur": c_f,
+            "n_star_4k_cached": (c_curate + c_train) / (c_f - h["eur_per_query"])}
+
+
+def study_totals(evals_all, trains_all, sweep, concurrency):
+    """Totals by run id. Training: every telemetry line (smoke, diverged and failed runs included).
+    Local evaluation: every line (each covers only that invocation's records). API: per run id the
+    last completed line (eval_claude's usd_total covers every record in the run's output file,
+    resumed ones included); budget-gate aborts cost nothing; plus every cache-sweep request."""
+    tr = [t for t in trains_all if t.get("step") == "train" and t.get("watt_hours") is not None]
+    train_by = defaultdict(float)
+    for t in tr:
+        train_by[t["short_name"]] += t["watt_hours"]
+    ev_local = [e for e in evals_all if e.get("evaluator") == "eval_local" and e.get("watt_hours") is not None]
+    api_last = {}
+    for e in evals_all:
+        if e.get("evaluator") == "eval_claude" and e.get("usd_total") is not None:
+            api_last[e["name"]] = e["usd_total"]
+    sweep_usd = sum(r.get("usd") or 0 for r in sweep)
+    conc_wh = sum(c.get("watt_hours") or 0 for c in concurrency)
+    smoke = sum(v for k, v in train_by.items() if k.startswith("smoke"))
+    failed = [t["short_name"] for t in tr if t.get("status") != "ok"]
+    return {"training_wh": sum(train_by.values()), "training_wh_smoke": smoke,
+            "training_wh_full": sum(train_by.values()) - smoke, "training_runs": len(tr),
+            "training_failed_lines": failed, "training_wh_by_run": dict(train_by),
+            "local_eval_wh": sum(e["watt_hours"] for e in ev_local), "local_eval_lines": len(ev_local),
+            "concurrency_sweep_wh": conc_wh,
+            "api_usd_evals": sum(api_last.values()), "api_usd_by_run": api_last, "api_usd_cache_sweep": sweep_usd,
+            "api_usd_total": sum(api_last.values()) + sweep_usd,
+            "energy_wh_total": sum(train_by.values()) + sum(e["watt_hours"] for e in ev_local) + conc_wh}
 
 
 def idle_box(cfg, hosted, front, rev):
@@ -455,21 +552,34 @@ def fig_cache(curve, warm, cold, path):
 
 
 def fig_fidelity(rows, path):
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 0.32 * len(rows) + 0.9), sharey=True)
-    y = np.arange(len(rows))[::-1]
+    """One block per model (bold heading), one row per arm; the row label names the arm, so
+    colour (by arm group) is redundant encoding and no legend repeats the labels."""
+    ypos, labels, heads, y = [], [], [], 0.0
+    for r in rows:
+        if not heads or heads[-1][1] != r["model"]:
+            y -= 0.6 if heads else 0.0
+            heads.append((y, r["model"])); y -= 1.0
+        ypos.append(y); labels.append(r["arm"]); y -= 1.0
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 0.27 * (len(rows) + 1.6 * len(heads)) + 0.6), sharey=True)
     lo = min(0.4, math.floor(10 * min(r[k + "_ci"][0] for r in rows for k in ("cls", "ent"))) / 10)
     for ax, key, title in ((axes[0], "cls", "classification, normalized EM"), (axes[1], "ent", "entity F1")):
-        for yi, r in zip(y, rows):
+        for yi, r in zip(ypos, rows):
             v, (l, h) = r[key], r[key + "_ci"]
             ax.plot([l, h], [yi, yi], color=GROUP_COLOR[r["group"]], lw=2, solid_capstyle="round")
             ax.plot(v, yi, "o", ms=6, color=GROUP_COLOR[r["group"]], mec="white", mew=1)
         ax.set_title(title, color=INK, fontsize=8)
         ax.set_xlim(lo, 1.0)
         ax.grid(axis="y", visible=False)
-    axes[0].set_yticks(y); axes[0].set_yticklabels([r["label"] for r in rows])
-    handles = [plt.Line2D([], [], marker="o", ls="-", color=c, ms=5) for c in GROUP_COLOR.values()]
-    fig.legend(handles, list(GROUP_COLOR), loc="lower center", ncol=4, fontsize=7, bbox_to_anchor=(0.6, -0.01))
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    ticks = ypos + [h[0] for h in heads]
+    texts = labels + [h[1] for h in heads]
+    axes[0].set_yticks(ticks); axes[0].set_yticklabels(texts)
+    for t, txt in zip(axes[0].get_yticklabels(), texts):
+        if txt in {h[1] for h in heads}:
+            t.set_fontweight("bold"); t.set_color(INK)
+    for ax in axes:
+        ax.tick_params(axis="y", length=0)
+    axes[0].set_ylim(min(ypos) - 0.7, 0.7)
+    fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)
 
@@ -537,6 +647,20 @@ def main() -> int:
     nodoc = nodoc_arm(evals, rev, cfg, hosted, primary_em)
     idle = idle_box(cfg, hosted, front, rev)
     tuned = tuned_schedule(evals, trains, rev)
+    rules = frontier_arm(evals, rev["rules_run"], cfg, hosted, primary_em)
+    rules_pairs = {"vs_4k": paired_counts(evals, rev["rules_run"], rev["primary_frontier_run"]),
+                   "vs_nodoc": paired_counts(evals, rev["rules_run"], rev["nodoc_run"])}
+    ratios = cost_ratios([r for r in sweep if r.get("kind") == "record"], front)
+    dl_pair = doclength_pair(evals, rev)
+    l70 = llama70b(evals, rev)
+    worked = worked_laptop(cfg, train, hosted, front)
+    m = rev["fixed_cost_multiplier"]
+    sens = {"multiplier": m, "n_star_laptop_4k_cached": worked["n_star_4k_cached"],
+            "n_star_laptop_4k_cached_scaled": m * worked["n_star_4k_cached"],
+            "extra_setup_eur": rev["extra_setup_eur"],
+            "extra_queries_per_extra_setup": rev["extra_setup_eur"] / (worked["c_f_4k_cached_eur"] - worked["c_s_eur"])}
+    totals = study_totals(jsonl(ROOT / "telemetry" / "eval.jsonl"), jsonl(ROOT / "telemetry" / "training.jsonl"),
+                          [r for r in sweep if r.get("kind") == "record"], jsonl(ROOT / "telemetry" / "concurrency.jsonl"))
     drift["before_swap_same_ids"] = drift_same_ids(evals, cfg, rev)
     pilot = {k: {"run": evals[n]["name"], "n": evals[n]["metrics"]["classification"]["n"],
                  "correct": round(evals[n]["metrics"]["classification"]["norm_em"] * evals[n]["metrics"]["classification"]["n"]),
@@ -583,6 +707,14 @@ def main() -> int:
         "idle_box": idle,
         "prompt_pilot": pilot,
         "tuned_schedule": tuned,
+        "rules_only": rules,
+        "rules_only_paired": rules_pairs,
+        "cost_ratios": ratios,
+        "doclength_pair_4k_vs_64k": dl_pair,
+        "llama70b": l70,
+        "worked_laptop": worked,
+        "fixed_cost_sensitivity": sens,
+        "study_totals": totals,
         "frontier_4k_cached_replicates": rep_usd,
         "adapter_minus_claude_cls_em": (adapter["cls"] - claude["cls"]) if adapter and claude else None,
         "claude_4k_rep_diff_cls_em": (reps[1]["metrics"]["classification"]["norm_em"]
@@ -650,6 +782,13 @@ def main() -> int:
     print("drift before, same ids:", json.dumps(drift["before_swap_same_ids"], default=float))
     print("pilot:", pilot, "4k reps:", rep_usd)
     print("tuned schedule:", json.dumps(tuned, default=float))
+    print("rules only:", json.dumps(rules, default=float))
+    print("rules paired:", json.dumps(rules_pairs, default=float))
+    print("cost ratios:", json.dumps(ratios, default=float))
+    print("4k vs 64k:", dl_pair, "70B:", l70)
+    print("worked laptop:", json.dumps(worked, default=float))
+    print("sensitivity:", json.dumps(sens, default=float))
+    print("totals:", json.dumps({k: v for k, v in totals.items() if not isinstance(v, dict)}, default=float))
 
     with open(ROOT / "telemetry" / "analysis.jsonl", "a") as f:
         f.write(json.dumps({"ts": numbers["generated"], "step": "analyze", "git_commit": commit,

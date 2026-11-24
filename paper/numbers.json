@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-24T20:05:45.106924+00:00",
-  "git_commit": "8d34f19",
+  "generated": "2026-11-24T21:56:43.904560+00:00",
+  "git_commit": "bd1e20d",
   "assumptions": {
     "currency": "EUR",
     "usd_to_eur": 0.86,
@@ -361,7 +361,8 @@
   "cache_sweep_usd": 3.709746,
   "fidelity": [
     {
-      "label": "Claude Sonnet 5.5 + 4k doc",
+      "model": "Claude Sonnet 5.5",
+      "arm": "+ 4k document",
       "run": "sonnet-4k-strict",
       "group": "frontier",
       "cls": 0.8483,
@@ -381,7 +382,50 @@
       "wh": null
     },
     {
-      "label": "Llama-3.1-8B adapter",
+      "model": "Claude Sonnet 5.5",
+      "arm": "+ format rules only",
+      "run": "sonnet-rules-strict",
+      "group": "frontier",
+      "cls": 0.8061,
+      "cls_ci": [
+        0.7798,
+        0.8314
+      ],
+      "ent": 0.8905,
+      "ent_ci": [
+        0.8372,
+        0.9372
+      ],
+      "no_parse": 0.0537,
+      "n_cls": 949,
+      "n_ent": 25,
+      "ttft_p50_s": 0.7083,
+      "wh": null
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "arm": "no document",
+      "run": "sonnet-nodoc-strict",
+      "group": "frontier",
+      "cls": 0.7861,
+      "cls_ci": [
+        0.7597,
+        0.8135
+      ],
+      "ent": 0.8874,
+      "ent_ci": [
+        0.8335,
+        0.9344
+      ],
+      "no_parse": 0.0832,
+      "n_cls": 949,
+      "n_ent": 25,
+      "ttft_p50_s": 1.2748,
+      "wh": null
+    },
+    {
+      "model": "Llama-3.1-8B",
+      "arm": "adapter",
       "run": "llama8b-adapter",
       "group": "adapter",
       "cls": 0.8577,
@@ -401,7 +445,8 @@
       "wh": 3.503921
     },
     {
-      "label": "Llama-3.1-8B adapter (4-bit)",
+      "model": "Llama-3.1-8B",
+      "arm": "adapter (4-bit base)",
       "run": "llama8b-4bit-e1",
       "group": "adapter",
       "cls": 0.8599,
@@ -421,7 +466,8 @@
       "wh": 3.611209
     },
     {
-      "label": "Llama-3.1-8B base + 4k doc",
+      "model": "Llama-3.1-8B",
+      "arm": "+ 4k document",
       "run": "llama8b-base-4k",
       "group": "base+doc",
       "cls": 0.5806,
@@ -441,7 +487,8 @@
       "wh": 3.795822
     },
     {
-      "label": "Llama-3.1-8B base",
+      "model": "Llama-3.1-8B",
+      "arm": "zero-shot",
       "run": "llama8b-base",
       "group": "base",
       "cls": 0.588,
@@ -461,7 +508,8 @@
       "wh": 4.004842
     },
     {
-      "label": "Qwen2.5-7B adapter",
+      "model": "Qwen2.5-7B",
+      "arm": "adapter",
       "run": "qwen7b-adapter",
       "group": "adapter",
       "cls": 0.7945,
@@ -481,7 +529,8 @@
       "wh": 3.857466
     },
     {
-      "label": "Qwen2.5-7B base + 4k doc",
+      "model": "Qwen2.5-7B",
+      "arm": "+ 4k document",
       "run": "qwen7b-base-4k",
       "group": "base+doc",
       "cls": 0.7587,
@@ -501,7 +550,8 @@
       "wh": 4.2804
     },
     {
-      "label": "Qwen2.5-7B base",
+      "model": "Qwen2.5-7B",
+      "arm": "zero-shot",
       "run": "qwen7b-base",
       "group": "base",
       "cls": 0.7798,
@@ -521,7 +571,8 @@
       "wh": 5.302761
     },
     {
-      "label": "Nemotron-Nano-8B adapter",
+      "model": "Nemotron-Nano-8B",
+      "arm": "adapter",
       "run": "nemotron8b-adapter",
       "group": "adapter",
       "cls": 0.8198,
@@ -541,7 +592,8 @@
       "wh": 2.946831
     },
     {
-      "label": "Nemotron-Nano-8B base + 4k doc",
+      "model": "Nemotron-Nano-8B",
+      "arm": "+ 4k document",
       "run": "nemotron8b-base-4k",
       "group": "base+doc",
       "cls": 0.5342,
@@ -561,7 +613,8 @@
       "wh": 4.297463
     },
     {
-      "label": "Nemotron-Nano-8B base",
+      "model": "Nemotron-Nano-8B",
+      "arm": "zero-shot",
       "run": "nemotron8b-base",
       "group": "base",
       "cls": 0.4689,
@@ -1133,6 +1186,8 @@
   "primary_frontier_cls_em": 0.8483,
   "nodoc": {
     "run": "sonnet-nodoc-strict",
+    "refdoc": null,
+    "refdoc_tokens": null,
     "cls_em": 0.7861,
     "cls_em_ci95": [
       0.7597,
@@ -1148,6 +1203,8 @@
     "n_cls": 949,
     "n_ent": 25,
     "input_tokens_per_request": 364.23721881390594,
+    "cache_creation_tokens_per_request": 0.0,
+    "cache_read_tokens_per_request": 0.0,
     "output_tokens_per_request": 15.29038854805726,
     "usd_per_request": 0.0008813783231083844,
     "eur_per_request": 0.0007579853578732105,
@@ -1407,6 +1464,210 @@
       "cls_em_diff": -0.012599999999999945
     }
   ],
+  "rules_only": {
+    "run": "sonnet-rules-strict",
+    "refdoc": "data/refdoc_rules.md",
+    "refdoc_tokens": 461,
+    "cls_em": 0.8061,
+    "cls_em_ci95": [
+      0.7798,
+      0.8314
+    ],
+    "cls_strict_em": 0.7608,
+    "no_parse": 0.0537,
+    "entity_f1": 0.8905,
+    "entity_f1_ci95": [
+      0.8372,
+      0.9372
+    ],
+    "n_cls": 949,
+    "n_ent": 25,
+    "input_tokens_per_request": 825.2372188139059,
+    "cache_creation_tokens_per_request": 0.0,
+    "cache_read_tokens_per_request": 0.0,
+    "output_tokens_per_request": 11.64723926380368,
+    "usd_per_request": 0.0017669468302658488,
+    "eur_per_request": 0.00151957427402863,
+    "usd_total": 1.728074,
+    "ttft_p50_s": 0.7083,
+    "gap_to_primary": 0.042200000000000015,
+    "is_primary": false,
+    "n_star": {
+      "laptop": 3396.368442413244,
+      "box": 10862.772786311605,
+      "cloud": 3513.0677789200313
+    }
+  },
+  "rules_only_paired": {
+    "vs_4k": {
+      "a": "sonnet-rules-strict",
+      "b": "sonnet-4k-strict",
+      "n": 949,
+      "a_correct": 765,
+      "b_correct": 805,
+      "gains": 7,
+      "losses": 47,
+      "net": -40
+    },
+    "vs_nodoc": {
+      "a": "sonnet-rules-strict",
+      "b": "sonnet-nodoc-strict",
+      "n": 949,
+      "a_correct": 765,
+      "b_correct": 746,
+      "gains": 37,
+      "losses": 18,
+      "net": 19
+    }
+  },
+  "cost_ratios": {
+    "sweep_4k_5min": {
+      "refdoc_tokens": 5782,
+      "miss_billing": "cache write (5-minute)",
+      "hit_billing": "cache read",
+      "n_hit": 905,
+      "n_miss": 160,
+      "hit_usd_median": 0.0011204,
+      "miss_usd_median": 0.01502,
+      "ratio_of_medians": 13.405926454837559
+    },
+    "4k_uncached_over_cached": {
+      "ratio": 8.64175427069645,
+      "uncached_source": "derived from cached run tokens at the input rate",
+      "cached_source": "measured"
+    },
+    "16k_uncached_over_cached": {
+      "ratio": 13.90317069837365,
+      "uncached_source": "measured",
+      "cached_source": "measured"
+    },
+    "32k_uncached_over_cached": {
+      "ratio": 15.704035471673258,
+      "uncached_source": "measured",
+      "cached_source": "measured"
+    },
+    "64k_uncached_over_cached": {
+      "ratio": 16.804380794878167,
+      "uncached_source": "derived from cached run tokens at the input rate",
+      "cached_source": "measured"
+    }
+  },
+  "doclength_pair_4k_vs_64k": {
+    "a": "sonnet-64k-sub",
+    "b": "sonnet-4k-sub-rep1",
+    "n": 200,
+    "a_correct": 163,
+    "b_correct": 164,
+    "gains": 2,
+    "losses": 3,
+    "net": -1
+  },
+  "llama70b": {
+    "doc4k": {
+      "run": "llama70b-4bit-4k-diag20",
+      "n": 18,
+      "correct": 13,
+      "parseable": 17
+    },
+    "doc16k": {
+      "run": "llama70b-4bit-16k-diag20",
+      "n": 18,
+      "correct": 0,
+      "parseable": 0
+    },
+    "doc16k_delimited": {
+      "run": "llama70b-4bit-16k-markers-diag20",
+      "n": 18,
+      "correct": 1,
+      "parseable": 2
+    },
+    "doc64k": {
+      "run": "llama70b-4bit-64k-sub",
+      "n": 200,
+      "correct": 0,
+      "parseable": 0
+    }
+  },
+  "worked_laptop": {
+    "eur_per_hour": 0.7211538461538461,
+    "curation_hours": 0.5,
+    "curation_wh": 15.615566117839165,
+    "train_hours": 6.1241666666666665,
+    "train_wh": 191.264659,
+    "eur_per_kwh": 0.2,
+    "c_curate_eur": 0.3637000363004909,
+    "c_train_eur": 4.454719277953846,
+    "c_fix_eur": 4.818419314254337,
+    "serve_s_per_query": 0.5,
+    "serve_hw_eur_per_query": 0.00010016025641025641,
+    "serve_wh_per_query": 0.003582741308793456,
+    "serve_energy_eur_per_query": 7.165482617586912e-07,
+    "c_s_eur": 0.0001008768046720151,
+    "c_f_4k_cached_eur": 0.001233293511111111,
+    "n_star_4k_cached": 4254.9878387134895
+  },
+  "fixed_cost_sensitivity": {
+    "multiplier": 3,
+    "n_star_laptop_4k_cached": 4254.9878387134895,
+    "n_star_laptop_4k_cached_scaled": 12764.96351614047,
+    "extra_setup_eur": 1000,
+    "extra_queries_per_extra_setup": 883067.1556802774
+  },
+  "study_totals": {
+    "training_wh": 2184.492913,
+    "training_wh_smoke": 320.112923,
+    "training_wh_full": 1864.37999,
+    "training_runs": 18,
+    "training_failed_lines": [
+      "smoke-qwen"
+    ],
+    "training_wh_by_run": {
+      "smoke4": 6.134996,
+      "smoke5": 6.115878,
+      "llama8b-bf16-e1": 201.108057,
+      "smoke6": 41.668794,
+      "llama8b-bf16-e1-v2": 191.264659,
+      "smoke-qwen": 35.540275,
+      "qwen7b-bf16-e1": 188.723502,
+      "smoke-llama8b-ungated-e1": 64.643017,
+      "llama8b-ungated-e1": 470.748007,
+      "smoke-llama8b-4bit-e1": 43.635422,
+      "llama8b-4bit-e1": 219.367285,
+      "smoke-nemotron8b-bf16-e1": 41.741415,
+      "nemotron8b-bf16-e1": 205.399875,
+      "smoke-qwen7b-bf16-e1-lr1e4": 38.930744,
+      "qwen7b-bf16-e1-lr1e4": 187.489469,
+      "smoke-nemotron8b-bf16-e1-lr2e5": 41.702382,
+      "nemotron8b-bf16-e1-lr2e5": 200.279136
+    },
+    "local_eval_wh": 132.849684,
+    "local_eval_lines": 28,
+    "concurrency_sweep_wh": 3.157102,
+    "api_usd_evals": 42.691227,
+    "api_usd_by_run": {
+      "sonnet-4k-lim20": 0.053854,
+      "sonnet-4k-strict-lim20": 0.027472,
+      "sonnet-4k-strict": 1.341151,
+      "sonnet-16k-sub": 0.760968,
+      "sonnet-16k-nocache-sub": 10.579868,
+      "sonnet-32k-nocache-sub": 20.981408,
+      "sonnet-4k-sub-rep1": 0.32971,
+      "sonnet-4k-sub-rep2": 0.315618,
+      "sonnet-32k-sub": 1.336052,
+      "sonnet-64k-sub": 2.499729,
+      "drift-k10-sonnet-pre": 0.026928,
+      "drift-k10-sonnet-post": 0.354096,
+      "drift-k100-sonnet-pre": 0.135724,
+      "drift-k100-sonnet-post": 0.35492,
+      "drift-k500-sonnet-pre": 0.651372,
+      "drift-k500-sonnet-post": 0.352295,
+      "sonnet-nodoc-strict": 0.861988,
+      "sonnet-rules-strict": 1.728074
+    },
+    "api_usd_cache_sweep": 3.709746,
+    "api_usd_total": 46.400973,
+    "energy_wh_total": 2320.499699
+  },
   "frontier_4k_cached_replicates": [
     {
       "run": "sonnet-4k-sub-rep1",
