@@ -337,6 +337,25 @@ def idle_box(cfg, hosted, front, rev):
                                       for L in LENGTHS for k in ("cached", "uncached")}}
 
 
+def tuned_schedule(evals, trains, rev):
+    """Per-model schedule search: shared-recipe adapter vs a retuned schedule, same eval."""
+    def one(ev, tr):
+        e, t = evals[ev], trains[tr]
+        c, en = e["metrics"]["classification"], e["metrics"]["entity"]
+        return {"eval_run": ev, "train_run": tr, "lora_config": t.get("lora_config", "configs/lora.yaml"),
+                "cls_em": c["norm_em"], "cls_em_ci95": c["norm_em_ci95"], "cls_raw_em": c["strict_em"], "mean_output_tokens": c["mean_output_tokens"],
+                "entity_f1": en["entity_f1"], "no_parse": c["no_parseable_share"],
+                "ttft_p50_s": e["latency"]["ttft_s"]["p50"], "best_val_loss": t["best_val_loss"],
+                "best_update": t["best_iter"], "wall_s": t["wall_s"], "watt_hours": t["watt_hours"]}
+    out = []
+    for r in rev.get("tuned_schedule", []):
+        if r["tuned_eval"] not in evals or r["tuned_train"] not in trains:
+            continue
+        s, t = one(r["shared_eval"], r["shared_train"]), one(r["tuned_eval"], r["tuned_train"])
+        out.append({"model": r["model"], "shared": s, "tuned": t, "cls_em_diff": t["cls_em"] - s["cls_em"]})
+    return out
+
+
 def drift_same_ids(evals, cfg, rev):
     """Before-swap accuracy on the 225 post-swap record ids, from runs made before the
     swap with the original labels: the two 4k subsample reps (frontier) and the
@@ -517,6 +536,7 @@ def main() -> int:
     lad = ladder(evals, rev)
     nodoc = nodoc_arm(evals, rev, cfg, hosted, primary_em)
     idle = idle_box(cfg, hosted, front, rev)
+    tuned = tuned_schedule(evals, trains, rev)
     drift["before_swap_same_ids"] = drift_same_ids(evals, cfg, rev)
     pilot = {k: {"run": evals[n]["name"], "n": evals[n]["metrics"]["classification"]["n"],
                  "correct": round(evals[n]["metrics"]["classification"]["norm_em"] * evals[n]["metrics"]["classification"]["n"]),
@@ -562,6 +582,7 @@ def main() -> int:
         "format_ladder": lad,
         "idle_box": idle,
         "prompt_pilot": pilot,
+        "tuned_schedule": tuned,
         "frontier_4k_cached_replicates": rep_usd,
         "adapter_minus_claude_cls_em": (adapter["cls"] - claude["cls"]) if adapter and claude else None,
         "claude_4k_rep_diff_cls_em": (reps[1]["metrics"]["classification"]["norm_em"]
@@ -628,6 +649,7 @@ def main() -> int:
     print("idle box:", json.dumps(idle, default=float))
     print("drift before, same ids:", json.dumps(drift["before_swap_same_ids"], default=float))
     print("pilot:", pilot, "4k reps:", rep_usd)
+    print("tuned schedule:", json.dumps(tuned, default=float))
 
     with open(ROOT / "telemetry" / "analysis.jsonl", "a") as f:
         f.write(json.dumps({"ts": numbers["generated"], "step": "analyze", "git_commit": commit,

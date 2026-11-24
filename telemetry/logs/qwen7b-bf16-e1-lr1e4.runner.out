@@ -1,0 +1,5 @@
+[2026-11-23 18:13:55] smoke smoke-qwen7b-bf16-e1-lr1e4 (mlx-community/Qwen2.5-7B-Instruct-bf16) LORA_CONFIG=configs/lora_lr1e4.yaml
+[2026-11-23 19:18:25] smoke exit=0 status=ok verdict=pass val@100=0.8508 max_rise={'from_update': 70, 'to_update': 80, 'rise': 0.0473}
+[2026-11-23 19:18:25] train qwen7b-bf16-e1-lr1e4 (mlx-community/Qwen2.5-7B-Instruct-bf16) LORA_CONFIG=configs/lora_lr1e4.yaml
+[2026-11-24 01:08:02] train exit=0 status=ok best_val=0.4908 best_iter=489 wall_s=20972 Wh=187.489469
+[2026-11-24 01:08:02] done

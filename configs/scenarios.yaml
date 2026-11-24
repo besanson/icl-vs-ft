@@ -89,6 +89,9 @@ revision:
     - {model: Nemotron-Nano-8B, base: nemotron8b-base, doc: nemotron8b-base-4k, adapter: nemotron8b-adapter}
   idle_box_utilization: 0.01                  # share of the box's ceiling actually used
   prompt_pilot: {asis: sonnet-4k-lim20, strict: sonnet-4k-strict-lim20}   # same 20 records
+  tuned_schedule:                             # Qwen with a higher peak rate (configs/lora_lr1e4.yaml)
+    - {model: Qwen2.5-7B, shared_eval: qwen7b-adapter, shared_train: qwen7b-bf16-e1,
+       tuned_eval: qwen7b-adapter-lr1e4, tuned_train: qwen7b-bf16-e1-lr1e4}
 
 # Cache sweep (telemetry/cache_sweep.jsonl). Probes excluded from the curve:
 cache_sweep:

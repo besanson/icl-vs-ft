@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-23T17:24:51.999835+00:00",
-  "git_commit": "f58f805",
+  "generated": "2026-11-24T10:20:43.305059+00:00",
+  "git_commit": "d1153f1",
   "assumptions": {
     "currency": "EUR",
     "usd_to_eur": 0.86,
@@ -1321,6 +1321,50 @@
       "norm_em": 0.7
     }
   },
+  "tuned_schedule": [
+    {
+      "model": "Qwen2.5-7B",
+      "shared": {
+        "eval_run": "qwen7b-adapter",
+        "train_run": "qwen7b-bf16-e1",
+        "lora_config": "configs/lora.yaml",
+        "cls_em": 0.7945,
+        "cls_em_ci95": [
+          0.7682,
+          0.8209
+        ],
+        "cls_raw_em": 0.6723,
+        "mean_output_tokens": 3.09,
+        "entity_f1": 0.7885,
+        "no_parse": 0.0411,
+        "ttft_p50_s": 0.3286,
+        "best_val_loss": 0.3523,
+        "best_update": 489,
+        "wall_s": 19647,
+        "watt_hours": 188.723502
+      },
+      "tuned": {
+        "eval_run": "qwen7b-adapter-lr1e4",
+        "train_run": "qwen7b-bf16-e1-lr1e4",
+        "lora_config": "configs/lora_lr1e4.yaml",
+        "cls_em": 0.8008,
+        "cls_em_ci95": [
+          0.7745,
+          0.8251
+        ],
+        "cls_raw_em": 0.2824,
+        "mean_output_tokens": 4.14,
+        "entity_f1": 0.8666,
+        "no_parse": 0.0095,
+        "ttft_p50_s": 0.3312,
+        "best_val_loss": 0.4908,
+        "best_update": 489,
+        "wall_s": 20972,
+        "watt_hours": 187.489469
+      },
+      "cls_em_diff": 0.006299999999999972
+    }
+  ],
   "frontier_4k_cached_replicates": [
     {
       "run": "sonnet-4k-sub-rep1",
