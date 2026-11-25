@@ -390,6 +390,16 @@ def worked_laptop(cfg, train, hosted, front):
             "n_star_4k_cached": (c_curate + c_train) / (c_f - h["eur_per_query"])}
 
 
+def full_test_4k_cached(cfg, evals, hosted, run="sonnet-4k-strict"):
+    """The full-test 4k run as a cost alternative: every request read the cached document (no cache
+    writes), so its mean cost is an all-hit rate on the full test mix."""
+    r = evals[run]; u = r["usage"]; h = hosted["laptop"]
+    eur = r["usd_total"] / r["n_scored"] * cfg["usd_to_eur"]
+    return {"run": run, "n_scored": r["n_scored"], "cache_creation_input_tokens": u["cache_creation_input_tokens"],
+            "cache_read_input_tokens": u["cache_read_input_tokens"], "usd_per_request": r["usd_total"] / r["n_scored"],
+            "eur_per_request": eur, "n_star_laptop": nstar(h["c_train_eur"], eur, h["eur_per_query"])}
+
+
 def study_totals(evals_all, trains_all, sweep, concurrency):
     """Totals by run id. Training: every telemetry line (smoke, diverged and failed runs included).
     Local evaluation: every line (each covers only that invocation's records). API: per run id the
@@ -654,6 +664,7 @@ def main() -> int:
     dl_pair = doclength_pair(evals, rev)
     l70 = llama70b(evals, rev)
     worked = worked_laptop(cfg, train, hosted, front)
+    full4k = full_test_4k_cached(cfg, evals, hosted)
     m = rev["fixed_cost_multiplier"]
     sens = {"multiplier": m, "n_star_laptop_4k_cached": worked["n_star_4k_cached"],
             "n_star_laptop_4k_cached_scaled": m * worked["n_star_4k_cached"],
@@ -713,6 +724,7 @@ def main() -> int:
         "doclength_pair_4k_vs_64k": dl_pair,
         "llama70b": l70,
         "worked_laptop": worked,
+        "full_test_4k_cached": full4k,
         "fixed_cost_sensitivity": sens,
         "study_totals": totals,
         "frontier_4k_cached_replicates": rep_usd,

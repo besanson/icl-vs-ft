@@ -39,6 +39,8 @@ def rel(p: Path) -> str:
         return str(p)
 
 DATASET = "Open-Orca/OpenOrca"
+# Hugging Face dataset commit the study used (unchanged since 2025-02-19).
+REVISION = "e9c87b4abb2609913751f9b26553fdb9c061796c"
 ENCODING = "cl100k_base"
 
 # --- Structured-output detectors -------------------------------------------
@@ -131,10 +133,11 @@ def main() -> int:
     ap.add_argument("--max-tokens", type=int, default=1500)
     ap.add_argument("--max-scan", type=int, default=None, help="optional cap on records scanned (for testing)")
     ap.add_argument("--telemetry", type=Path, default=ROOT / "telemetry" / "curate.jsonl")
+    ap.add_argument("--revision", default=REVISION, help="dataset commit to stream (default: the study's)")
     args = ap.parse_args()
 
     enc = tiktoken.get_encoding(ENCODING)
-    ds = load_dataset(DATASET, split="train", streaming=True)
+    ds = load_dataset(DATASET, split="train", streaming=True, revision=args.revision)
 
     scanned = 0
     kept = 0
@@ -210,6 +213,7 @@ def main() -> int:
             "git_commit": git_commit(),
             "dataset": DATASET,
             "encoding": ENCODING,
+            "revision": args.revision,
             "params": {
                 "limit": args.limit,
                 "min_tokens": args.min_tokens,

@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-24T21:56:43.904560+00:00",
-  "git_commit": "bd1e20d",
+  "generated": "2026-11-25T09:36:26.744160+00:00",
+  "git_commit": "57d9343",
   "assumptions": {
     "currency": "EUR",
     "usd_to_eur": 0.86,
@@ -1605,6 +1605,15 @@
     "c_s_eur": 0.0001008768046720151,
     "c_f_4k_cached_eur": 0.001233293511111111,
     "n_star_4k_cached": 4254.9878387134895
+  },
+  "full_test_4k_cached": {
+    "run": "sonnet-4k-strict",
+    "n_scored": 978,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 5656752,
+    "usd_per_request": 0.0013713200408997956,
+    "eur_per_request": 0.001179335235173824,
+    "n_star_laptop": 4467.8767191910365
   },
   "fixed_cost_sensitivity": {
     "multiplier": 3,

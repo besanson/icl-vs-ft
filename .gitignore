@@ -25,6 +25,8 @@ venv/
 
 # Project
 data/*.jsonl
+# committed test subsample (0.4 MB); the full test set is committed as data/test.jsonl.gz
+!data/test_sub.jsonl
 adapters/
 # data/rejected.jsonl is no longer tracked (16.6 MB; CLAUDE.md rule 4): regenerate with gates/dq_gate.py
 
