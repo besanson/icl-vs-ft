@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "ICL vs Fine-Tuning TCO Testbed"
+version: 1.0.5
+date-released: 2026-12-03
+repository-code: "https://github.com/besanson/icl-vs-ft"
+authors:
+  - family-names: Besanson
+    given-names: Gaston
+    affiliation: Universidad Torcuato Di Tella
+identifiers:
+  - type: other
+    value: "arXiv:2612.03778"
+    description: arXiv preprint
+preferred-citation:
+  type: article
+  title: "Where Self-Hosted Fine-Tuning Overtakes Frontier In-Context Learning"
+  authors:
+    - family-names: Besanson
+      given-names: Gaston
+      affiliation: Universidad Torcuato Di Tella
+  year: 2026
+  month: 12
+  journal: "arXiv preprint"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.03778"
+  url: "https://arxiv.org/abs/2612.03778"
